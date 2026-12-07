@@ -1,0 +1,2951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<title>Tracker de hábitos</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%230A0A0A'/%3E%3Cpath d='M43 30H65A13 13 0 0 1 78 43V65A13 13 0 0 1 65 78H43A13 13 0 0 1 30 65V43A13 13 0 0 1 43 30Z' fill='%23FFFFFF'/%3E%3Cpath d='M42 55L50 63L66 46' fill='none' stroke='%230A0A0A' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="Hábitos">
+<meta name="application-name" content="Hábitos">
+<script>try{var m=localStorage.getItem("tracker-habitos:tema");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-mode",m)}catch(e){}</script>
+<style>
+@font-face{font-family:"Tmono";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff;base64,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) format("woff")}
+@font-face{font-family:"Tmono";font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff;base64,d09GRgABAAAAAB/wAA4AAAAAKzQAAl64AAAAAAAAAAAAAAAAAAAAAAAAAABHREVGAAAfaAAAACgAAAAoAWYBvEdQT1MAAB+QAAAAIAAAACBEdkx1R1NVQgAAH7AAAABAAAAAQlAzY/hPUy8yAAAdUAAAAFMAAABWK4YXx2NtYXAAAB2kAAAAxAAAASSYbLp/Z2FzcAAAH1wAAAAMAAAADAAHAAdnbHlmAAABRAAAGZEAACOwhPzS9GhlYWQAABwYAAAANgAAADYjc0tUaGhlYQAAHTAAAAAgAAAAJAm4AehobXR4AAAcUAAAAN4AAAEeNE8tLGxvY2EAABr4AAABHgAAAR61f6zKbWF4cAAAGtgAAAAdAAAAIADFAo5uYW1lAAAeaAAAANoAAAGoIh47KHBvc3QAAB9EAAAAFwAAACD/2wBbeJx9WQtYU1e23mufnSA+CUlAi69DSCKlihBCRAUqMoiIgIiUUsWI8lCLFl+AFlHRqlWKVqWOVcowPqjXOl5HvWotlYpjrXWsWi61SJWio/VBkVpUSFbut08Sxc6998t3QthnP9Zee61//WttQqGZENoiqyMCcSUERAX/CBoBmqEH/g49xHMa8MLbsjprLn4MGYRQckfYL9yRRrgQAgrHkDs2wj+yOmsd9eMPoYQSwi7KqokXGUQICAalQTCoNYJBLQoapYY/RlF6QCMY6JnpF9Juzqhpj7mImNaYdjGtMe0SsJgGcE8D9cWYi7JqfB+W4Pv12FCPG2Axf+pBWw9LrH/HBkIEshuvski5ishJL+LPZQsDY5BOUPQGtcpDqRGGgV4xEDwVw8AYFGwyGjzt//BGtUruQo+FR/3pYlh4+IUSeKM6K6tmytnT354ogXF/Tgjb/tbZ89eOUDe84hofGhYPQ8Gr29iRIbGdm2GoMMwP5KERAOP1X+7a94+eDx+y/v1sZMhwOV4cdOnA7iuuREZEQtgZ2XbSg3gSL6InBkKUQcGGQA+1Sq7x1oG3XK3yMAQGG4N0ruAJsv/jnXhyzZrPP1+z5iSEhyQkhIyMT8AvmLtv5124cOK91adOrX7vBISOiI8LGTkpkaW8d5J3PQF94keOjI8fGZJgTYBKM6Z9yF+s/vwEuCWMHBmfEBIyiVCitTWzq7JW8ioZQYi2N2i8CVeTpCxDoAfXlEaSxBMkveoNXGmeIkjqNQQGm/hHyJzw6Rs38V7JhsDhP/5z/MbI14vHJCSGRkKI2oOx+5HjK/EMekeM3bWg/6j+VD7APTrQAPLLm1tS4taMrjzoobYRH+2IYJ/lmThYlx4yMKSfYfO15Hba4Jc3fum+Xj1B6N2TEIA7wn5qt0LJBukdp+0RgCJsE3bK3UkvQkBO1Sp3T42OGoPcTcLO1StWrL71yY6Py+Xuv+LrN3/C0NY7UPPLXThzi89qxDYh0THS4OGuVlEXTbC7MYiC8Vb5xzs+ubV6xQq5+y0MvfsLht9phTM/3YTTBEgBDWFJslaiIAR6gYtWoVHI9EPBJFMYFFqWhMcgJhaPHMCjsRCLR2JhwgGIZTWfHSw5jlWQcrzk4GclxyAFq44RIBFkKithVaSHtDO1qNAoRKOooDfgICY+xAQ4xKowsYX/aIGDXOo52CTIYT6RSR4saJRwEUJqf5gJ8/ERroQi3mconBJ20xuSvkSFCENpnnU9vYGNBKCGEKE3zH/+rgYm4t9hPm4mQHJtEczs0LMBNEJxo6WlUVb3LIcIZJmtmSXLWiWb1hACXWxW6S1XuHGjULjpwM3dEOiucKMabwoPooOM0dHGoOh3M9PSMrPS0qwH2p88bW9/+qSd/mJ/M45GdOBDbOnoAHdQdlh/g9VQjMtxGb6Ly6GYECCnCGHzZXWkOyFKUSFTaCUUOgUxeBGMMABiLBOBCedjoXtMpz9aCJCFhDC9rJUMsO/RaCImyYo13nIXRRgYAhm3ZrmLHA7TxZbYChgQOiGiYH782blzL6Y9hD6joo0tK4GhxbIf/KOS14yZlRM+GpR638YvU3akRbasJEAKbc0sVtZKhhACGoXdYV+enwMNE711HHLs76m2vHxeQcG8pNNZWV9PfQDdtpdUVOE9fJLbMCvtx/z8jRvpTmBvxE+e9uoQ6DlI/OfRNZ++0v9c5bVbOh9w9w+Yn7awkKNyJiFssayOUG67riAKosKg1kjYTI/hWih4BYy7d+Nt6yFWYj0slFnmWLEaImAgAVJqa2ZRsjquGyUfwMUlahV5SVC+kRrBz1rrkzjsJ1BhHaK5NnPy31J2Vv7lvfhPJsnq0IL3e/fCuzfv46+DB0N3X981RYtL9HpCSbGtiaXLWkgP4kNIVzwDO6q48CU91CqqGUwVbkQM9KDF5owMszkrCzTxm8dW7GP+H8785vqTm/jrExgGw6K20QcbVhdv2FBcvJH+Ax8PHVp/ZcwY271OfADzYDu3GL6ztYQwk6yOyPnO1CCCuFY4hHK8Cv+ybpbVXe6wsMs8cqy0NbMEyZI1UuToIqHWCYDO8+PmbQwKVjo7aLzlNHvm0qUzZy5bijW5S9q+u9y2aP67G/HeL/jBrow3UjIyUpIz6Y7CrKzlKzKyCgv1+wpO/vDDyfx9Q3S16+vv3at/vxaSUrKyUt7IyCSUzLddY3GyZtKX68pk17+JwzGHMMNgd64fbx0411arPC7Ebx77yT6Z/4ezzl9vbwLFE7yCV6K2gWl6RsZ0c1aWCnoNe63u+zFjiO1eB7jjFpyNhVg4kLY4VUgItaMA0zviuj2sO7FgIv6d6XELHsXNhMJCbJJ6yhycQdAonX1r6+Mc4CEhj3AOt3B/TSE5rIBt5+fgStVgBFZguS14dd5golCOzXj7GXzyACoIJSmgZwVCg10KJYc/US2mMJF37bxBVQ/pkft/mFFpBD6l1EnwEso70PwAZzwDL+4XvxDCfGWtRJAsj0spGoOCw+Fl5+eH20cKZHIXOG6nPvh7WEJq+NCpU5P+y5x+PuObf0WmpUTqADgfgs07Zm6MezM0wW9s5Lgo6Dki5NSe2OKpyRFJoa59e/N15VjD1soWkh4kiCOj46QMgcFKjZEfps4RVSUpiMKN8FP27A2awURyAHe1cDHzzTczMt58M/NkrS4revf5r/eMe9t72/vf4TMYbk0o+9PUSV/mYCWaYQkE/WilYu6KFbkLVqzAHxKNAQ++qrkf4O+7bit+iA14Ebf5+x8ymeAKbIRiuIzPOO2TOMkhCTO6c34mcv8QREGk2RvAE0/DbNiC16bi4lS8xs5Zdwm5HX6Qi6VEIIWEsLWyetKNKMhgHqccriA4f2jFFw7DfAF21JbkLllXW/vO9BnzcBA0PevcWvofn6EFG3AQ3YtR5ryCOTQK9yRMnTr5/henNlX2UtQe+uErftLbbc0sRNZK+tlZiUM/Dj7CozvXHAuJ2jEFr+BXEAbDpuyMjC2NrdyzpzK2NNbPxwc+gHwogA98fPB41Bi0WS1oGxPFNbDegZrdpMitsMcrDYjSIr4AhxIObt16ENfDaJgHEViNH2Itu2AJbwAXkP0I3fGvuAgX4l+4nFWEsBhZHY/bvk5aLCpEFmNJEyqta2i4tYYuk1CyGi1YQIAcI4SlyOq6MG/eP8W6hkZYq/GaUMku875WLiGQxbZmNscRwRQao6j4N2XIFZIyhOxv4NspFxfjT1gL4TA09WBs2F/MVXsr/jwsEnrDgKfWpPETYAss5DoxDMcTCZOsaHuGFgUBSSPR9l0oxRe7WA96yAU9XsNSvCars56jIR1+dLs1m+/8ACFM6xjzYojigFCA9eBrWQu+7LIUOg1oASZc5GNybM1Cq6yO692BcUZpkJtc9NblJJ+Zueht/Ihuuo3Ppl+KgeSUqYuKaBswS3f89X4Q1wYh7PxzOUF0BRFcFOJi0MM/IQ594S4ex/JiSdjDNM56xJJHK/ainK/dRAgrktVxvmSQFm0CPc2T1UlUgQBJJoQtk9WRnnxuL+AMTNAICk0ymA//J6Rj+f0K5BkRLe3wYwesC2lJZxIfl/fiPJWiZAKgEPMgFCqA4VlMQ4usrvMMC+3wY6GdZ7j9TbU1s8UOBsWjThfOROxGKA4mNDs3Ozt3QXa2dRW4ggAMXPEJWtCKT9idR/gbPn70CHpCr0dIoQjWYT6uxFWYD+v4CpWOvXQjyi5+qhUHM85ENAoRzhdsXrx4M5phGxihDz7CC/PwGmvEmPSCgvSn1588uW69LMmKdyRZFdwCZc+Nj39TF0+XrtLTTb2VrmjDJ055l+ef/AafObbhKQiwDpY/l/UZ7oo9ViYnXbdCKFlDCLssqyMqyeIHgieIgk6v85MUO5ijywvY0b82xh9646kj3XrFz03Da7AfBneWWZ9uKJidvZTWuI5Js96BArf+n1oPy+q+/deOY7Q7zp6ek5NGQIr9nMXqCQEe631eSnYGwb9zNj3gjXJgzVn/zJhea567YPLqoiP78Xdsm38je0nj2zn5CbG0dMrn5Rfu+g/Dm2OjkhPCJgUMj/hx7883jEEQkJQ4882xGXxTJJUQlier47HOiRnUgtdwDRuAa9hVoIgEyBxbM8u0+wr3Lzvx4L5CxcF0DugXZGQsAH0bPsbff6N64aCl2ztFRe8ITy2J+B0+ABVfKYQQtt3OhLQgIT3NBhfwxV2YhbvAt53d6PCTcIY49N6TEIXoBQYvHhR6gAh07srfy5KAHcCH+z/BX2V1ncfpWesoFt3hJ7hZWvkqXoSwY04MdJW8kjsmO4aXsBlv4SU4hskQAG6ggABMgRZ0p+30BmqhwSoSIN0cXt2NexAfqRAV3SAMvEEDYWiQvLmKpljyrEdorIPVr3d6nFoi9iCuF9qssfSrznv0E2uerO6xRYOWx0Ijz4L2YptQKVfZGY5aozCoRdgLlrY2ZHJVdUdqNQEy/0XG4woagDjB/Yalhac8cs5lwB/bBD/HHArRaFBojIIfsrY2uerpT9WyvXyOEKHKqW1X0PBpaDMcbcOv8EwbHJXVWa/CULxKh3KdERzALmODlGGpRSO73OmPDdV8lnOshVrkmc8laQKvs7hJnonrIJ97ZJqtmSWxZaQ70XbhrKGgVYjPOYZocPAcYxgYBnvQU7tXpU5ctAI02GjcO+vLOoTuF7JmzT47d8bX74CikfZOyoxN/dsuVa51ZWFMwjdHaz8PGDfeOLJjiO4nQkmZrZnlyVWkB+n/MqsBzqLsOZ5Oz0mbkPj29Onz5k2f/jZmB5emnqv//nRG2TC8Dj50aOXx45WVx4/T4GnT8Du8hXfx2/QZe+WSnVbZmpmWFf7v0d6xmIlpY/anoxWvgw6E1H2TX/9zYumOHaVTtkaE+PnBCFCBGkJefQ0fm0Ydq6o6EjKSayvV1sxGyVXETZKdu5qkJKrg6akHdKHzgif44HX/bRmnv68/l1qK5c6tCDV08rMHe2ekQxD0hf4wfBr2cWzGieaFbBlRcT94Lr0hkCjUop3GC/Zsh8Vlfr8E72A9DHzyDJRWV9jx54zauU/pwncy8nuYXn2V15fAHcLwGj7OW71qZDjMXpS3LJcAOUiItAulZC1qCTKMnNKOAjXPRJp5GQEbsBXcqm49uh3hz75Kb7KsFIqa4r7Z2TScUJKOKSyaFZIeUp7a9Qyl2OuAuVDoohxPoyhoFkybmps7ddoC0P6Gv049Mm3ygbfeXeL3Qebpn3+uNpf5gZZGlB098tH2I0fxU/ztV6/+POtY/G5BQhy8BgDdYURqYqmDLfg7dqAQFXYBFM6804P5Y+Of4hJSsRE0g8rmfFJJ662+dH9BdkmhtUiusu6elnmVUFJKCCuRrySuPN9VSlmCUWL3CrGRRsLbFgo52ASDQIsNzGxZ2dREywWK+/k5lWKKkChfSXpxRNWq5BrRaEdUozSHkHj0CtbeS0/EehqHDaD1s9Q3zVstJDVdgGTiOIODkhe8xD0OghbMMBNT4DSewouzsEGuslyCQkyzRtCeZkxyIn6UXCVVmKS6jspjFKh5QlfMl0tMv4e1l4/BVcHc1Pnl6nlNPxAgiYSwYraMeBMi+ZlHP9A49dblh0EtvaSHxcyYzfNbdYGBQx4OCQzUtdb1mxcZ+Y7QOi7ya6y1rqeXCpOSl1kD6KVlyUmF1gBmXhQxcZLzZNiyfz8ZdZeTiX/rDyezdPYHy61FzFzFD4bbl62ZzWfLnnOaF7m+3RfciMab0OzZ+fmz5+TnWzdBv4ct0A/vtDzEO0LJiT17TvAHK6EPhOIZfISP8AyE8pnLMJnlsWV2D9Y+F8wBOy+Z8kmONMPKHB4M6U4PLrcel3evmpGO3+JdvIXfTYNHTgemJBWT2ShJco4QXQDhD76gEKHIOSFsd6LbNn+OGjTAMZ/1Qto0GA79oS8Epc+oetbOY4eGM08JITjX4FDQG7po2JMVDV85cdoGXV+lZHeH80YvDBL8XnttTJju7XlWCzMfNM8e0F/i3LZm5seWSazFiY2DqLM+8YKr+IOzfiHcmPS3lPRZ/90jqWJb862M73NmnE/LmjOhZFLVjnvfT/+ChdpIkDFkREKgoNJ9uumzzzQaIKaRo0NGjPZ211WuqzzCi/hkPiEsQFbusBG1w355rLFXKQ9DEa4cP6Wp3XIYf4aBsnL8qsnaMmFM019+pKwJwvgcFRLGm/kcL/EZR9SqAG1kfPyb3HMHbZtd8VdYS69ZkwqyNy6nxZ0Ve6dlfk+AJBDCVjKzPcKKIHoBW4k78SPcCb6/tjJzZwUzW8qEOcTJaJhZYjQGidEYJEbzeE3Bw7y1jy/gvXVr8R4zW/ZSo/WCkNpZQaOsJ/lIEyFsBzNzT3elfIirtFIBroUduP96A+6HciyG5JOfM7P1rvU4FOBaGk374mGI4+NHYQrbzsykj8SY/YDjTDiACEqRnhu1Z0lbXmqSnwcmQxCQ3yGooHzzjdD5o9kYqy+t5+M5ew9h5uf8Rs35zUmhyPp3OtEym8ZZv2Hm21Zzw21aQYAcwsNsgFzFKx0yfiShEKSzrxkKzgAxAKSsfAA3bzag7NmnczeGhW2c++mzsmXZUenLl6dHZZd+ubWx/qOFXy7YXt+4pTqp9PKe95TqdbsvbppCANpxAL0mH2Cvu2sU9FqzfMBTztcIkCN4mIn29T0di5qGwXMpPPiiL6TwgyMF2dHphctnjJtdUPZ0X05JWFhJzr6nZaXJpRd3r1Mr39tzuSS5eosky6Ky+satUt0HLrECwY9HWFBzc9Hr9HZPMtpdyMOTmxMrmFAan5rr0WNiliGuJCbuw8nGWTE9PBZNi3pf8PtltMnQnXn3HRl+OzTYY5CsuymUUGjGDbSFmV+6CVMalLTFXgwSz2mEP4FXhx8thQz8mFfMhspGCbvlAY6KmUGt0RrUGnr8wQNc/OCBPKC9vZ0QAQgcEOpkrRJL8yUEjM9RSu0kaaOgC0kL9FArNDJRLQrumTmzQoOT5wUWxK366MSpXW+9lVj6+vitsV8crkElPWRNYP0GBo0IGJFVERK8fvF7a14JCBC9T/Xvf+C/8PU8KdLlkRLmzjTSjRgBdS9eKFPa/zB3nhqgXx+8D2r0Y5qWxsYWeL8Y1jt+8B16CcnCEWfOB4EenvabMqfcnl3QnWaPXervHxA4bPjSyJLq0yXRs9Kjo2fNlLUahvvnR0YsHeZvqP6gpKZyVnR0+sxx0bMIQB1rYd3t/BZE0NBWeAU3neX8lmNlDXUXegtFL99KCEW4hQjgDgeEO1JVr49kCVxb/8eNGWi5ppRn9+6tPbNv71mYO37KlPHjp0yhyftp1Rc3fqr+orERqpbn5BQW5uQsJ5TUkBI21akzJVfVUCp9Qw3UoR+o8AH8Q/qlxvtMg3nFuISrzPmD6/0QviPYbUnrrDo+rzBKDFbhVKG9EmkKNgqD7HYGPcISUkOHTp06+eiM9PMZ529HpqVE6AC48eH8HTNLJr45atJrvOyIj51lx9eTwkGmVhGbzV7Tc5nrpuNswc2FbCQEFtts9uqU1K5ztA+S2qXajdT+6kv9pVqGS46bjtfD3VxIiaNdqlhI/Ye/6C/VPrawFLbQjpQurqB3BZMrsBR+9VWFx/BEFcTgsSoYBzHCBTyOx/ZCNB7fCzEQXYXHIZrLLuW50tzBL8nyx/YNjnYp/5FnuulIBCFucpJBiEPCQqk1yt6q5612vshbC7r0tXPREDcdiZdal0qtEoORZ7npyDIK7nIea2w2e9SSZkjuMoO9NeB56wwJCaXVnLjt5KZdeKmTkXI77ynzEs7KQ8hAQkCv0+skeNRI1syLDxKQGiSzpnNMgqufl492Y1aaT7RvmFrr5qPnvyNkSVoqHxA2qtu6rV4D/fq4hY/stm5rX2KzOX3MLi+PhXCKXaaHuVdxuXi2SQ+3/79v4JCwVoiVqxz3i0qDQH/Bc2frZwproQ8sx1X/3kfQKKk7jDxbny5XYZv9DpKS7cJaFiL16eGcyfF9Gc/V1qfTbniuts7snBYfOaanpOwPI/kdp/QtEAiprU+3PpX+OBeD3o5FAQiUCjz2e0r3kyZ7jOiCYvphAMRkCF4RPb440BhsCjKsHh+9KigwmHaMLw40GIMDg1ZFjy8OCjKZggzF/K5IqqRIt6UuDmlE5yPYS6SzXnzzW1TnI93tnmOlwseSXRjB00VUi54uEaDJXyUEWb5dlQ/3PuD/3FyVz08ECRGusom8tyu46BUahYse6CHwlnqAD5uIjfmrLN8KQavyObV8aX5X0JtEo6g3ASvt2g3u8f9ursrHxj+sIYLJU2FQmDyBeuN1e5+fXshm7x9Be7IS2sGthN/ORLAJnUdpR4vEVUTmL9svRQqDp9rD00OtctHog41Bep1eoXLReBuDTIZATwUNTuzW76/NC1n/kPo3PL833v7a463Jsv1yrWFURPH6twb6x0eM1fezuG96tfxd9Wi2id8BkNMshL0r8fJAHuBN7iY73LsQkEskQMdRFPp6u2v69Oz5+5XgJf2VA/Ag3lSFhfccOGRoqJYmjJjjDu//Ft69Wy8NzsHRg+W9Ct7z9vH2sMdyIuyWtf/vsVzWLsVyKWIJx6Ve9oi1E/rjz2dl7fhU8mTWIpyVPeUY3MWTjV1d2WhQydUOZw6WuQztP2jIxpwUnwm60Wo9d2Y6N0U7TjbIW2CvjA6UD5yzql9ffe8+o0NkKvmclR7/AzHKuZgAAAB4nGNgZGBg6GNSYdBmSGVgYwDxEICVgQUAH60BVgAAAAAAAAAAAAAZAC4AZgC0AQUBXAFqAYcBowHJAeIB9AICAhACHgJbAnQCpgLkAwIDMwNvA4MDyQQFBBoEMwRIBFwEcASsBP4FGwVRBX8FpQW+BdUGCAYiBjwGXAZ6BooGpga/BvAHFQdNB4EHvwfSB/QICQgnCEcIXwh3CIkImQirCMEIzgjeCRcJSAl1CaYJ2An5CjkKXAp6CpoKuArSCwYLKQtWC4YLtwvcDBgMOgxcDHIMjwyvDM8M5g0YDSYNWA2FDZ4NsQ3vDg8OPg5NDlsOiQ6rDugO9A8ADwwPGA8kD0YPUg9eD2kPdA9/D4oPlQ+gD6sPwQ/wD/gQBRASECQQNhBTEHAQmRC3EM4Q5xEAERgRJRFTEYQRlxGmEdgAAAABAAAAAl64NsuhRF8PPPUAHwgAAAAAAOD60TkAAAAA4PrROfxt/NkF2whUAAEACAACAAAAAAAAeJwtzbFKQgEcRvHfPyIamlqdJBqlKULafIJoCLmIg0OEEBIiEiEhEeF0N3EUiXC4yB2iqeVOzQ0+QDhIL9AYgcTHGc5yvu1PV8TK2pZnZYexjvs4dqsW7ahE4cadd10Dl1IPngx1ooiu+mbfdpQNTIzMvekZyVzr+XKhr2Gm4dFQoq2Kkl3deNGJo41/aBqbSzQstGRSqYXEuUzLWBIHMh1TZzhxaiaPH6/qsYpK0I9SLKOIfYVc2Vy2+e5ra2tqSDetqak09mIJkUduYhxU1fz+MzOJSixj7w+4y0GcAAB4nGNgZGBgz/0ny8DAcvFP7r8frLcZGBlQASMAoIYGp3icY2Bkuci0h4GVgYHVmHUmAwOjHIRmvs6QxiTEwMDEzc7JzMbCxMTSwMDAzMBwIIEBCgLSXFMYFBgU1IXZRP6JMM5iz2V8zMDAwAiSAwDwtguHAHicpc8/S0JhAIXx5/pnF3VQMHq9g30Nv0jQEEJ9gFrKRUFwMqQQFMQ2b4QOQWKDODo4SIN4ict7x4YG0SmEE1xobugsz/aDA8SAOJAljhM14aSAMmWSQJUBT4x55Y0ZcxYsWfHOGp8PQj75YsuObw4ma/LmyLimVGy76dLlSUYCDAO8SJj+KWRMzhQiofUrKNRME71opGd5GupRffXUVUcPutedmmqorppudWMvbMWe2zN7GuyDK/94cx19+td+ADtgXPR4nIXQvU7CcBSG8V8FPydHx/9k0CghMjiLLg4umji4ldJATWkJBRNujktx9DoMTSHq4vacnPd9cnJw6E1L1D7GmoYjwbrhPUc+G2659NVw+wfvO4tOGz5wHnXcK82szGXGJhaCjsSF4EZPT18wtBIMZBYqC3Op2NSV4FEh0RXcyeWC552rqqdUJTX3ITXSdeJB6l3s1VKQmIgVxnUyiGt/kCkEM0tDuUwiGClNxfXur+eltmwMT0qF0kApN/o3F3bJ1/rSSlZvNj/o6rv9Zdj2t+3rbfsbqs0/ZQAAeJxjYGYAg/83GKIYGBgYGdAAADNAAjYAAAAAAgAIAAL//wADAAEAAAAMAAAAAAAAAAIABAABAGAAAQBiAGQAAQBmAHgAAQB8AIoAAQABAAAACgAcAB4AAURGTFQACAAEAAAAAP//AAAAAAAAeJxjYGRgYOBisGNwYGBzcfMJYVBLLEpMYjBIrizKYTBIL0rNZjDIScxXAJEleQwGDCwMDAwM//8zwAEArzsM1g==) format("woff")}
+
+:root{
+  --bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0a0a0a,#f2f2f2);--ink2:light-dark(#6b6b6b,#a3a3a3);--ink3:light-dark(#a9a9a9,#6b6b6b);
+  --line:light-dark(#e7e7e7,#262626);--line2:light-dark(#f0f0f0,#1b1b1b);--fill:light-dark(#f4f4f4,#161616);
+  --pre:light-dark(#fafafa,#111);--off:light-dark(#ececec,#232323);--yrpre:light-dark(#f6f6f6,#141414);
+  --sk1:light-dark(#f5f5f5,#141414);--sk2:light-dark(#fbfbfb,#1c1c1c);--veil:light-dark(rgba(255,255,255,.7),rgba(0,0,0,.6));
+  --mono:"Tmono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --pad:16px;--r:28px;--gap:8px;color-scheme:light dark
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#fff;--ink:#0a0a0a;--ink2:#6b6b6b;--ink3:#a9a9a9;--line:#e7e7e7;--line2:#f0f0f0;--fill:#f4f4f4;--pre:#fafafa;--off:#ececec;--yrpre:#f6f6f6;--sk1:#f5f5f5;--sk2:#fbfbfb;--veil:rgba(255,255,255,.7)}}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.4 var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+body[data-stage=intro]{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button:focus:not(:focus-visible){outline:0}
+.lab{font:700 10.5px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.lab.ink{color:var(--ink)}
+.lab.tiny{font-size:9.5px;color:var(--ink3);text-align:center;margin:0 0 14px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-right:9px;vertical-align:.06em}
+.dot.busy{animation:blink .7s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.circ{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;padding:0;transition:background .2s,color .2s,transform .15s}
+.circ:active{transform:scale(.92)}
+.circ.sm{width:36px;height:36px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.chip[aria-pressed=false]{color:var(--ink3)}
+.chip svg{stroke-width:2}
+
+/* ===== entrada ===== */
+#intro{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;
+  padding:max(18px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom));overflow:auto;
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s .7s}
+#intro::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(light-dark(rgba(0,0,0,.14),rgba(255,255,255,.13)) 1px,transparent 1.5px);background-size:20px 20px;
+  -webkit-mask-image:linear-gradient(#000,transparent 52%);mask-image:linear-gradient(#000,transparent 52%)}
+#intro>*{position:relative;width:min(100%,520px);margin-left:auto;margin-right:auto}
+#intro.out{opacity:0;transform:translateY(-16px);visibility:hidden;pointer-events:none}
+.in-top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.in-mid{display:grid;gap:20px;justify-items:center;text-align:center;padding:18px 0}
+.clock{width:min(76vw,330px)}
+.clock svg{width:100%;height:auto;stroke:none}
+.clock .on{fill:var(--ink)}.clock .off{fill:var(--off)}
+.clock .tick{animation:tick 2s steps(1) infinite}
+@keyframes tick{50%{opacity:.12}}
+.quote{margin:10px 0 0;padding:0}
+.quote blockquote{margin:0;font:800 clamp(25px,7.2vw,34px)/1.08 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+.quote figcaption{margin-top:18px}
+.in-bot{padding-top:10px}
+.cta{display:flex;align-items:center;justify-content:space-between;width:100%;height:62px;padding:0 9px 0 28px;border:0;border-radius:999px;
+  background:var(--ink);color:var(--bg);font:700 12px var(--mono);letter-spacing:.22em;text-transform:uppercase;transition:transform .15s}
+.cta:active{transform:scale(.985)}
+.cta-ic{width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}
+#intro .in-top,#intro .clock,#intro #in-date,#intro .quote,#intro .in-bot{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+#intro .clock{animation-delay:.08s}#intro #in-date{animation-delay:.16s}#intro .quote{animation-delay:.3s}#intro .in-bot{animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-height:640px){.in-mid{gap:12px}.clock{width:min(60vw,250px)}.quote blockquote{font-size:24px}}
+
+/* ===== app ===== */
+.wrap{max-width:520px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) var(--pad) 140px}
+.top{display:flex;align-items:center;justify-content:space-between;height:46px}
+#status{white-space:nowrap}
+.top>.lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:10px}
+.top .pg{flex:none}
+.hello{margin:14px 0 18px;font:800 clamp(40px,12vw,54px)/.98 var(--sans);letter-spacing:-.05em;display:grid;gap:8px}
+.hello small{letter-spacing:.2em}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px}
+.seg button{height:38px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font:700 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.pager .lab{min-width:0}
+.pg{display:flex;align-items:center;gap:8px;flex:none}
+.hoy{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font:700 10px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.hoy[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stripbar{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 calc(var(--pad)*-1);padding:6px var(--pad) 2px}
+.stripbar.hide{display:none}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--gap);margin:8px calc(var(--pad) + 1px) 6px}
+.dc{display:grid;justify-items:center;gap:8px;min-width:0}
+.dc small{font:700 9.5px var(--mono);letter-spacing:.12em;color:var(--ink3)}
+.dc b{width:100%;max-width:38px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 13px var(--mono);border:1px solid var(--line)}
+.dc.today small{color:var(--ink)}
+.dc.today b{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dc.fut b{color:var(--ink3);border-style:dashed}
+.strip.m .dc b{display:none}.strip.m{margin-top:2px}
+.strip.m .dc small{color:var(--ink2)}
+.list{display:block}
+
+/* ===== tarjetas ===== */
+.card{border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);background:var(--bg);margin-top:12px;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--fg);display:grid;place-items:center;font:700 12px var(--mono);letter-spacing:.04em}
+.ttl{min-width:0;flex:1}
+.ttl b{display:block;font:700 16px/1.2 var(--sans);letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttl span{display:block;margin-top:4px;font:400 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pct{font:700 13px var(--mono);letter-spacing:.02em;flex:none}
+.more{flex:none;width:34px;height:34px;margin-right:-6px;border:0;border-radius:50%;background:transparent;color:var(--ink2);display:grid;place-items:center}
+.more:active{background:var(--fill)}
+.more svg{fill:currentColor;stroke:none}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--gap)}
+.mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--gap)}
+.sq{position:relative;aspect-ratio:1;min-width:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--fill);color:var(--fg);display:grid;place-items:center;
+  transition:background .2s,border-color .2s,transform .15s}
+.sq:active{transform:scale(.9)}
+.sq svg{width:44%;height:auto;stroke:currentColor;stroke-width:2.6;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.sq.on{background:var(--c);border-color:var(--c)}
+.sq.on svg{opacity:1;transform:none}
+.sq.today{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.sq.pre:not(.on){background:var(--pre);border-color:var(--line2)}
+.sq.fut{background:var(--bg);border-style:dashed;opacity:.5;cursor:default}
+.sq.fut:active{transform:none}
+.sq.pop{animation:pop .32s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+.mo .sq{border-radius:10px;font:700 10.5px var(--mono);color:var(--ink2)}
+.mo .sq.on{color:var(--fg)}
+.mo i.o{aspect-ratio:1}
+.yr-wrap{overflow:hidden}
+.yr{position:relative;padding-top:15px}
+.yr-m{position:absolute;left:0;top:0;height:12px;width:100%}
+.yr-m span{position:absolute;top:0;font:700 8.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.yr-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,var(--s));grid-auto-columns:var(--s);gap:var(--g);cursor:pointer}
+.yr-grid i{border-radius:2px;background:var(--off)}
+.yr-grid i.on{background:var(--c)}
+.yr-grid i.pre{background:var(--yrpre)}
+.yr-grid i.f{opacity:.45}
+.yr-grid i.t{outline:1.5px solid var(--ink);outline-offset:1px}
+.yr-grid i.o{background:transparent}
+.hint{margin:16px 2px 0;font:400 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.empty{margin-top:12px;padding:36px 24px;border:1px dashed var(--line);border-radius:var(--r);text-align:center;display:grid;justify-items:center;gap:10px}
+.empty h2{margin:6px 0 0;font:800 22px var(--sans);letter-spacing:-.03em}
+.empty p{margin:0 0 10px;color:var(--ink2);font-size:14px}
+.empty-art{display:flex;gap:6px}.empty-art i{width:22px;height:22px;border-radius:7px;background:var(--fill);border:1px solid var(--line)}.empty-art i.on{background:var(--ink);border-color:var(--ink)}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px 12px 18px;border:1px dashed var(--line);border-radius:22px}
+.notice p{margin:0;font:400 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.btn-sm{flex:none;height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);background:var(--bg);font:700 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.skel{height:136px;margin-top:12px;border-radius:var(--r);background:linear-gradient(90deg,var(--sk1),var(--sk2),var(--sk1));background-size:200% 100%;animation:sh 1.5s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.fab{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));margin-left:-31px;width:62px;height:62px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);
+  display:grid;place-items:center;z-index:20;box-shadow:0 12px 32px rgba(0,0,0,.22);transition:transform .15s,opacity .3s}
+.fab:active{transform:scale(.93)}
+.fab svg{stroke-width:2}
+body[data-stage=intro] .fab{opacity:0;pointer-events:none}
+body[data-modal] .fab{opacity:0;pointer-events:none}
+#tip{position:fixed;z-index:80;pointer-events:none;padding:7px 11px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+
+/* ===== sonido activo ===== */
+.circ.live{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.circ.live path{animation:eq 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.circ.live .b2{animation-delay:-.3s}.circ.live .b3{animation-delay:-.6s}.circ.live .b4{animation-delay:-.15s}.circ.live .b5{animation-delay:-.45s}
+@keyframes eq{50%{transform:scaleY(.4)}}
+
+/* ===== hojas (diálogos) ===== */
+.ov{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:var(--veil);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:fade .25s both}
+@keyframes fade{from{opacity:0}}
+.dlg{width:min(100%,520px);max-height:92vh;max-height:92dvh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:28px 28px 0 0;
+  padding:20px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -24px 70px rgba(0,0,0,.1);animation:up .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media (min-width:640px){.ov{align-items:center}.dlg{border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.14)}}
+.dlg-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.dlg-h h2{margin:0;font:800 24px var(--sans);letter-spacing:-.04em}
+.dlg-h .circ{border:0;background:var(--fill)}
+.fld{display:grid;gap:8px}
+.fld .lbl,.fld label{font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.fld label em{font-style:normal;color:var(--ink3)}
+.fld input[type=text],.fld input[type=number],.fld input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left;width:100%;height:52px;border:1px solid var(--line);border-radius:16px;padding:0 16px;font:500 16px var(--sans);color:var(--ink);background:var(--bg);outline:0;transition:border-color .2s}
+.fld input:focus{border-color:var(--ink)}
+.fld input[type=date]::-webkit-date-and-time-value{text-align:left}
+.tones{display:flex;gap:12px;flex-wrap:wrap;padding:8px 6px}
+.tn{position:relative;width:34px;height:34px;border-radius:50%;border:0;padding:0;background:var(--c)}
+.tn[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border:1.5px solid var(--ink);border-radius:50%}
+.pv{display:flex;align-items:center;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:20px}
+.pv .lbl{margin-right:auto;font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.pq{width:22px;height:22px;border-radius:7px;background:var(--fill);border:1px solid var(--line)}
+.pq.on{background:var(--c);border-color:var(--c)}
+.pq.f{border-style:dashed;background:var(--bg);opacity:.5}
+.err{margin:0;font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.dlg-b{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.btn{height:52px;border-radius:999px;padding:0 20px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:700 11px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.btn:active{transform:scale(.98)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-line{border-color:var(--line)}
+.dlg-m{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
+.dlg-m .sp{flex:1}
+.mini{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font:700 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.mini:disabled{opacity:.35}
+.mini.del{border-color:var(--ink)}
+.confirm p{margin:6px 0 18px;font:700 20px/1.2 var(--sans);letter-spacing:-.03em}
+.confirm p span{display:block;margin-top:8px;font:400 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.pr-list{display:grid;gap:8px;margin:4px 0 18px}
+.pr{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:20px;background:var(--bg);text-align:left;transition:background .2s,color .2s}
+.pr i{flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;position:relative}
+.pr[aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pr[aria-checked=true] i::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}
+.pr b{display:block;font:700 15px/1.2 var(--sans);letter-spacing:-.01em}
+.pr small{display:block;margin-top:3px;font:400 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.sw-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:20px;margin-bottom:12px}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;background:var(--line);padding:0;transition:background .25s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--bg);transition:transform .25s cubic-bezier(.3,1.4,.5,1);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch[aria-checked=true]{background:var(--ink)}
+.switch[aria-checked=true]::after{transform:translateX(22px)}
+.vol{display:grid;gap:10px;margin-bottom:14px}
+.vol input{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+.vol input::-webkit-slider-runnable-track{height:2px;background:var(--line);border-radius:2px}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);margin-top:-10px;border:0}
+.vol input::-moz-range-track{height:2px;background:var(--line)}
+.vol input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:0}
+.note{margin:0;font:400 10px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+
+/* ===== fechas ===== */
+.dates{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-4px calc(var(--pad)*-1) 18px;padding:4px var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}
+.dates:empty{display:none}
+.dt{flex:none;scroll-snap-align:start;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;row-gap:3px;max-width:240px;min-height:62px;padding:10px 18px 10px 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);text-align:left;transition:transform .15s}
+.dt:active{transform:scale(.97)}
+.dt b{grid-row:span 2;font:800 30px/1 var(--sans);letter-spacing:-.04em;text-align:center;min-width:1ch}
+.dt span{font:700 14px/1.2 var(--sans);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt small{font:700 9.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+.dt.soon{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dt.soon small{color:inherit;opacity:.65}
+.dt.add{display:flex;gap:8px;align-items:center;border-style:dashed;color:var(--ink2);padding:0 18px}
+.dt.add span{font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.dl{display:grid;gap:6px}
+.dr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);text-align:left}
+.dr span{min-width:0;font:700 14px/1.2 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr small{flex:none;font:700 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.dr.cur{border-color:var(--ink)}
+
+/* ===== pie de tarjeta, objetivo y foco ===== */
+.ft{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font:700 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.ft span{white-space:nowrap}
+.ft em{font-style:normal;color:var(--ink3)}
+.fbtn{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:0;transition:transform .15s}
+.fbtn:active{transform:scale(.9)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{height:44px;min-width:56px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 11px var(--mono);letter-spacing:.08em}
+.opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.days7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days7 .opt{min-width:0;padding:0}
+#focus{position:fixed;inset:0;z-index:65;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:max(18px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom));overflow:auto;animation:fade .3s both}
+#focus>*{width:min(100%,520px);margin-left:auto;margin-right:auto}
+.fo-mid{display:grid;gap:18px;justify-items:center;text-align:center}
+.fo-mid h2{margin:0;font:800 clamp(28px,8vw,40px)/1.05 var(--sans);letter-spacing:-.04em;text-wrap:balance}
+.fo-mid .clock{width:min(80vw,340px)}
+.bar{width:min(80vw,340px);height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s linear}
+.fo-bot{display:grid;gap:12px;justify-items:center}
+.fo-bot>*{width:100%}
+.fo-bot .mini{width:auto}
+.fo-row{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+#focus.paused .tick{animation:none;opacity:.12}
+.fo-done b{font:800 clamp(48px,15vw,76px)/1 var(--sans);letter-spacing:-.05em}
+.fo-lines{display:grid;gap:8px}
+body[data-fo] .fab{opacity:0;pointer-events:none}
+/* ===== foco minimizado: mini barra fija abajo ===== */
+.fmini{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:64;max-width:496px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 12px 32px rgba(0,0,0,.22);animation:up .35s cubic-bezier(.2,.8,.2,1) both}
+.fm-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 10px 0 0;border:0;border-radius:999px;background:transparent;color:inherit;text-align:left;transition:transform .15s}
+.fm-ring{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--bg) var(--p),color-mix(in srgb,var(--bg) 22%,transparent) 0)}
+.fm-ring b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ink);font:700 11px var(--mono);letter-spacing:.04em}
+.fm-ring svg{width:18px;height:18px;stroke-width:2.6}
+.fm-txt{flex:1;min-width:0;display:grid;gap:3px}
+.fm-txt b{font:700 15px/1.2 var(--sans);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-txt small{font:700 9.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-time{flex:none;font:700 20px/1 var(--mono);font-variant-numeric:tabular-nums}
+.fmini.paused .fm-time{opacity:.45}
+.fm-btn{flex:none;width:48px;height:48px;border-radius:50%;border:0;padding:0;background:var(--bg);color:var(--ink);display:grid;place-items:center;transition:transform .15s}
+.fm-btn:active,.fm-open:active{transform:scale(.96)}
+.fm-btn svg{stroke-width:2.4}
+.fab{transition:transform .15s,opacity .3s,bottom .3s cubic-bezier(.2,.8,.2,1)}
+body[data-fomin] .fab{bottom:calc(88px + env(safe-area-inset-bottom))}
+body[data-fomin] .wrap{padding-bottom:230px}
+body[data-stage=intro] .fmini{display:none!important}
+.switch:not([aria-checked=true])::after{background:#ffffff}
+
+/* ===== copia de seguridad ===== */
+.dlg textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:400 13px/1.4 var(--mono);color:var(--ink);background:var(--bg);resize:vertical;outline:0}
+.dlg textarea:focus{border-color:var(--ink)}
+.resumen{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:20px;font:700 15px/1.35 var(--sans)}
+.resumen small{display:block;margin-top:4px;font:700 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.ok{margin:0;font:700 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.ok:empty{display:none}
+.file-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.file-btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.file-btn:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.btn:disabled{opacity:.35}
+
+/* ===== ajustes y archivados ===== */
+.dlg-m{flex-wrap:wrap}
+.aj{display:grid;gap:24px}
+.aj-s{display:grid;gap:10px}
+.aj-s .lab,.aj-s .note,.aj-s .pr-list{margin:0}
+.ar-list{display:grid;gap:8px}
+.ar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:20px}
+.ar-t{min-width:0;display:grid;gap:3px}
+.ar-t b{font:700 15px/1.2 var(--sans);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar-t small{font:700 9px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.ar-b{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.mini.sure{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ===== estadísticas de foco ===== */
+.st{display:grid;gap:16px}
+.st .note{margin:0}
+.st-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st-t{min-width:0;padding:12px;border:1px solid var(--line);border-radius:18px;display:grid;gap:4px;align-content:start}
+.st-t small{font:700 9px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.st-t b{font:800 clamp(16px,4.6vw,21px)/1.1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.st-t em{font:700 9px/1.35 var(--mono);font-style:normal;letter-spacing:.04em;color:var(--ink2)}
+.seg.seg2{grid-template-columns:repeat(2,1fr)}
+.st-chart{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:6px;height:190px}
+.st-col{min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.st-v{height:12px;font:700 9px/12px var(--mono);color:var(--ink2);white-space:nowrap}
+.st-track{flex:1;width:100%;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.st-bar{width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:8px;overflow:hidden;background:var(--fill)}
+.st-bar i{display:block;min-height:2px}
+.st-col small{font:700 8.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+.st-col.cur small,.st-col.cur .st-v{color:var(--ink)}
+.st-rows{display:grid;gap:12px}
+.st-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.st-dot{width:12px;height:12px;border-radius:4px}
+.st-n{min-width:0;font:700 14px/1.2 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-n em{margin-left:6px;font:700 9px var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.st-m{font:700 12px var(--mono);white-space:nowrap}
+.st-p{grid-column:2/-1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.st-p i{display:block;height:100%}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-stage="intro">
+
+<section id="intro" aria-label="Frase del día">
+  <div class="in-top">
+    <span class="lab"><i class="dot"></i><span id="in-month"></span></span>
+    <button type="button" class="chip" id="in-sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 9v6M9 6v12M13 4v16M17 8v8M21 10v4"/></svg><span id="in-sound-t">Sonido on</span></button>
+  </div>
+  <div class="in-mid">
+    <div id="clock" class="clock" role="img" aria-label="Hora actual"></div>
+    <p class="lab" id="in-date"></p>
+    <p class="lab ink" id="in-next" hidden></p>
+    <figure class="quote">
+      <blockquote id="q-text"></blockquote>
+      <figcaption class="lab" id="q-by"></figcaption>
+    </figure>
+  </div>
+  <div class="in-bot">
+    <p class="lab tiny">Con música ambient de fondo</p>
+    <button type="button" class="cta" id="go"><span>Continuar</span><i class="cta-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+  </div>
+</section>
+
+<main id="app" class="wrap" inert>
+  <header class="top">
+    <span class="lab"><i class="dot" id="sdot"></i><span id="status">Cargando…</span></span>
+    <span class="pg"><button type="button" class="circ" id="stats" aria-label="Estadísticas de foco"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></button><button type="button" class="circ" id="snd" aria-label="Música ambient"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="b1" d="M5 9v6"/><path class="b2" d="M9 6v12"/><path class="b3" d="M13 4v16"/><path class="b4" d="M17 8v8"/><path class="b5" d="M21 10v4"/></svg></button><button type="button" class="circ" id="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></span>
+  </header>
+  <h1 class="hello"><span id="h-day"></span><small class="lab" id="h-month"></small></h1>
+  <div class="dates" id="dates" aria-label="Próximas fechas"></div>
+  <nav class="ctl" aria-label="Vista">
+    <div class="seg" role="group" aria-label="Periodo">
+      <button type="button" data-view="week" aria-pressed="true">Semana</button>
+      <button type="button" data-view="month" aria-pressed="false">Mes</button>
+      <button type="button" data-view="year" aria-pressed="false">Año</button>
+    </div>
+    <div class="pager">
+      <span class="lab ink" id="period" aria-live="polite"></span>
+      <span class="pg">
+        <button type="button" class="circ sm" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="hoy" id="today">Hoy</button>
+        <button type="button" class="circ sm" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </span>
+    </div>
+  </nav>
+  <div class="stripbar" id="stripbar"><div class="strip" id="strip"></div></div>
+  <div id="notice"></div>
+  <div id="list" class="list" aria-live="off"></div>
+</main>
+
+<button type="button" class="fab" id="add" aria-label="Nuevo hábito"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div id="tip" role="tooltip" hidden></div>
+<section id="focus" aria-label="Sesión de foco" hidden></section>
+<div id="fmini" class="fmini" role="region" aria-label="Sesión de foco en marcha" hidden></div>
+<div id="modal-root"></div>
+
+<script>
+const QUOTES=[["Empieza el día diciéndote: hoy me encontraré con el entrometido, el ingrato, el insolente. Ignoran lo que es bueno y lo que es malo.",
+"Marco Aurelio · Meditaciones"],
+["No actúes como si fueras a vivir diez mil años. La muerte pende sobre ti: mientras vivas, mientras puedas, sé bueno.",
+"Marco Aurelio · Meditaciones"],
+["En cualquier momento puedes retirarte dentro de ti mismo. No hay refugio más tranquilo que tu propia alma.",
+"Marco Aurelio · Meditaciones"],
+["Si algo externo te angustia, no es la cosa lo que te perturba, sino tu juicio sobre ella. Y borrarlo está en tu poder.",
+"Marco Aurelio · Meditaciones"],
+["Cuando te cueste levantarte por la mañana, piensa: me levanto para hacer el trabajo de un ser humano.",
+"Marco Aurelio · Meditaciones"],
+["El alma se tiñe del color de sus pensamientos.",
+"Marco Aurelio · Meditaciones"],
+["Lo que se interpone en el camino se convierte en el camino.",
+"Marco Aurelio · Meditaciones"],
+["La mejor venganza es no parecerse a quien te hizo daño.",
+"Marco Aurelio · Meditaciones"],
+["Mira dentro de ti: ahí está la fuente del bien, y brotará siempre si siempre cavas.",
+"Marco Aurelio · Meditaciones"],
+["No pierdas más tiempo discutiendo cómo debe ser un hombre bueno. Sé uno.",
+"Marco Aurelio · Meditaciones"],
+["Haz cada acto de tu vida como si fuera el último.",
+"Marco Aurelio · Meditaciones"],
+["Qué pesadas son las consecuencias de la ira, mucho más que las causas que la provocan.",
+"Marco Aurelio · Meditaciones"],
+["Pronto lo habrás olvidado todo, y pronto todo te habrá olvidado.",
+"Marco Aurelio · Meditaciones"],
+["Si no es justo, no lo hagas. Si no es verdad, no lo digas.",
+"Marco Aurelio · Meditaciones"],
+["Acepta aquello a lo que el destino te ata y ama a las personas con quienes te junta, pero hazlo de todo corazón.",
+"Marco Aurelio · Meditaciones"],
+["A nadie le sucede nada que no esté hecho por naturaleza para soportar.",
+"Marco Aurelio · Meditaciones"],
+["Sé como el promontorio contra el que rompen las olas una y otra vez: permanece firme y a su alrededor se aquieta la espuma.",
+"Marco Aurelio · Meditaciones"],
+["La mente libre de pasiones es una ciudadela: no hay lugar más fuerte donde refugiarse.",
+"Marco Aurelio · Meditaciones"],
+["El arte de vivir se parece más a la lucha que a la danza: exige estar firme y preparado ante lo imprevisto.",
+"Marco Aurelio · Meditaciones"],
+["Si buscas tranquilidad, haz menos. O mejor dicho, haz lo esencial.",
+"Marco Aurelio · Meditaciones"],
+["Cada uno vale tanto como las cosas a las que dedica su empeño.",
+"Marco Aurelio · Meditaciones"],
+["El universo es cambio; la vida, opinión.",
+"Marco Aurelio · Meditaciones"],
+["Quien obra con injusticia obra contra sí mismo.",
+"Marco Aurelio · Meditaciones"],
+["Lo que no beneficia al enjambre tampoco beneficia a la abeja.",
+"Marco Aurelio · Meditaciones"],
+["Aunque vivieras tres mil años, recuerda que nadie pierde otra vida que la que vive.",
+"Marco Aurelio · Meditaciones"],
+["No te inquietes por el futuro: llegarás a él, si es preciso, con la misma razón con que hoy enfrentas el presente.",
+"Marco Aurelio · Meditaciones"],
+["Recuerda cuánto tiempo llevas aplazándolo y cuántas oportunidades has dejado pasar.",
+"Marco Aurelio · Meditaciones"],
+["No malgastes lo que te queda de vida imaginando lo que hacen los demás, salvo que sirva al bien común.",
+"Marco Aurelio · Meditaciones"],
+["La pérdida no es sino cambio, y el cambio es el deleite de la naturaleza.",
+"Marco Aurelio · Meditaciones"],
+["Casi todo lo que decimos y hacemos es innecesario. Suprímelo y tendrás más tiempo y más calma.",
+"Marco Aurelio · Meditaciones"],
+["Ten siempre a mano tus principios, como el médico su instrumental, para cuando hagan falta.",
+"Marco Aurelio · Meditaciones"],
+["Muchos granos de incienso sobre el mismo altar: unos caen antes, otros después. Da igual.",
+"Marco Aurelio · Meditaciones"],
+["No te enfades con las cosas: a ellas no les importa.",
+"Marco Aurelio · Meditaciones"],
+["No te avergüences de recibir ayuda: tu tarea es cumplir tu deber como el soldado en el asalto a una muralla.",
+"Marco Aurelio · Meditaciones"],
+["Cuando alguien te agravie, piensa qué idea del bien y del mal lo mueve. Al verlo, sentirás compasión y no enfado.",
+"Marco Aurelio · Meditaciones"],
+["Todo lo que existe es la semilla de lo que será.",
+"Marco Aurelio · Meditaciones"],
+["Cuando haces un bien a alguien, ¿por qué buscas, como los necios, una tercera cosa: la fama o la recompensa?",
+"Marco Aurelio · Meditaciones"],
+["Las cosas no tocan el alma: están fuera, quietas. Solo se agita lo que nace de dentro.",
+"Marco Aurelio · Meditaciones"],
+["Borra la imaginación, frena el deseo, apaga el apetito y mantén el timón de tu mente en tus manos.",
+"Marco Aurelio · Meditaciones"],
+["Lo que no hace peor al hombre, tampoco hace peor su vida: no puede dañarle ni por dentro ni por fuera.",
+"Marco Aurelio · Meditaciones"],
+["Pronto serás ceniza o un esqueleto, apenas un nombre; y quizá ni siquiera un nombre.",
+"Marco Aurelio · Meditaciones"],
+["Un hombre debe hacer lo que tiene entre manos con seriedad exacta, sin fingimiento, con afecto, libertad y justicia.",
+"Marco Aurelio · Meditaciones"],
+["Qué extraño es que cada cual se quiera más a sí mismo y, sin embargo, valore más la opinión ajena que la propia.",
+"Marco Aurelio · Meditaciones"],
+["Habla y obra como quien puede salir de la vida en este mismo instante.",
+"Marco Aurelio · Meditaciones"],
+["Lo que es bueno para el conjunto no puede ser malo para la parte.",
+"Marco Aurelio · Meditaciones"],
+["No es que tengamos poco tiempo, sino que perdemos mucho.",
+"Séneca · Sobre la brevedad de la vida"],
+["La vida, si sabes usarla, es larga.",
+"Séneca · Sobre la brevedad de la vida"],
+["Sufrimos más en la imaginación que en la realidad.",
+"Séneca · Cartas a Lucilio"],
+["Todo, Lucilio, nos es ajeno; solo el tiempo es nuestro.",
+"Séneca · Cartas a Lucilio"],
+["Reivindícate para ti mismo: recoge y guarda el tiempo que hasta ahora te quitaban, te robaban o se te escapaba.",
+"Séneca · Cartas a Lucilio"],
+["No es pobre quien tiene poco, sino quien desea más.",
+"Séneca · Cartas a Lucilio"],
+["Lo que necesitas cambiar es el ánimo, no el paisaje.",
+"Séneca · Cartas a Lucilio"],
+["Al que no sabe a qué puerto se dirige, ningún viento le es favorable.",
+"Séneca · Cartas a Lucilio"],
+["Ordena cada día como si cerrara la fila y completara tu vida.",
+"Séneca · Cartas a Lucilio"],
+["Al que quiere, el destino lo guía; al que no quiere, lo arrastra.",
+"Séneca · Cartas a Lucilio"],
+["El mejor remedio contra la ira es la demora.",
+"Séneca · Sobre la ira"],
+["Vivir, Lucilio, es militar.",
+"Séneca · Cartas a Lucilio"],
+["La desgracia es ocasión para la virtud.",
+"Séneca · Sobre la providencia"],
+["El fuego prueba el oro; la desgracia, a los hombres fuertes.",
+"Séneca · Sobre la providencia"],
+["Si quieres someterlo todo a ti, somete tú mismo a la razón.",
+"Séneca · Cartas a Lucilio"],
+["La filosofía no está en las palabras, sino en los hechos.",
+"Séneca · Cartas a Lucilio"],
+["Que tu vida sea como tus palabras.",
+"Séneca · Cartas a Lucilio"],
+["Créeme: la verdadera alegría es cosa seria.",
+"Séneca · Cartas a Lucilio"],
+["Quien sigue a otro no encuentra nada; más aún, ni siquiera busca.",
+"Séneca · Cartas a Lucilio"],
+["Hay que aprender mientras se ignora; y, si creemos al proverbio, mientras se vive.",
+"Séneca · Cartas a Lucilio"],
+["El mayor obstáculo para vivir es la espera, que depende del mañana y malgasta el hoy.",
+"Séneca · Sobre la brevedad de la vida"],
+["Lo bueno no es vivir, sino vivir bien.",
+"Séneca · Cartas a Lucilio"],
+["Preparemos el ánimo como si hubiéramos llegado al final. No aplacemos nada. Cada día saldemos cuentas con la vida.",
+"Séneca · Cartas a Lucilio"],
+["Cada noche examínate: ¿qué defecto has corregido hoy? ¿A qué vicio te has resistido? ¿En qué eres mejor?",
+"Séneca · Sobre la ira"],
+["Quien recibe un favor con gratitud ya ha pagado la primera cuota.",
+"Séneca · Sobre los beneficios"],
+["Me alegra aprender para enseñar.",
+"Séneca · Cartas a Lucilio"],
+["Trata a quien está por debajo de ti como querrías que te tratara quien está por encima.",
+"Séneca · Cartas a Lucilio"],
+["Si quieres vivir para ti, debes vivir también para otro.",
+"Séneca · Cartas a Lucilio"],
+["Dentro de nosotros habita un espíritu sagrado que observa y custodia lo bueno y lo malo que hacemos.",
+"Séneca · Cartas a Lucilio"],
+["La ira es una locura breve.",
+"Horacio · Epístolas"],
+["Mientras aplazamos, la vida pasa.",
+"Séneca · Cartas a Lucilio"],
+["Después de la muerte será lo mismo que antes de nacer.",
+"Séneca · Cartas a Lucilio"],
+["Deja de esperar y dejarás de temer.",
+"Séneca · Cartas a Lucilio"],
+["El sabio se basta a sí mismo.",
+"Séneca · Cartas a Lucilio"],
+["Reserva algunos días para vivir con lo mínimo y pregúntate: ¿era esto lo que temía?",
+"Séneca · Cartas a Lucilio"],
+["Hay que dar descanso al ánimo: se levantará después mejor y más agudo.",
+"Séneca · Sobre la tranquilidad del ánimo"],
+["Vive entre los hombres como si los dioses te vieran; habla con los dioses como si los hombres te oyeran.",
+"Séneca · Cartas a Lucilio"],
+["Nada cuesta tanto como lo que se compra con ruegos.",
+"Séneca · Cartas a Lucilio"],
+["Algunas cosas dependen de nosotros y otras no.",
+"Epicteto · Enquiridión"],
+["No nos perturban las cosas, sino las opiniones que tenemos sobre ellas.",
+"Epicteto · Enquiridión"],
+["No pretendas que las cosas ocurran como quieres. Quiere que ocurran como ocurren y te irá bien.",
+"Epicteto · Enquiridión"],
+["Recuerda que eres actor de un drama, breve o largo según lo quiera el autor.",
+"Epicteto · Enquiridión"],
+["Primero di quién quieres ser; después haz lo que tengas que hacer.",
+"Epicteto · Disertaciones"],
+["Si quieres progresar, conténtate con que te tomen por necio en lo exterior.",
+"Epicteto · Enquiridión"],
+["No te ofende quien te insulta o te golpea, sino tu opinión de que eso es una ofensa.",
+"Epicteto · Enquiridión"],
+["En cada cosa considera lo que la precede y lo que la sigue, y solo entonces emprende.",
+"Epicteto · Enquiridión"],
+["Todo hábito y toda facultad se afianzan con los actos que les corresponden: andando se aprende a andar, corriendo a correr.",
+"Epicteto · Disertaciones"],
+["¿Cuánto tiempo vas a esperar para exigirte lo mejor?",
+"Epicteto · Enquiridión"],
+["Puedes ser invencible si no entras en ninguna lucha cuya victoria no dependa de ti.",
+"Epicteto · Enquiridión"],
+["La enfermedad es un obstáculo para el cuerpo, no para la voluntad.",
+"Epicteto · Enquiridión"],
+["Cada cosa tiene dos asas: una por la que se puede llevar y otra por la que no. Cógela por la buena.",
+"Epicteto · Enquiridión"],
+["Si te dicen que alguien habla mal de ti, no te defiendas. Responde: seguro que no conoce mis otros defectos.",
+"Epicteto · Enquiridión"],
+["Ten cada día ante los ojos la muerte y el destierro, y no desearás nada con exceso ni pensarás nada bajo.",
+"Epicteto · Enquiridión"],
+["Compórtate en la vida como en un banquete: toma con mesura lo que te pasen y no codicies lo que aún no llega.",
+"Epicteto · Enquiridión"],
+["El principio de la filosofía es conocer el estado de la propia mente.",
+"Epicteto · Disertaciones"],
+["Libre es quien vive como quiere vivir, sin que nadie pueda impedírselo ni forzarlo.",
+"Epicteto · Disertaciones"],
+["Si te gusta un cántaro, recuerda que es un cántaro: así no te turbarás cuando se rompa.",
+"Epicteto · Enquiridión"],
+["Ante cada cosa que te ocurra, pregúntate qué capacidad tienes para afrontarla: ante el placer, templanza; ante el dolor, aguante; ante el insulto, paciencia.",
+"Epicteto · Enquiridión"],
+["Es mejor morir de hambre libre de pena y de miedo que vivir en la abundancia con inquietud.",
+"Epicteto · Enquiridión"],
+["Si alguna vez te vuelves hacia lo exterior para agradar a alguien, has perdido el rumbo de tu vida.",
+"Epicteto · Enquiridión"],
+["Si has decidido que algo es bueno, no temas que te vean hacerlo, aunque la multitud lo juzgue mal.",
+"Epicteto · Enquiridión"],
+["No hables entre ignorantes de tus principios: ponlos en práctica. Los banquetes no se explican; se come bien.",
+"Epicteto · Enquiridión"],
+["Si haces algo bueno con esfuerzo, el esfuerzo pasa y lo bueno permanece. Si haces algo malo con placer, el placer pasa y lo malo permanece.",
+"Musonio Rufo, citado por Aulo Gelio"],
+["Tenemos dos oídos y una boca para escuchar más de lo que hablamos.",
+"Zenón de Citio, según Diógenes Laercio"],
+["El bien de la vida consiste en vivir de acuerdo con la naturaleza.",
+"Zenón de Citio, según Diógenes Laercio"],
+["Guíame, Zeus, y tú, Destino, adonde hayáis dispuesto. Os seguiré sin vacilar.",
+"Cleantes, citado por Epicteto"],
+["Quítate de mi sol.",
+"Diógenes de Sinope, según Plutarco"],
+["Busco a un hombre.",
+"Diógenes de Sinope, según Diógenes Laercio"],
+["No nacemos solo para nosotros.",
+"Cicerón · Sobre los deberes"],
+["Si tienes un jardín y una biblioteca, nada te faltará.",
+"Cicerón · Cartas a los familiares"],
+["La gratitud no es solo la mayor de las virtudes, sino la madre de todas las demás.",
+"Cicerón · En defensa de Plancio"],
+["Mientras hay vida, hay esperanza.",
+"Cicerón · Cartas a Ático"],
+["Toda la vida del filósofo es una meditación sobre la muerte.",
+"Cicerón · Disputas tusculanas"],
+["No saber lo que ocurrió antes de que nacieras es ser siempre un niño.",
+"Cicerón · El orador"],
+["No estropees lo que tienes deseando lo que no tienes: lo que hoy tienes estuvo un día entre las cosas que solo esperabas.",
+"Epicuro · Sentencias vaticanas"],
+["La muerte no es nada para nosotros.",
+"Epicuro · Carta a Meneceo"],
+["Nada es suficiente para quien lo suficiente es poco.",
+"Epicuro · Sentencias vaticanas"],
+["De todo lo que la sabiduría procura para la dicha de la vida entera, el bien más grande es la amistad.",
+"Epicuro · Máximas capitales"],
+["No hay que fingir que se filosofa, sino filosofar de verdad: no necesitamos parecer sanos, sino estarlo.",
+"Epicuro · Sentencias vaticanas"],
+["Quien menos necesita el mañana, más a gusto sale a su encuentro.",
+"Epicuro, citado por Séneca"],
+["Antes de comer o beber, mira con quién, más que qué.",
+"Epicuro, citado por Séneca"],
+["La riqueza que la naturaleza exige es limitada y fácil de conseguir; la de las vanas opiniones se extiende hasta el infinito.",
+"Epicuro · Máximas capitales"],
+["Quien dice que aún no es hora de filosofar, o que ya pasó, es como quien dice que aún no llegó, o que ya pasó, la hora de ser feliz.",
+"Epicuro · Carta a Meneceo"],
+["Nadie se baña dos veces en el mismo río.",
+"Heráclito · Fragmentos"],
+["El carácter es para el hombre su destino.",
+"Heráclito · Fragmentos"],
+["El camino hacia arriba y el camino hacia abajo son uno y el mismo.",
+"Heráclito · Fragmentos"],
+["La naturaleza ama ocultarse.",
+"Heráclito · Fragmentos"],
+["Todo fluye.",
+"Heráclito, según Simplicio"],
+["Los despiertos tienen un mundo común; cada durmiente se vuelve a un mundo propio.",
+"Heráclito · Fragmentos"],
+["Si no esperas lo inesperado, no lo reconocerás cuando llegue.",
+"Heráclito · Fragmentos"],
+["Un viaje de mil millas comienza con un solo paso.",
+"Lao Tse · Tao Te Ching"],
+["Quien conoce a los demás es sabio; quien se conoce a sí mismo es iluminado.",
+"Lao Tse · Tao Te Ching"],
+["Quien vence a otros tiene fuerza; quien se vence a sí mismo es poderoso.",
+"Lao Tse · Tao Te Ching"],
+["Lo más blando del mundo vence a lo más duro.",
+"Lao Tse · Tao Te Ching"],
+["Quien se contenta con lo que tiene es rico.",
+"Lao Tse · Tao Te Ching"],
+["Haz lo difícil mientras es fácil, y lo grande mientras es pequeño.",
+"Lao Tse · Tao Te Ching"],
+["El sabio no acumula: cuanto más da a los demás, más tiene.",
+"Lao Tse · Tao Te Ching"],
+["Quien se pone de puntillas no se sostiene; quien da zancadas largas no avanza.",
+"Lao Tse · Tao Te Ching"],
+["Sabiendo cuándo detenerse, no hay peligro.",
+"Lao Tse · Tao Te Ching"],
+["La grandeza de un árbol que abarcan los brazos nació de un diminuto brote.",
+"Lao Tse · Tao Te Ching"],
+["El agua beneficia a todos los seres y no compite con ninguno.",
+"Lao Tse · Tao Te Ching"],
+["Tiene fuerza quien persevera.",
+"Lao Tse · Tao Te Ching"],
+["Lo que no quieras para ti, no lo hagas a los demás.",
+"Confucio · Analectas"],
+["Aprender sin pensar es inútil; pensar sin aprender es peligroso.",
+"Confucio · Analectas"],
+["Saber que sabes lo que sabes y que ignoras lo que ignoras: eso es saber.",
+"Confucio · Analectas"],
+["El noble busca en sí mismo; el vulgar busca en los demás.",
+"Confucio · Analectas"],
+["Cuando veas a un hombre bueno, procura imitarlo; cuando veas a uno malo, examínate a ti mismo.",
+"Confucio · Analectas"],
+["Quien comete un error y no lo corrige comete otro error.",
+"Confucio · Analectas"],
+["Los errores del hombre noble son como un eclipse: todos los ven, y cuando los corrige, todos lo admiran.",
+"Zigong · Analectas"],
+["Tres personas que caminan juntas: siempre habrá una de la que pueda aprender.",
+"Confucio · Analectas"],
+["El noble es sereno y tranquilo; el vulgar, siempre inquieto y angustiado.",
+"Confucio · Analectas"],
+["Ganar cien batallas no es la cumbre de la destreza; someter al enemigo sin combatir, sí.",
+"Sun Tzu · El arte de la guerra"],
+["Conoce al enemigo y conócete a ti mismo; en cien batallas no correrás peligro.",
+"Sun Tzu · El arte de la guerra"],
+["La invencibilidad está en la defensa; la posibilidad de victoria, en el ataque.",
+"Sun Tzu · El arte de la guerra"],
+["Que tus planes sean oscuros e impenetrables como la noche, y cuando te muevas, cae como el rayo.",
+"Sun Tzu · El arte de la guerra"],
+["El buen guerrero se hace invencible y espera el momento de vencer al enemigo.",
+"Sun Tzu · El arte de la guerra"],
+["El agua adapta su forma al terreno; el ejército adapta su acción al enemigo.",
+"Sun Tzu · El arte de la guerra"],
+["No es el odio lo que apaga el odio: lo apaga el amor. Esta es la ley eterna.",
+"Buda · Dhammapada"],
+["Uno mismo es su propio refugio; ¿qué otro refugio podría haber?",
+"Buda · Dhammapada"],
+["Más difícil que vencer a mil hombres en el campo de batalla es vencerse a uno mismo.",
+"Buda · Dhammapada"],
+["La mente es difícil de dominar, huidiza y caprichosa; domarla trae la felicidad.",
+"Buda · Dhammapada"],
+["Así como una roca maciza no se mueve con el viento, el sabio no se altera con la alabanza ni la censura.",
+"Buda · Dhammapada"],
+["El sabio guarda sus pensamientos, porque son difíciles de ver, sutiles y vagan donde quieren.",
+"Buda · Dhammapada"],
+["Como una flor hermosa sin perfume son las bellas palabras de quien no las practica.",
+"Buda · Dhammapada"],
+["Los pies solo necesitan el trozo de suelo que pisan, pero si se quita el resto, se anda por un abismo.",
+"Zhuangzi · Obras"],
+["La nasa existe por el pez: cuando has atrapado el pez, olvidas la nasa. Las palabras existen por la idea.",
+"Zhuangzi · Obras"],
+["El gran conocimiento es amplio y tranquilo; el pequeño, estrecho y agitado.",
+"Zhuangzi · Obras"],
+["Un día soñé que era una mariposa; ¿o soy ahora una mariposa que sueña que es hombre?",
+"Zhuangzi · Obras"],
+["La perfección no se alcanza cuando no hay nada que añadir, sino cuando no hay nada que quitar.",
+"Antoine de Saint-Exupéry · Ciudad sin agua"],
+["Las virtudes las adquirimos ejerciéndolas, como las artes: lo que hay que hacer después de aprender, lo aprendemos haciéndolo.",
+"Aristóteles · Ética a Nicómaco"],
+["Una golondrina no hace verano, ni un solo día; tampoco un día o poco tiempo hacen a nadie dichoso.",
+"Aristóteles · Ética a Nicómaco"],
+["La virtud es un término medio entre dos vicios: uno por exceso y otro por defecto.",
+"Aristóteles · Ética a Nicómaco"],
+["Enfadarse es fácil; enfadarse con la persona justa, en el grado justo, en el momento justo y de la manera justa, no lo es.",
+"Aristóteles · Ética a Nicómaco"],
+["Todos los hombres desean por naturaleza saber.",
+"Aristóteles · Metafísica"],
+["Valiente es quien soporta y teme lo que debe, por el motivo debido, de la manera y en el momento debidos.",
+"Aristóteles · Ética a Nicómaco"],
+["Nos hacemos justos practicando la justicia, y templados practicando la templanza.",
+"Aristóteles · Ética a Nicómaco"],
+["Nos ocupamos para tener ocio, y hacemos la guerra para vivir en paz.",
+"Aristóteles · Ética a Nicómaco"],
+["La raíz de la educación es amarga, pero su fruto es dulce.",
+"Aristóteles, según Diógenes Laercio"],
+["La esperanza es el sueño del hombre despierto.",
+"Aristóteles, según Diógenes Laercio"],
+["Una vida sin examen no merece ser vivida.",
+"Sócrates · Apología de Sócrates, de Platón"],
+["Yo no sé nada, pero tampoco creo saber lo que no sé.",
+"Sócrates · Apología de Sócrates, de Platón"],
+["Ningún mal puede alcanzar al hombre bueno, ni en vida ni después de muerto.",
+"Sócrates · Apología de Sócrates, de Platón"],
+["Más vale sufrir una injusticia que cometerla.",
+"Sócrates · Gorgias, de Platón"],
+["No hay que devolver mal por mal a nadie.",
+"Sócrates · Critón, de Platón"],
+["La primera y mejor de las victorias es vencerse a uno mismo.",
+"Platón · Leyes"],
+["El comienzo es lo más importante de toda obra.",
+"Platón · República"],
+["La necesidad es la verdadera madre de la invención.",
+"Platón · República"],
+["El pensamiento es el diálogo del alma consigo misma.",
+"Platón · Teeteto"],
+["Conócete a ti mismo.",
+"Inscripción del templo de Apolo en Delfos"],
+["Hay que comer para vivir, no vivir para comer.",
+"Sócrates, según Plutarco"],
+["¡Cuántas cosas hay que no necesito!",
+"Sócrates, según Diógenes Laercio"],
+["No soy ateniense ni griego, sino ciudadano del mundo.",
+"Sócrates, según Plutarco"],
+["No necesitar nada es propio de los dioses; necesitar lo menos posible, acercarse a ellos.",
+"Sócrates · Memorables, de Jenofonte"],
+["Juzga que la dicha es fruto de la libertad, y la libertad, del valor.",
+"Pericles · Discurso fúnebre, según Tucídides"],
+["Con razón se tendrá por más fuerte de ánimo a quien conoce lo terrible y lo grato, y aun así no rehúye el peligro.",
+"Pericles · Discurso fúnebre, según Tucídides"],
+["La mente no es un recipiente que llenar, sino un fuego que encender.",
+"Plutarco · Sobre el modo de escuchar"],
+["Vuelve con tu escudo o sobre él.",
+"Una madre espartana, según Plutarco"],
+["Quien tiene un porqué para vivir soporta casi cualquier cómo.",
+"Nietzsche · Crepúsculo de los ídolos"],
+["Lo que no me mata me hace más fuerte.",
+"Nietzsche · Crepúsculo de los ídolos"],
+["Hay que tener todavía caos dentro de sí para poder dar a luz una estrella danzante.",
+"Nietzsche · Así habló Zaratustra"],
+["Mi fórmula para la grandeza del hombre es amor fati: no querer que nada sea distinto, ni atrás ni adelante, ni por toda la eternidad.",
+"Nietzsche · Ecce homo"],
+["El hombre es una cuerda tendida entre el animal y el superhombre: una cuerda sobre un abismo.",
+"Nietzsche · Así habló Zaratustra"],
+["Quien combate con monstruos cuide de no convertirse en monstruo.",
+"Nietzsche · Más allá del bien y del mal"],
+["Si miras mucho tiempo al abismo, el abismo también mira dentro de ti.",
+"Nietzsche · Más allá del bien y del mal"],
+["Sin música, la vida sería un error.",
+"Nietzsche · Crepúsculo de los ídolos"],
+["Las convicciones son enemigos de la verdad más peligrosos que las mentiras.",
+"Nietzsche · Humano, demasiado humano"],
+["Quien no sabe obedecerse a sí mismo es mandado por otros.",
+"Nietzsche · Así habló Zaratustra"],
+["Mi felicidad: un sí, un no, una línea recta, una meta.",
+"Nietzsche · El anticristo"],
+["¡Vivid peligrosamente!",
+"Nietzsche · La gaya ciencia"],
+["Nueve décimas partes de nuestra felicidad se fundan en la salud.",
+"Schopenhauer · Aforismos sobre la sabiduría de la vida"],
+["Un hombre puede hacer lo que quiere, pero no querer lo que quiere.",
+"Schopenhauer · Sobre la libertad de la voluntad"],
+["La vida oscila como un péndulo entre el dolor y el aburrimiento.",
+"Schopenhauer · El mundo como voluntad y representación"],
+["El talento acierta un blanco que nadie más alcanza; el genio, uno que nadie más ve.",
+"Schopenhauer · El mundo como voluntad y representación"],
+["La vida solo puede entenderse mirando hacia atrás, pero hay que vivirla mirando hacia delante.",
+"Kierkegaard · Diarios"],
+["La angustia es el vértigo de la libertad.",
+"Kierkegaard · El concepto de la angustia"],
+["No reír, no llorar, no detestar: comprender.",
+"Spinoza · Tratado político"],
+["Todas las cosas excelentes son tan difíciles como raras.",
+"Spinoza · Ética"],
+["El hombre libre en nada piensa menos que en la muerte; su sabiduría es una meditación sobre la vida.",
+"Spinoza · Ética"],
+["Cada cosa se esfuerza, cuanto está en ella, por perseverar en su ser.",
+"Spinoza · Ética"],
+["El odio crece con el odio recíproco y puede ser destruido por el amor.",
+"Spinoza · Ética"],
+["Toda la desgracia de los hombres viene de una sola cosa: no saber quedarse tranquilos en una habitación.",
+"Pascal · Pensamientos"],
+["El corazón tiene razones que la razón no conoce.",
+"Pascal · Pensamientos"],
+["El hombre no es más que una caña, la más débil de la naturaleza; pero es una caña pensante.",
+"Pascal · Pensamientos"],
+["Toda nuestra dignidad consiste, pues, en el pensamiento.",
+"Pascal · Pensamientos"],
+["Hago esta carta más larga de lo habitual porque no he tenido tiempo de hacerla más corta.",
+"Pascal · Cartas provinciales"],
+["Nuestra naturaleza está en el movimiento; el reposo completo es la muerte.",
+"Pascal · Pensamientos"],
+["Filosofar es aprender a morir.",
+"Montaigne · Ensayos"],
+["La cosa más grande del mundo es saber pertenecerse.",
+"Montaigne · Ensayos"],
+["Quien teme sufrir ya sufre lo que teme.",
+"Montaigne · Ensayos"],
+["Es una perfección absoluta, casi divina, saber gozar lealmente de nuestro ser.",
+"Montaigne · Ensayos"],
+["La señal más clara de la sabiduría es una alegría constante.",
+"Montaigne · Ensayos"],
+["Hay que reservarse una trastienda enteramente nuestra y completamente libre.",
+"Montaigne · Ensayos"],
+["Pienso, luego existo.",
+"Descartes · Discurso del método"],
+["El buen sentido es la cosa mejor repartida del mundo.",
+"Descartes · Discurso del método"],
+["Procurar vencerme a mí mismo antes que a la fortuna, y cambiar mis deseos antes que el orden del mundo.",
+"Descartes · Discurso del método"],
+["No basta con tener buen ingenio; lo principal es aplicarlo bien.",
+"Descartes · Discurso del método"],
+["Atrévete a saber.",
+"Kant · ¿Qué es la Ilustración?"],
+["Dos cosas llenan el ánimo de admiración: el cielo estrellado sobre mí y la ley moral en mí.",
+"Kant · Crítica de la razón práctica"],
+["De la madera torcida de la que está hecho el hombre no puede tallarse nada enteramente recto.",
+"Kant · Idea de una historia universal"],
+["Saber es poder.",
+"Bacon · Meditaciones sagradas"],
+["A la naturaleza solo se la vence obedeciéndola.",
+"Bacon · Novum Organum"],
+["Hay que cultivar nuestro jardín.",
+"Voltaire · Cándido"],
+["No basta saber: hay que aplicar. No basta querer: hay que hacer.",
+"Goethe · Años de peregrinación de Wilhelm Meister"],
+["Nada puede traerte la paz sino tú mismo.",
+"Emerson · Confía en ti mismo"],
+["Sin entusiasmo nunca se logró nada grande.",
+"Emerson · Círculos"],
+["La mayoría de los hombres llevan una vida de silenciosa desesperación.",
+"Thoreau · Walden"],
+["Fui a los bosques porque quería vivir deliberadamente.",
+"Thoreau · Walden"],
+["Un hombre es rico en proporción a las cosas que puede dejar en paz.",
+"Thoreau · Walden"],
+["Nunca he encontrado compañía tan compañera como la soledad.",
+"Thoreau · Walden"],
+["Los límites de mi lenguaje son los límites de mi mundo.",
+"Wittgenstein · Tractatus"],
+["De lo que no se puede hablar, hay que callar.",
+"Wittgenstein · Tractatus"],
+["La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos.",
+"Cervantes · Don Quijote"],
+["El que lee mucho y anda mucho, ve mucho y sabe mucho.",
+"Cervantes · Don Quijote"],
+["Cada uno es hijo de sus obras.",
+"Cervantes · Don Quijote"],
+["La verdad adelgaza y no quiebra, y siempre anda sobre la mentira como el aceite sobre el agua.",
+"Cervantes · Don Quijote"],
+["Donde una puerta se cierra, otra se abre.",
+"Cervantes · Don Quijote"],
+["Es mejor el camino que la posada.",
+"Cervantes · Don Quijote"],
+["La sangre se hereda y la virtud se conquista, y la virtud vale por sí sola lo que la sangre no vale.",
+"Cervantes · Don Quijote"],
+["Cada uno es artífice de su ventura.",
+"Cervantes · Don Quijote"],
+["Sábete, Sancho, que no es un hombre más que otro si no hace más que otro.",
+"Cervantes · Don Quijote"],
+["Las armas tienen por objeto y fin la paz, que es el mayor bien que los hombres pueden desear en esta vida.",
+"Cervantes · Don Quijote"],
+["Es de bien nacidos ser agradecidos.",
+"Cervantes · Don Quijote"],
+["Tanto es uno cuanto sabe, y el sabio todo lo puede.",
+"Gracián · Oráculo manual y arte de prudencia"],
+["No se nace hecho: vase de día en día perfeccionando.",
+"Gracián · Oráculo manual y arte de prudencia"],
+["Lo bueno, si breve, dos veces bueno.",
+"Gracián · Oráculo manual y arte de prudencia"],
+["Saber olvidar es más dicha que arte.",
+"Gracián · Oráculo manual y arte de prudencia"],
+["Valer y saberlo mostrar es valer dos veces.",
+"Gracián · Oráculo manual y arte de prudencia"],
+["Yo soy yo y mi circunstancia.",
+"Ortega y Gasset · Meditaciones del Quijote"],
+["Hay que imaginar a Sísifo feliz.",
+"Camus · El mito de Sísifo"],
+["Más vale honra sin barcos que barcos sin honra.",
+"Casto Méndez Núñez, 1866"],
+["Quien desea la paz, que prepare la guerra.",
+"Vegecio · Epítome del arte militar"],
+["Nadie se atreve a ofender a quien sabe que, si ofende, saldrá derrotado.",
+"Vegecio · Epítome del arte militar"],
+["En la guerra todo es muy simple, pero lo más simple es difícil.",
+"Clausewitz · De la guerra"],
+["Los dos guerreros más fuertes son el tiempo y la paciencia.",
+"Tolstói · Guerra y paz"],
+["Todos piensan en cambiar el mundo, pero nadie piensa en cambiarse a sí mismo.",
+"Tolstói · Tres métodos de reforma"],
+["El secreto de la existencia humana no está solo en vivir, sino en saber para qué se vive.",
+"Dostoyevski · Los hermanos Karamázov"],
+["El dolor y el sufrimiento son siempre inevitables para una inteligencia amplia y un corazón profundo.",
+"Dostoyevski · Crimen y castigo"],
+["Soy hombre; nada de lo humano me es ajeno.",
+"Terencio · El atormentador de sí mismo"],
+["Solo los educados son libres.",
+"Epicteto · Disertaciones"],
+["Si quieres ser escritor, escribe.",
+"Epicteto · Disertaciones"],
+["Cuando te asalte una dificultad, recuerda que el dios, como un entrenador, te ha emparejado con un joven y áspero adversario.",
+"Epicteto · Disertaciones"],
+["Los hombres han nacido unos para otros: instrúyelos, pues, o sopórtalos.",
+"Marco Aurelio · Meditaciones"],
+["No pienses en lo que te falta, sino en lo que tienes; y piensa cuánto lo desearías si no lo tuvieras.",
+"Marco Aurelio · Meditaciones"],
+["Contempla las estrellas en su carrera como si corrieras con ellas.",
+"Marco Aurelio · Meditaciones"],
+["Pasa este breve tiempo conforme a la naturaleza y acaba el viaje con serenidad, como cae la aceituna madura.",
+"Marco Aurelio · Meditaciones"],
+["No te turbes imaginando tu vida entera; pregúntate ante cada dificultad: ¿qué hay aquí de insoportable?",
+"Marco Aurelio · Meditaciones"],
+["La rama cortada de la rama vecina queda cortada de todo el árbol.",
+"Marco Aurelio · Meditaciones"],
+["No nos atrevemos, no porque las cosas sean difíciles; son difíciles porque no nos atrevemos.",
+"Séneca · Cartas a Lucilio"],
+["Quien ha aprendido a morir ha desaprendido a ser esclavo.",
+"Séneca · Cartas a Lucilio"],
+["Toda la vida se ha de aprender a vivir.",
+"Séneca · Sobre la brevedad de la vida"],
+["Importa cómo se vive, no cuánto tiempo.",
+"Séneca · Cartas a Lucilio"],
+["Una gran fortuna es una gran servidumbre.",
+"Séneca · Consolación a Polibio"],
+["Vivir es pensar.",
+"Cicerón · Disputas tusculanas"],
+["¿Qué es la libertad? La facultad de vivir como se quiere.",
+"Cicerón · Paradojas de los estoicos"],
+["Nada en demasía.",
+"Inscripción del templo de Apolo en Delfos"],
+["El sol es nuevo cada día.",
+"Heráclito · Fragmentos"],
+["La vida es breve, el arte largo, la ocasión fugaz, la experiencia engañosa, el juicio difícil.",
+"Hipócrates · Aforismos"],
+["Nunca dejes de esculpir tu propia estatua: quita lo superfluo, endereza lo torcido, da luz a lo oscuro.",
+"Plotino · Enéadas"],
+["La lectura hace al hombre completo; la conversación, ágil; el escribir, preciso.",
+"Francis Bacon · Ensayos"],
+["Ni el sol ni la muerte pueden mirarse fijamente.",
+"La Rochefoucauld · Máximas"],
+["Las grandes ideas vienen del corazón.",
+"Vauvenargues · Reflexiones y máximas"],
+["Es mejor ser un Sócrates insatisfecho que un cerdo satisfecho.",
+"John Stuart Mill · El utilitarismo"],
+["Nada grande se ha hecho en el mundo sin pasión.",
+"Hegel · Lecciones sobre la filosofía de la historia"],
+["El gran hombre es el que no pierde su corazón de niño.",
+"Mencio · Obras"],
+["El aprendizaje no debe cesar jamás.",
+"Xunzi · Exhortación al aprendizaje"],
+["Piensa a la ligera de ti mismo y con profundidad del mundo.",
+"Miyamoto Musashi · Dokkōdō"],
+["No lamentes lo que has hecho.",
+"Miyamoto Musashi · Dokkōdō"],
+["Acepta todo tal como es.",
+"Miyamoto Musashi · Dokkōdō"],
+["El rencor y la queja no convienen ni a uno mismo ni a los demás.",
+"Miyamoto Musashi · Dokkōdō"],
+["Percibe lo que no se ve con los ojos.",
+"Miyamoto Musashi · El libro de los cinco anillos"],
+["Si algo es posible y propio del hombre, considéralo también alcanzable para ti.",
+"Marco Aurelio · Meditaciones"],
+["Todo lo que te conviene a ti, oh Mundo, me conviene a mí; nada me llega pronto ni tarde si es oportuno para ti.",
+"Marco Aurelio · Meditaciones"],
+["No esperes la República de Platón; conténtate con que se avance un pequeño paso.",
+"Marco Aurelio · Meditaciones"],
+["Soporta y abstente.",
+"Epicteto, citado por Aulo Gelio"],
+["El hombre común espera el bien y el mal de las cosas exteriores; el filósofo, de sí mismo.",
+"Epicteto · Enquiridión"],
+["Cualquier norma que te hayas impuesto, mantenla como una ley, y no te preocupes de lo que digan.",
+"Epicteto · Enquiridión"],
+["El ocio sin estudio es muerte, la sepultura de un hombre vivo.",
+"Séneca · Cartas a Lucilio"],
+["La virtud se basta a sí misma para la vida feliz.",
+"Séneca · Cartas a Lucilio"],
+["Sufre más de lo necesario quien sufre antes de lo necesario.",
+"Séneca · Cartas a Lucilio"],
+["Nada me parece más desdichado que quien nunca ha conocido la adversidad.",
+"Séneca · Sobre la providencia"],
+["Son esclavos. Más bien, son hombres.",
+"Séneca · Cartas a Lucilio"],
+["No se puede vivir placenteramente sin vivir con prudencia, belleza y justicia.",
+"Epicuro · Máximas capitales"],
+["No hay que temer a los dioses ni a la muerte; el bien es fácil de conseguir y el mal, fácil de soportar.",
+"Epicuro · Tetrafármaco, según Filodemo"],
+["Si quieres hacer rico a Pitocles, no le des dinero: reduce sus deseos.",
+"Epicuro, citado por Séneca"],
+["Vacía es la palabra del filósofo que no cura ningún sufrimiento humano.",
+"Epicuro · Fragmentos"],
+["La virtud moral es fruto del hábito.",
+"Aristóteles · Ética a Nicómaco"],
+["No se puede mandar bien sin haber aprendido antes a obedecer.",
+"Aristóteles · Política"],
+["La educación es un adorno en la prosperidad y un refugio en la adversidad.",
+"Aristóteles, según Diógenes Laercio"],
+["La amistad es un alma que habita en dos cuerpos.",
+"Aristóteles, según Diógenes Laercio"],
+["Quienes se dedican rectamente a la filosofía se ejercitan en morir.",
+"Sócrates · Fedón, de Platón"],
+["La justicia consiste en que cada uno cumpla con lo suyo y no se meta en lo ajeno.",
+"Platón · República"],
+["El que no sabe gozar de la ventura cuando le viene no debe quejarse si se le pasa.",
+"Cervantes · Don Quijote"],
+["La última cosa que se encuentra al hacer una obra es saber cuál ha de ser la primera.",
+"Pascal · Pensamientos"],
+["Mi oficio y mi arte es vivir.",
+"Montaigne · Ensayos"],
+["Más vale una cabeza bien hecha que una cabeza bien llena.",
+"Montaigne · Ensayos"],
+["Lo que se hace por amor está siempre más allá del bien y del mal.",
+"Nietzsche · Más allá del bien y del mal"],
+["La madurez del hombre es haber recobrado la seriedad con la que de niño jugaba.",
+"Nietzsche · Más allá del bien y del mal"],
+["Solo valen los pensamientos que vienen caminando.",
+"Nietzsche · Crepúsculo de los ídolos"],
+["El hombre nace libre, y en todas partes está encadenado.",
+"Rousseau · El contrato social"],
+["La costumbre es la gran guía de la vida humana.",
+"Hume · Investigación sobre el entendimiento humano"],
+["Todo hombre que encuentro es en algo superior a mí; en eso aprendo de él.",
+"Emerson · Sociedad y soledad"],
+["El gran hombre es el que, en medio de la multitud, conserva con perfecta dulzura la independencia de la soledad.",
+"Emerson · Confía en ti mismo"],
+["La cuestión no es qué miras, sino qué ves.",
+"Thoreau · Diario"],
+["Si has construido castillos en el aire, tu trabajo no se pierde: ahí deben estar. Ahora ponles los cimientos.",
+"Thoreau · Walden"],
+["Solo amanece el día para el que está despierto. Hay más día por amanecer.",
+"Thoreau · Walden"],
+["Mi experiencia es aquello a lo que accedo a prestar atención.",
+"William James · Principios de psicología"],
+["El arte de ser sabio es el arte de saber qué pasar por alto.",
+"William James · Principios de psicología"],
+["El general que avanza sin codiciar la fama y se retira sin temer la deshonra, solo atento a proteger a su pueblo, es la joya del reino.",
+"Sun Tzu · El arte de la guerra"],
+["Vencerá quien sepa cuándo luchar y cuándo no.",
+"Sun Tzu · El arte de la guerra"],
+["Trata a tus soldados como a tus hijos, y te seguirán hasta los valles más profundos.",
+"Sun Tzu · El arte de la guerra"],
+["La guerra es el reino de la incertidumbre.",
+"Clausewitz · De la guerra"],
+["La guerra es el padre de todas las cosas y el rey de todas.",
+"Heráclito · Fragmentos"],
+["Para dialogar, preguntad primero; después, escuchad.",
+"Antonio Machado · Juan de Mairena"],
+["Del mejor gobernante, el pueblo apenas sabe que existe.",
+"Lao Tse · Tao Te Ching"],
+["Lo rígido y fuerte es discípulo de la muerte; lo blando y flexible, de la vida.",
+"Lao Tse · Tao Te Ching"],
+["Saber que no se sabe es lo mejor; no saber que no se sabe es una enfermedad.",
+"Lao Tse · Tao Te Ching"],
+["Quien gobierna con virtud es como la estrella polar: permanece en su sitio y las demás giran a su alrededor.",
+"Confucio · Analectas"],
+["Estudiar y practicar a su tiempo lo aprendido, ¿no es un placer?",
+"Confucio · Analectas"],
+["Exígete mucho a ti mismo y espera poco de los demás: así te ahorrarás rencores.",
+"Confucio · Analectas"],
+["Los acequieros conducen el agua, los flecheros enderezan la flecha, los carpinteros labran la madera; los sabios se dominan a sí mismos.",
+"Buda · Dhammapada"],
+["Como la lluvia penetra en la casa mal techada, así la pasión penetra en la mente sin cultivar.",
+"Buda · Dhammapada"],
+["La fortuna ayuda a los audaces.",
+"Terencio · Formión"],
+["Los hombres creen de buena gana lo que desean.",
+"Julio César · La guerra de las Galias"]];
+
+</script>
+<script>
+/* Música ambient generativa. Cada voz repite una sola nota en su propio bucle, y los bucles tienen
+   duraciones que no encajan entre sí (como cintas de distinta longitud). Las notas se van juntando
+   en combinaciones siempre nuevas, así que la música nunca suena igual dos veces.
+   Cada modo tiene su instrumento y su tonalidad; al cambiar de modo, lo anterior se funde en segundos. */
+var Binaural=(function(){
+  "use strict";
+  function hz(m){return 440*Math.pow(2,(m-69)/12)}
+  /* notas en MIDI; loops en segundos; voice: instrumento; att/dec: ataque y caída de cada nota */
+  var PRESETS=[
+    {id:"calma",name:"Calma",tag:"campanas de cristal · luminoso · re mayor",voice:"bell",
+      notes:[62,66,69,71,74,76,78,81],loops:[19.7,23.3,26.9,29.3,31.7,37.1,41.3,44.9],att:.01,dec:6.5,drone:0,droneNote:50,lp:6000,wet:.5,lvl:.3},
+    {id:"foco",name:"Foco",tag:"piano eléctrico suave · pocas notas · la menor",voice:"epiano",
+      notes:[45,52,57,60,62,64,67],loops:[23.1,29.7,34.3,38.9,41.9,47.3,53.9],att:.006,dec:5,drone:.05,droneNote:45,lp:3400,wet:.4,lvl:.3},
+    {id:"meditacion",name:"Meditación",tag:"cuerdas lentas que respiran · fa mayor",voice:"pad",
+      notes:[53,57,60,64,65,67,69,72],loops:[17.9,21.1,24.7,27.3,30.7,34.3,39.1,43.7],att:3.5,dec:10,drone:.06,droneNote:41,lp:3000,wet:.7,lvl:.18},
+    {id:"sueno",name:"Sueño",tag:"graves profundos · muy lento · mi menor",voice:"deep",
+      notes:[40,47,52,54,59],loops:[29.3,35.7,41.1,47.9,55.3],att:2.8,dec:12,drone:.09,droneNote:40,lp:1100,wet:.75,lvl:.16}
+  ];
+  var MAXGAIN=.9,AHEAD=6;
+  var ctx=null,out=null,lp=null,dry=null,wet=null,bus=null,layer=null,droneG=null,drones=[];
+  var cur=PRESETS[0],vol=.5,on=false,stopT=null,timer=null,voices=[],pending=[];
+
+  function pick(id){for(var i=0;i<PRESETS.length;i++)if(PRESETS[i].id===id)return PRESETS[i];return PRESETS[0]}
+  function now(){return ctx.currentTime}
+  function level(){return vol*MAXGAIN}
+
+  /* reverberación larga y oscura: ruido estéreo filtrado que se apaga poco a poco */
+  function impulse(c,sec,curve){
+    var sr=c.sampleRate,len=Math.round(sr*sec),buf=c.createBuffer(2,len,sr);
+    for(var ch=0;ch<2;ch++){
+      var d=buf.getChannelData(ch),f=0;
+      for(var i=0;i<len;i++){f+=(Math.random()*2-1-f)*.3;d[i]=f*Math.pow(1-i/len,curve)}
+    }
+    return buf;
+  }
+  function graph(){
+    out=ctx.createGain();out.gain.value=0;
+    var comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-14;comp.knee.value=12;comp.ratio.value=3;comp.attack.value=.05;comp.release.value=.8;
+    lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=cur.lp;lp.Q.value=.3;
+    bus=ctx.createGain();dry=ctx.createGain();wet=ctx.createGain();
+    var rev=ctx.createConvolver();rev.buffer=impulse(ctx,6.5,3);
+    bus.connect(dry);bus.connect(rev);rev.connect(wet);
+    dry.connect(lp);wet.connect(lp);lp.connect(comp);comp.connect(out);out.connect(ctx.destination);
+    /* zumbido de fondo: senos casi iguales que laten muy despacio */
+    droneG=ctx.createGain();droneG.gain.value=0;droneG.connect(bus);
+    [1,1.0035,2.001].forEach(function(r,i){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type="sine";o.frequency.value=hz(cur.droneNote)*r;g.gain.value=i===2?.25:.5;
+      o.connect(g);g.connect(droneG);o.start();drones.push({o:o,r:r});
+    });
+    shape(false);
+  }
+  /* filtro, reverb y zumbido del modo actual; al cambiar, el zumbido se apaga, cambia de nota y vuelve */
+  function shape(fade){
+    var t=now(),k=fade?.8:.01;
+    lp.frequency.setTargetAtTime(cur.lp,t,k);
+    dry.gain.setTargetAtTime(1-cur.wet*.45,t,k);
+    wet.gain.setTargetAtTime(cur.wet,t,k);
+    droneG.gain.cancelScheduledValues(t);droneG.gain.setValueAtTime(droneG.gain.value,t);
+    if(fade){
+      droneG.gain.setTargetAtTime(0,t,.3);
+      drones.forEach(function(d){d.o.frequency.setValueAtTime(hz(cur.droneNote)*d.r,t+1.5)});
+      droneG.gain.setTargetAtTime(cur.drone,t+1.6,1.2);
+    }else{
+      drones.forEach(function(d){d.o.frequency.setValueAtTime(hz(cur.droneNote)*d.r,t)});
+      droneG.gain.setTargetAtTime(cur.drone,t,.5);
+    }
+  }
+  /* capa nueva para las notas; la anterior se funde en un par de segundos */
+  function newLayer(){
+    var t=now();
+    if(layer){
+      var old=layer;
+      old.gain.cancelScheduledValues(t);old.gain.setValueAtTime(old.gain.value,t);old.gain.setTargetAtTime(0,t,.5);
+      setTimeout(function(){try{old.disconnect()}catch(e){}},6000);
+    }
+    layer=ctx.createGain();layer.gain.value=1;layer.connect(bus);
+  }
+  /* una nota con el instrumento del modo */
+  function note(v,t){
+    var p=cur,f=hz(v.m),peak=p.lvl*(.7+Math.random()*.45),g=ctx.createGain(),nodes=[],end;
+    function osc(type,fr){var o=ctx.createOscillator();o.type=type;o.frequency.value=fr;nodes.push(o);return o}
+    function part(type,ratio,amp,fall,dest){
+      var o=osc(type,f*ratio),k=ctx.createGain();
+      k.gain.setValueAtTime(amp,t);if(fall)k.gain.setTargetAtTime(0,t,fall);
+      o.connect(k);k.connect(dest);
+    }
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+p.att);
+    if(p.voice==="bell"){
+      /* campana de cristal: parciales que se apagan antes cuanto más agudos */
+      part("sine",1,1,0,g);part("sine",2,.25,p.dec/10,g);part("sine",3.01,.09,p.dec/18,g);part("sine",4.2,.035,p.dec/30,g);
+      g.gain.setTargetAtTime(0,t+p.att,p.dec/4.5);end=t+p.att+p.dec*1.2;
+    }else if(p.voice==="epiano"){
+      /* piano eléctrico: FM con un golpe metálico al principio que se suaviza */
+      var c=osc("sine",f),m=osc("sine",f),mg=ctx.createGain();
+      mg.gain.setValueAtTime(f*1.8,t);mg.gain.setTargetAtTime(f*.12,t,.3);
+      m.connect(mg);mg.connect(c.frequency);c.connect(g);
+      part("sine",7,.04,.06,g);
+      g.gain.setTargetAtTime(0,t+p.att,p.dec/4.5);end=t+p.att+p.dec*1.2;
+    }else if(p.voice==="pad"){
+      /* cuerdas: dos dientes de sierra desafinados con un filtro que se abre y se cierra */
+      var fl=ctx.createBiquadFilter();fl.type="lowpass";fl.Q.value=.8;
+      fl.frequency.setValueAtTime(280,t);fl.frequency.linearRampToValueAtTime(1900,t+p.att);fl.frequency.setTargetAtTime(600,t+p.att,p.dec*.4);
+      part("sawtooth",1,.32,0,fl);part("sawtooth",1.006,.32,0,fl);part("triangle",.5,.4,0,fl);
+      fl.connect(g);
+      g.gain.setTargetAtTime(peak*.75,t+p.att,p.dec*.25);g.gain.setTargetAtTime(0,t+p.att+p.dec*.45,p.dec*.16);end=t+p.att+p.dec*1.3;
+    }else{
+      /* graves: seno con su octava inferior, entra y sale muy despacio */
+      part("sine",1,.8,0,g);part("sine",.5,.55,0,g);part("sine",2.003,.1,0,g);
+      g.gain.setTargetAtTime(peak*.8,t+p.att,p.dec*.3);g.gain.setTargetAtTime(0,t+p.att+p.dec*.4,p.dec*.18);end=t+p.att+p.dec*1.3;
+    }
+    var dest=g;
+    if(ctx.createStereoPanner){var pn=ctx.createStereoPanner();pn.pan.value=v.pan;g.connect(pn);dest=pn}
+    dest.connect(layer);
+    nodes.forEach(function(o){o.start(t);o.stop(end)});
+    pending.push({t:t,end:end,o:nodes});
+  }
+  /* voces nuevas: la primera suena ya y las demás entran escalonadas, en orden aleatorio */
+  function makeVoices(t0){
+    var n=cur.notes.length,order=[],i;
+    for(i=0;i<n;i++)order.push(i);
+    for(i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=order[i];order[i]=order[j];order[j]=x}
+    voices=cur.notes.map(function(m,k){
+      return{m:m,per:cur.loops[k],next:t0+order[k]*2.4+(order[k]?Math.random()*1.2:0),pan:(k%2?1:-1)*(.15+.45*k/n)};
+    });
+  }
+  function sched(){
+    if(!ctx||!on)return;
+    var t=now(),ahead=t+AHEAD;
+    voices.forEach(function(v){
+      while(v.next<ahead){if(v.next>=t-.05)note(v,Math.max(v.next,t+.02));v.next+=v.per}
+    });
+    pending=pending.filter(function(x){return x.end>t});
+  }
+  /* quita las notas programadas que aún no han empezado */
+  function cancelFuture(){
+    var t=now();
+    pending=pending.filter(function(x){
+      if(x.t>t+.05){x.o.forEach(function(o){try{o.stop(t)}catch(e){}});return false}
+      return true;
+    });
+  }
+  function ensure(){
+    if(ctx)return true;
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return false;
+    try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+    try{ctx=new AC()}catch(e){ctx=null;return false}
+    return true;
+  }
+  function begin(){
+    if(!out)graph();
+    var t=now();
+    out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);
+    out.gain.setTargetAtTime(level(),t,.8);
+    if(!on){on=true;newLayer();makeVoices(t+.15);clearInterval(timer);timer=setInterval(sched,400);sched()}
+    return true;
+  }
+  /* debe llamarse desde un gesto del usuario (toque) */
+  function start(){
+    if(!ensure())return Promise.resolve(false);
+    clearTimeout(stopT);
+    try{
+      var r=ctx.resume&&ctx.resume();
+      if(r&&r.then)return r.then(function(){return begin()},function(){return false});
+      return Promise.resolve(begin());
+    }catch(e){return Promise.resolve(false)}
+  }
+  function stop(){
+    on=false;clearInterval(timer);timer=null;
+    if(!ctx||!out)return;
+    cancelFuture();
+    var t=now();out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);
+    out.gain.setTargetAtTime(0,t,.6);
+    clearTimeout(stopT);
+    stopT=setTimeout(function(){if(!on&&ctx&&ctx.suspend)try{ctx.suspend()}catch(e){}},4000);
+  }
+  function setPreset(id){
+    var p=pick(id);if(p===cur)return;
+    cur=p;
+    if(!ctx||!out)return;
+    shape(true);
+    if(on){cancelFuture();newLayer();makeVoices(now()+.1);sched()}
+  }
+  function setVolume(v){
+    vol=Math.max(0,Math.min(1,+v||0));
+    if(out&&ctx&&on)out.gain.setTargetAtTime(level(),now(),.15);
+  }
+  /* campanita al terminar una sesión de foco */
+  function chime(){
+    if(!ctx)return;
+    try{if(ctx.state!=="running"&&ctx.resume)ctx.resume()}catch(e){}
+    var t=ctx.currentTime+.05;
+    [[659.25,0],[880,.22],[1318.5,.44]].forEach(function(n){
+      var o=ctx.createOscillator(),k=ctx.createGain();o.type="sine";o.frequency.value=n[0];
+      k.gain.setValueAtTime(0,t+n[1]);k.gain.linearRampToValueAtTime(.22,t+n[1]+.02);k.gain.exponentialRampToValueAtTime(.0001,t+n[1]+1.4);
+      o.connect(k);k.connect(ctx.destination);o.start(t+n[1]);o.stop(t+n[1]+1.5);
+    });
+  }
+  /* desbloquea el audio dentro de un toque para poder sonar después */
+  function unlock(){if(!ensure())return;try{var r=ctx.resume&&ctx.resume();if(r&&r.catch)r.catch(function(){})}catch(e){}}
+  return {PRESETS:PRESETS,pick:pick,start:start,stop:stop,setPreset:setPreset,setVolume:setVolume,chime:chime,unlock:unlock,
+    resume:function(){if(on&&ctx&&ctx.state!=="running"&&ctx.resume)try{var r=ctx.resume();if(r&&r.catch)r.catch(function(){})}catch(e){}},
+    state:function(){return ctx?ctx.state:"none"},
+    isOn:function(){return on},preset:function(){return cur},volume:function(){return vol},supported:function(){return !!(window.AudioContext||window.webkitAudioContext)},
+    debug:function(){return{pending:pending.length,voices:voices.map(function(v){return v.m}),ctx:ctx&&ctx.state,t:ctx&&ctx.currentTime}}};
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+/* ===== utilidades ===== */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>(n<10?"0":"")+n;
+const withTimeout=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error("timeout")),ms);Promise.resolve(p).then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)})});
+const reduceMotion=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const WV=/\bwv\b/.test(navigator.userAgent)&&location.protocol==="file:";
+
+/* ===== fechas: cada día es un entero (sin horas ni husos) ===== */
+const MS=86400000;
+const MONTHS=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const MON3=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DOWL=["L","M","X","J","V","S","D"];
+const DOWN=["lunes","martes","miércoles","jueves","viernes","sábado","domingo"];
+const DOW3=["lun","mar","mié","jue","vie","sáb","dom"];
+const dn=(y,m,d)=>Math.round(Date.UTC(y,m,d)/MS);
+const wdOf=n=>(((n+3)%7)+7)%7;
+const dt=n=>{const t=new Date(n*MS);return{y:t.getUTCFullYear(),m:t.getUTCMonth(),d:t.getUTCDate(),w:wdOf(n)}};
+const yStart=y=>dn(y,0,1);
+const yLen=y=>dn(y+1,0,1)-dn(y,0,1);
+const keyOf=n=>{const t=dt(n);return t.y+"-"+pad(t.m+1)+"-"+pad(t.d)};
+const parseKey=k=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(k||"");return m?dn(+m[1],+m[2]-1,+m[3]):NaN};
+const todayN=()=>{const t=new Date();return dn(t.getFullYear(),t.getMonth(),t.getDate())};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ===== estado ===== */
+const S={habits:[],logs:{},mins:{},dates:[],ready:false,today:todayN(),needsFull:false};
+const V={view:"week",cur:S.today};
+const STORE={mode:"local",col:null};
+const LS_KEY="tracker-habitos:v1",LS_VIEW="tracker-habitos:vista",LS_PREFS="tracker-habitos:sonido",LS_FOCUS="tracker-habitos:foco",LS_FDUR="tracker-habitos:foco-dur";
+const TAP_MIN=12;
+let G=null,D=null,SH=null;
+const habit=id=>S.habits.find(h=>h.id===id);
+
+/* ===== preferencias de sonido (solo comodidad de este dispositivo) ===== */
+const PREFS={sound:true,preset:"calma",vol:.5};
+(function(){
+  try{
+    const o=JSON.parse(lsGet(LS_PREFS)||"null");
+    if(o&&typeof o==="object"){
+      if(typeof o.sound==="boolean")PREFS.sound=o.sound;
+      if(typeof o.preset==="string")PREFS.preset=Binaural.pick(o.preset).id;
+      if(typeof o.vol==="number"&&o.vol>=0&&o.vol<=1)PREFS.vol=o.vol;
+    }
+  }catch(e){}
+  Binaural.setPreset(PREFS.preset);Binaural.setVolume(PREFS.vol);
+})();
+const savePrefs=()=>lsSet(LS_PREFS,JSON.stringify(PREFS));
+
+/* ===== registros: por hábito y año, una cadena de 0/1 con un carácter por día ===== */
+function getStr(hid,y){const o=S.logs[hid];return(o&&o[y])||""}
+function isDone(hid,n){const y=dt(n).y;return getStr(hid,y).charAt(n-yStart(y))==="1"}
+function setMark(hid,n,on){
+  const y=dt(n).y,len=yLen(y),i=n-yStart(y);
+  let s=getStr(hid,y);
+  if(s.length<len)s+="0".repeat(len-s.length);
+  s=s.slice(0,i)+(on?"1":"0")+s.slice(i+1);
+  if(!S.logs[hid])S.logs[hid]={};
+  S.logs[hid][y]=s;
+  return y;
+}
+function startOf(h){
+  let st=parseKey(h.created);if(isNaN(st))st=S.today;
+  const o=S.logs[h.id];
+  if(o)for(const y in o){const i=o[y].indexOf("1");if(i>=0){const n=yStart(+y)+i;if(n<st)st=n}}
+  return st;
+}
+function stats(h,a,b,st){
+  const lo=Math.max(a,st),hi=Math.min(b,S.today);
+  if(hi<lo)return{done:0,total:0,pct:null};
+  let done=0;for(let n=lo;n<=hi;n++)if(isDone(h.id,n))done++;
+  const total=hi-lo+1,t=h.target||7;
+  if(t>=7)return{done,total,pct:Math.round(done*100/total)};
+  /* objetivo semanal: cada semana pide t días (proporcional si la semana está cortada);
+     la semana en curso solo exige lo que ya no puedes recuperar */
+  let got=0,exp=0;
+  for(let ws=lo-wdOf(lo);ws<=hi;ws+=7){
+    const s=Math.max(ws,lo),ePast=Math.min(ws+6,hi),avail=Math.min(ws+6,b)-s+1,past=ePast-s+1,tw=t*avail/7;
+    let d=0;for(let n=s;n<=ePast;n++)if(isDone(h.id,n))d++;
+    const g=Math.min(d,tw);
+    got+=g;exp+=Math.max(tw-(avail-past),g);
+  }
+  return{done,total,pct:exp>0?Math.min(100,Math.round(got*100/exp)):null};
+}
+/* racha: días seguidos (diario) o semanas seguidas cumpliendo el objetivo; hoy o la semana en curso no la rompen */
+function streak(h,st){
+  const T=S.today,t=h.target||7;
+  if(st>T)return{cur:0,best:0};
+  let best=0,run=0;
+  if(t>=7){
+    for(let n=st;n<=T;n++){if(isDone(h.id,n)){run++;if(run>best)best=run}else if(n<T)run=0}
+    return{cur:run,best:best};
+  }
+  const wT=T-wdOf(T);
+  for(let ws=st-wdOf(st);ws<=wT;ws+=7){
+    const s=Math.max(ws,st),e=Math.min(ws+6,T);
+    let d=0;for(let n=s;n<=e;n++)if(isDone(h.id,n))d++;
+    if(d>=Math.max(1,Math.ceil(t*(ws+7-s)/7))){run++;if(run>best)best=run}
+    else if(ws<wT)run=0;
+  }
+  return{cur:run,best:best};
+}
+/* minutos de foco: por hábito y año, {día del año: minutos} */
+function getMin(hid,n){const t=dt(n),o=(S.mins[hid]||{})[t.y];return(o&&+o[n-yStart(t.y)])||0}
+function addMin(hid,n,m){
+  const y=dt(n).y,i=String(n-yStart(y));
+  if(!S.mins[hid])S.mins[hid]={};
+  const o=S.mins[hid][y]||(S.mins[hid][y]={});
+  o[i]=Math.min(1440,(+o[i]||0)+m);
+  return y;
+}
+function sumMin(hid,a,b){
+  const o=S.mins[hid];let s=0;if(!o)return 0;
+  for(const y in o){const base=yStart(+y),r=o[y];for(const i in r){const n=base+(+i);if(n>=a&&n<=b)s+=+r[i]||0}}
+  return s;
+}
+const fmtMin=m=>{m=Math.round(m);if(m<60)return m+" min";const h=Math.floor(m/60),r=m%60;return h+" h"+(r?" "+r+" min":"")};
+const tgLabel=n=>n>=7?"todos los días":n+(n===1?" día":" días");
+function footHTML(h,a,b,st){
+  const k=streak(h,st),wk=(h.target||7)<7,u=n=>n+" "+(wk?(n===1?"semana":"semanas"):(n===1?"día":"días")),out=[];
+  if(k.cur>0)out.push("Racha "+u(k.cur)+(k.cur>=k.best&&k.cur>1?" · récord":""));
+  if(k.best>k.cur)out.push("<em>Récord "+u(k.best)+"</em>");
+  if(h.mins>0&&S.today>=a&&S.today<=b)out.push("Hoy "+getMin(h.id,S.today)+"/"+h.mins+" min");
+  const pm=sumMin(h.id,a,Math.min(b,S.today)),tot=sumMin(h.id,-1e9,1e9);
+  if(pm>0)out.push(fmtMin(pm)+" "+({week:"en la semana",month:"en el mes",year:"en el año"}[V.view]));
+  if(tot>pm)out.push("<em>Total "+fmtMin(tot)+"</em>");
+  return out.length?'<div class="ft">'+out.map(x=>"<span>"+x+"</span>").join("")+"</div>":"";
+}
+
+/* ===== tonos: escala de negros y grises ===== */
+const TONES=[["Negro","#0a0a0a"],["Carbón","#262626"],["Grafito","#444444"],["Pizarra","#626262"],["Gris","#808080"],["Plata","#9c9c9c"],["Niebla","#b8b8b8"]];
+const isTone=c=>TONES.some(t=>t[1]===c);
+const okTone=(c,i)=>{c=String(c||"").toLowerCase();return isTone(c)?c:TONES[((i||0)%TONES.length+TONES.length)%TONES.length][1]};
+function fgFor(hex){
+  const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4));
+  const L=.2126*v[0]+.7152*v[1]+.0722*v[2];
+  return 1.05/(L+.05)>=3?"#ffffff":"#0a0a0a";
+}
+const DARKT={"#0a0a0a":"#f2f2f2","#262626":"#d4d4d4","#444444":"#b4b4b4","#626262":"#969696","#808080":"#7a7a7a","#9c9c9c":"#5e5e5e","#b8b8b8":"#444444"};
+const darkOf=c=>DARKT[c]||c;
+const LD=!!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#fff,#000)"));
+const shade=c=>LD?"light-dark("+c+","+darkOf(c)+")":c;
+const fgPair=c=>LD?"light-dark("+fgFor(c)+","+fgFor(darkOf(c))+")":fgFor(c);
+const cvars=h=>"--c:"+shade(h.color)+";--fg:"+fgPair(h.color);
+function nextTone(){
+  const used=S.habits.map(h=>h.color);
+  const free=TONES.find(t=>used.indexOf(t[1])<0);
+  return(free||TONES[S.habits.length%TONES.length])[1];
+}
+function codeOf(name){
+  const t=String(name||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+  const all=t.match(/[A-Z0-9]+/g)||[];
+  if(!all.length)return"··";
+  const STOP=["Y","E","O","U","DE","DEL","LA","EL","LOS","LAS","UN","UNA","A","AL","EN","CON","PARA","POR","MI","TU","SU"];
+  const real=all.filter(x=>STOP.indexOf(x)<0),w=real.length?real:all;
+  if(w.length>1)return w[0].charAt(0)+w[1].charAt(0);
+  return(w[0]+"·").slice(0,2);
+}
+
+/* ===== iconos ===== */
+const ICON={
+  box:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3.5 4.5h17v4h-17zM5 8.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5M10 12.5h4"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>',
+  play:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+  th_auto:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>',
+  th_light:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>',
+  th_dark:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+  timer:'<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.8M9.5 2.5h5"/></svg>',
+  bars:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 9v6M9 6v12M13 4v16M17 8v8M21 10v4"/></svg>',
+  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.6"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  x:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  up:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  down:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
+};
+
+/* ===== entrada: reloj de puntos y frase del día ===== */
+const GL={
+"0":["01110","10001","10011","10101","11001","10001","01110"],"1":["00100","01100","00100","00100","00100","00100","01110"],
+"2":["01110","10001","00001","00010","00100","01000","11111"],"3":["11110","00001","00001","01110","00001","00001","11110"],
+"4":["00010","00110","01010","10010","11111","00010","00010"],"5":["11111","10000","11110","00001","00001","10001","01110"],
+"6":["00110","01000","10000","11110","10001","10001","01110"],"7":["11111","00001","00010","00100","01000","01000","01000"],
+"8":["01110","10001","10001","01110","10001","10001","01110"],"9":["01110","10001","10001","01111","00001","00010","01100"]};
+function dotDigits(s){
+  const xs=[0,6,14,20];
+  let o='<svg viewBox="0 0 25 7" aria-hidden="true">';
+  for(let k=0;k<4;k++){const g=GL[s.charAt(k)];for(let r=0;r<7;r++)for(let c=0;c<5;c++)o+='<circle class="'+(g[r].charAt(c)==="1"?"on":"off")+'" cx="'+(xs[k]+c+.5)+'" cy="'+(r+.5)+'" r=".37"/>'}
+  for(let r=0;r<7;r++)o+='<circle class="'+(r===2||r===4?"on tick":"off")+'" cx="12.5" cy="'+(r+.5)+'" r=".37"/>';
+  return o+"</svg>";
+}
+let clockKey="";
+function drawClock(){
+  const t=new Date(),s=pad(t.getHours())+pad(t.getMinutes());
+  if(s===clockKey)return;
+  clockKey=s;
+  const el=$("#clock");
+  el.innerHTML=dotDigits(s);
+  el.setAttribute("aria-label","Hora actual: "+s.slice(0,2)+":"+s.slice(2));
+}
+function quoteIdx(n){
+  const N=QUOTES.length,gcd=(a,b)=>b?gcd(b,a%b):a;
+  let step=Math.round(N*.618);
+  while(gcd(step,N)!==1)step++;
+  return(((n*step)%N)+N)%N;
+}
+function renderIntro(){
+  const T=dt(S.today),q=QUOTES[quoteIdx(S.today)];
+  $("#in-month").textContent=MONTHS[T.m]+" "+T.y;
+  $("#in-date").textContent=DOWN[T.w]+" · "+T.d+" de "+MONTHS[T.m];
+  $("#q-text").textContent="“"+q[0]+"”";
+  $("#q-by").textContent=q[1];
+  clockKey="";drawClock();
+  syncChip();renderNext();
+}
+function syncChip(){
+  const c=$("#in-sound");
+  if(!Binaural.supported()){c.hidden=true;return}
+  c.setAttribute("aria-pressed",String(PREFS.sound));
+  $("#in-sound-t").textContent=PREFS.sound?"Sonido on":"Sonido off";
+}
+
+/* ===== vistas ===== */
+function periodRange(view,cur){
+  if(view==="week"){const a=cur-wdOf(cur);return[a,a+6]}
+  const t=dt(cur);
+  if(view==="month")return[dn(t.y,t.m,1),dn(t.y,t.m+1,1)-1];
+  return[dn(t.y,0,1),dn(t.y+1,0,1)-1];
+}
+function periodLabel(){
+  const r=periodRange(V.view,V.cur),A=dt(r[0]),B=dt(r[1]);
+  if(V.view==="year")return String(A.y);
+  if(V.view==="month")return MONTHS[A.m]+" "+A.y;
+  if(A.y!==B.y)return A.d+" "+MON3[A.m]+" "+A.y+" – "+B.d+" "+MON3[B.m]+" "+B.y;
+  if(A.m!==B.m)return A.d+" "+MON3[A.m]+" – "+B.d+" "+MON3[B.m]+" "+B.y;
+  return A.d+" – "+B.d+" "+MON3[B.m]+" "+B.y;
+}
+
+function headHTML(h,s){
+  const t=h.target||7;
+  const prog=!s.total?"sin días aún":t<7?(V.view==="week"?s.done+"/"+t+" esta semana":s.done+" días · "+t+"/semana"):s.done+"/"+s.total+" días";
+  const sub=(h.goal?esc(h.goal)+" · ":"")+prog;
+  const spoken=s.pct==null?"sin datos":s.pct+" por ciento, "+s.done+" de "+s.total+" días";
+  return'<div class="card-h"><span class="av" aria-hidden="true">'+esc(codeOf(h.name))+'</span>'+
+    '<div class="ttl"><b>'+esc(h.name)+'</b><span>'+sub+(h.sample?" · ejemplo":"")+'</span></div>'+
+    '<span class="pct" aria-label="'+esc(spoken)+'">'+(s.pct==null?"–":s.pct+"%")+'</span>'+
+    '<button type="button" class="fbtn" data-foco="'+esc(h.id)+'" aria-label="Sesión de foco: '+esc(h.name)+'">'+ICON.timer+'</button>'+
+    '<button type="button" class="more" data-edit="'+esc(h.id)+'" aria-label="Editar '+esc(h.name)+'">'+ICON.dots+'</button></div>';
+}
+function cardOpen(h){return'<section class="card" data-card="'+esc(h.id)+'" style="'+cvars(h)+'" aria-label="'+esc(h.name)+'">'}
+
+function sqHTML(h,n,st,kind){
+  const on=isDone(h.id,n),fut=n>S.today,d=dt(n);
+  const cls="sq"+(on?" on":"")+(fut?" fut":"")+(n===S.today?" today":"")+(n<st&&!on?" pre":"");
+  const label=h.name+", "+DOWN[d.w]+" "+d.d+" de "+MONTHS[d.m]+": "+(on?"hecho":"sin hacer");
+  return'<button type="button" class="'+cls+'" data-h="'+esc(h.id)+'" data-n="'+n+'" aria-pressed="'+on+'" aria-label="'+esc(label)+'"'+(fut?" disabled":"")+'>'+
+    (kind==="wk"?ICON.check:"<span>"+d.d+"</span>")+'</button>';
+}
+function weekCard(h,a){
+  const st=startOf(h),s=stats(h,a,a+6,st);
+  let sq="";
+  for(let i=0;i<7;i++)sq+=sqHTML(h,a+i,st,"wk");
+  return cardOpen(h)+headHTML(h,s)+'<div class="wk">'+sq+'</div>'+footHTML(h,a,a+6,st)+'</section>';
+}
+function monthCard(h,y,m){
+  const a=dn(y,m,1),len=dn(y,m+1,1)-a,lead=wdOf(a),st=startOf(h),s=stats(h,a,a+len-1,st);
+  let cells="";
+  for(let i=0;i<lead;i++)cells+='<i class="o"></i>';
+  for(let i=0;i<len;i++)cells+=sqHTML(h,a+i,st,"mo");
+  return cardOpen(h)+headHTML(h,s)+'<div class="mo">'+cells+'</div>'+footHTML(h,a,a+len-1,st)+'</section>';
+}
+function geo(cols){
+  const L=$("#list"),w=(L&&L.clientWidth)||328;
+  const avail=Math.max(160,w-34);
+  const pitch=Math.min(avail/cols,17);
+  const g=Math.max(1,Math.round(pitch*.22*10)/10);
+  return{cols:cols,pitch:pitch,g:g,s:pitch-g,w:cols*pitch-g};
+}
+function yearCard(h,Y){
+  const base=yStart(Y),len=yLen(Y),first=base-wdOf(base),cols=G.cols;
+  const str=getStr(h.id,Y),st=startOf(h),s=stats(h,base,base+len-1,st);
+  let cells="";
+  for(let c=0;c<cols;c++)for(let r=0;r<7;r++){
+    const n=first+c*7+r,i=n-base;
+    if(i<0||i>=len){cells+='<i class="o"></i>';continue}
+    let cls=str.charAt(i)==="1"?"on":(n<st?"pre":"");
+    if(n>S.today)cls+=" f";
+    if(n===S.today)cls+=" t";
+    cls=cls.trim();
+    cells+="<i"+(cls?' class="'+cls+'"':"")+"></i>";
+  }
+  let ml="";
+  for(let m=0;m<12;m++){const col=Math.floor((dn(Y,m,1)-first)/7);ml+='<span style="left:'+(col*G.pitch).toFixed(1)+'px">'+MON3[m]+"</span>"}
+  let done=0;for(let i=0;i<len;i++)if(str.charAt(i)==="1")done++;
+  return cardOpen(h)+headHTML(h,s)+'<div class="yr-wrap"><div class="yr" data-y="'+Y+'" data-cols="'+cols+'" style="width:'+G.w.toFixed(2)+'px;--s:'+G.s.toFixed(2)+'px;--g:'+G.g+'px">'+
+    '<div class="yr-m" aria-hidden="true">'+ml+'</div><div class="yr-grid" role="img" aria-label="'+esc(h.name)+', año '+Y+': '+done+' días hechos">'+cells+'</div></div></div>'+footHTML(h,base,base+len-1,st)+'</section>';
+}
+function cardHTML(h){
+  const t=dt(V.cur);
+  if(V.view==="week")return weekCard(h,V.cur-wdOf(V.cur));
+  if(V.view==="month")return monthCard(h,t.y,t.m);
+  return yearCard(h,t.y);
+}
+function emptyHTML(hayArch){
+  return'<div class="empty"><div class="empty-art" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i></div>'+
+    (hayArch?'<h2>Todos tus hábitos están archivados</h2><p>Recupéralos desde Ajustes o añade uno nuevo.</p>':
+      '<h2>Aún no tienes hábitos</h2><p>Añade el primero y empieza a marcar tus días.</p>')+
+    '<button type="button" class="btn btn-dark" data-add>Añadir hábito</button></div>';
+}
+
+function renderHello(){
+  const t=dt(S.today);
+  $("#h-day").textContent=cap(DOWN[t.w]);
+  $("#h-month").textContent=t.d+" de "+MONTHS[t.m]+" de "+t.y;
+}
+function renderControls(){
+  $$(".ctl .seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===V.view)));
+  $("#period").textContent=periodLabel();
+  const r=periodRange(V.view,V.cur);
+  $("#today").setAttribute("aria-current",String(S.today>=r[0]&&S.today<=r[1]));
+  const what={week:"Semana",month:"Mes",year:"Año"}[V.view];
+  $("#prev").setAttribute("aria-label",what+" anterior");
+  $("#next").setAttribute("aria-label",what+" siguiente");
+}
+function renderStrip(){
+  const bar=$("#stripbar"),st=$("#strip");
+  if(V.view==="year"||!S.ready||!activos().length){bar.classList.add("hide");st.innerHTML="";return}
+  bar.classList.remove("hide");
+  st.classList.toggle("m",V.view==="month");
+  const a=V.cur-wdOf(V.cur);
+  let o="";
+  for(let i=0;i<7;i++){
+    const n=a+i,wk=V.view==="week";
+    o+='<div class="dc'+(wk&&n===S.today?" today":"")+(wk&&n>S.today?" fut":"")+'"><small>'+DOWL[i]+'</small><b>'+(wk?dt(n).d:"")+'</b></div>';
+  }
+  st.innerHTML=o;
+}
+function renderNotice(){
+  const has=S.ready&&S.habits.some(h=>h.sample);
+  $("#notice").innerHTML=(has?'<div class="notice"><p>Hábitos de ejemplo para que veas cómo funciona.</p><button type="button" class="btn-sm" id="clear-sample">Quitar</button></div>':"")+avisoArchivado()+avisoImportado()+avisoCopia();
+}
+function renderList(){
+  const L=$("#list");
+  L.className="list "+V.view;
+  L.setAttribute("aria-busy",String(!S.ready));
+  if(!S.ready){L.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';return}
+  const act=activos();
+  if(!act.length){L.innerHTML=emptyHTML(S.habits.length>0);return}
+  let pre="";
+  if(V.view==="year"){
+    const y=dt(V.cur).y;
+    G=geo(Math.ceil((yLen(y)+wdOf(yStart(y)))/7));
+    pre='<p class="hint">'+(G.pitch>=TAP_MIN?"Pulsa un cuadrado para marcar o desmarcar ese día.":"Pulsa un cuadrado para abrir ese mes y marcar el día.")+"</p>";
+  }
+  L.innerHTML=pre+act.map(h=>cardHTML(h)).join("");
+}
+function render(){renderControls();renderDates();renderStrip();renderNotice();renderList()}
+
+function findCard(hid){return $$("[data-card]").find(el=>el.dataset.card===hid)||null}
+function refreshCard(hid,n,hadFocus){
+  const old=findCard(hid),h=habit(hid);
+  if(!old||!h)return;
+  const tmp=document.createElement("div");
+  tmp.innerHTML=cardHTML(h);
+  const nu=tmp.firstElementChild;
+  nu.style.animation="none";
+  old.replaceWith(nu);
+  if(n!=null){
+    const b=$$(".sq",nu).find(x=>+x.dataset.n===n);
+    if(b){if(hadFocus)b.focus({preventScroll:true});if(!reduceMotion()){b.classList.add("pop");b.addEventListener("animationend",()=>b.classList.remove("pop"),{once:true})}}
+  }
+}
+
+/* ===== acciones ===== */
+function toggle(hid,n){
+  if(n>S.today||!habit(hid))return;
+  const a=document.activeElement;
+  const had=!!(a&&a.dataset&&a.dataset.h===hid&&+a.dataset.n===n);
+  const y=setMark(hid,n,!isDone(hid,n));
+  touch("logs-"+y);
+  refreshCard(hid,n,had);
+}
+function setView(v){
+  if(v===V.view)return;
+  V.view=v;
+  lsSet(LS_VIEW,v);
+  render();
+}
+function step(dir){
+  const t=dt(V.cur);
+  if(V.view==="week")V.cur+=7*dir;
+  else if(V.view==="month")V.cur=dn(t.y,t.m+dir,1);
+  else V.cur=dn(t.y+dir,0,1);
+  const r=periodRange(V.view,V.cur);
+  if(S.today>=r[0]&&S.today<=r[1])V.cur=S.today;
+  render();
+}
+function yearHit(e,grid){
+  const wrap=grid.parentElement,Y=+wrap.dataset.y,cols=+wrap.dataset.cols;
+  if(!G)return null;
+  const r=grid.getBoundingClientRect();
+  const col=Math.floor((e.clientX-r.left)/G.pitch),row=Math.floor((e.clientY-r.top)/G.pitch);
+  if(col<0||col>=cols||row<0||row>6)return null;
+  const base=yStart(Y),n=base-wdOf(base)+col*7+row;
+  if(n<base||n>=base+yLen(Y))return null;
+  const card=grid.closest("[data-card]");
+  return card?{n:n,hid:card.dataset.card}:null;
+}
+function yearClick(e,grid){
+  const hit=yearHit(e,grid);if(!hit)return;
+  if(G&&G.pitch>=TAP_MIN){if(hit.n<=S.today)toggle(hit.hid,hit.n);return}
+  V.view="month";V.cur=hit.n;
+  lsSet(LS_VIEW,"month");
+  render();
+  requestAnimationFrame(()=>{const c=findCard(hit.hid);if(c)c.scrollIntoView({block:"center"})});
+}
+function newId(){return"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function deleteHabit(id){
+  const years=S.logs[id]?Object.keys(S.logs[id]):[];
+  S.habits=S.habits.filter(h=>h.id!==id);
+  const my=S.mins[id]?Object.keys(S.mins[id]):[];
+  delete S.logs[id];delete S.mins[id];
+  touch("habits");
+  years.forEach(y=>touch("logs-"+y));
+  my.forEach(y=>touch("mins-"+y));
+}
+function moveHabit(id,dir){
+  /* sube o baja entre los hábitos activos (los archivados no cuentan) */
+  const act=activos(),i=act.findIndex(h=>h.id===id),j=i+dir;
+  if(i<0||j<0||j>=act.length)return;
+  const a=S.habits.indexOf(act[i]),b=S.habits.indexOf(act[j]);
+  S.habits[a]=act[j];S.habits[b]=act[i];
+  touch("habits");render();
+}
+function clearSample(){
+  S.habits.filter(h=>h.sample).map(h=>h.id).forEach(deleteHabit);
+  render();
+}
+
+/* ===== globo de ayuda del año (solo ratón) ===== */
+const tip=$("#tip");
+function hideTip(){tip.hidden=true}
+$("#list").addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse")return;
+  const grid=e.target.closest&&e.target.closest(".yr-grid");
+  if(!grid){hideTip();return}
+  const hit=yearHit(e,grid);
+  if(!hit){hideTip();return}
+  const h=habit(hit.hid),d=dt(hit.n);
+  if(!h){hideTip();return}
+  tip.textContent=h.name+" · "+DOW3[d.w]+" "+d.d+" "+MON3[d.m]+" "+d.y+" · "+(hit.n>S.today?"aún no":isDone(h.id,hit.n)?"hecho":"sin hacer");
+  tip.hidden=false;
+  const w=tip.offsetWidth;
+  tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+12))+"px";
+  tip.style.top=Math.max(8,e.clientY-36)+"px";
+});
+$("#list").addEventListener("pointerleave",hideTip);
+window.addEventListener("scroll",hideTip,{passive:true});
+
+/* ===== hojas: historial (solo en la app del móvil, para que "Atrás" cierre la hoja) ===== */
+let hs=false;
+function hsOpen(){if(WV){try{history.pushState({hoja:1},"");hs=true}catch(e){}}}
+function hsClose(){if(hs){hs=false;try{history.back()}catch(e){}}}
+window.addEventListener("popstate",()=>{if(hs){hs=false;closeSheet(true)}});
+
+function openSheet(kind,html,trigger){
+  const root=$("#modal-root");
+  root.innerHTML=html;
+  document.documentElement.style.overflow="hidden";
+  document.body.setAttribute("data-modal","1");
+  SH={kind:kind,trigger:trigger||null};
+  root.onclick=onSheetClick;
+  root.onkeydown=trapTab;
+  hsOpen();
+}
+function closeSheet(viaPop){
+  if(!SH)return;
+  const root=$("#modal-root"),t=SH.trigger;
+  root.innerHTML="";root.onclick=null;root.onkeydown=null;
+  document.documentElement.style.overflow="";
+  document.body.removeAttribute("data-modal");
+  SH=null;D=null;
+  if(!viaPop)hsClose();
+  if(t&&document.contains(t)){try{t.focus({preventScroll:true})}catch(e){}}
+}
+function trapTab(e){
+  if(e.key!=="Tab")return;
+  const dlg=$("#dlg");if(!dlg)return;
+  const f=$$("button:not([disabled]),input:not([disabled])",dlg).filter(el=>el.offsetParent!==null);
+  if(!f.length)return;
+  const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+}
+function onSheetClick(e){
+  const t=e.target;if(!t.closest)return;
+  if(t.id==="ov"||t.closest("[data-close]")){closeSheet();return}
+  if(!SH)return;
+  if(SH.kind==="habit")habitClick(t);
+  else if(SH.kind==="sound")soundClick(t);
+  else if(SH.kind==="dates")datesClick(t);
+  else if(SH.kind==="ajustes")ajustesClick(t);
+  else if(SH.kind==="stats")statsClick(t);
+  else if(SH.kind==="exportar"||SH.kind==="importar")copiaClick(t);
+  else if(SH.kind==="fsetup")fsetupClick(t);
+}
+
+/* ===== hoja de hábito ===== */
+function habitHTML(ed){
+  const isNew=!ed,c=D.color;
+  const tones=TONES.map(t=>'<button type="button" class="tn" data-tone="'+t[1]+'" style="--c:'+shade(t[1])+'" aria-label="'+t[0]+'" aria-pressed="'+(t[1]===c)+'"></button>').join("");
+  const manage=isNew?"":
+    '<div class="dlg-m"><button type="button" class="mini" id="f-up">'+ICON.up+'Subir</button><button type="button" class="mini" id="f-down">'+ICON.down+'Bajar</button><span class="sp"></span>'+
+    '<button type="button" class="mini" id="f-arc">'+ICON.box+'Archivar</button><button type="button" class="mini del" id="f-del">'+ICON.trash+'Eliminar</button></div>';
+  return'<div class="ov" id="ov"><form class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" novalidate>'+
+    '<div class="dlg-h"><h2 id="dlg-t">'+(isNew?"Nuevo hábito":"Editar hábito")+'</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
+    '<div id="dlg-main" style="display:grid;gap:18px">'+
+      '<div class="fld"><label for="f-name">Nombre</label><input type="text" id="f-name" maxlength="40" autocomplete="off" placeholder="Beber agua" value="'+esc(ed?ed.name:"")+'"></div>'+
+      '<div class="fld"><label for="f-goal">Objetivo <em>(opcional)</em></label><input type="text" id="f-goal" maxlength="40" autocomplete="off" placeholder="8 vasos al día" value="'+esc(ed?ed.goal||"":"")+'"></div>'+
+      '<div class="fld" role="group" aria-labelledby="lbl-tg"><span class="lbl" id="lbl-tg">Días por semana · <span id="tg-v">'+tgLabel(D.target)+'</span></span><div class="days7">'+
+        [1,2,3,4,5,6,7].map(n=>'<button type="button" class="opt" data-tg="'+n+'" aria-pressed="'+(n===D.target)+'" aria-label="'+tgLabel(n)+'">'+n+'</button>').join("")+'</div></div>'+
+      '<div class="fld"><label for="f-min">Minutos al día <em>(opcional · sesiones de foco)</em></label><input type="number" id="f-min" inputmode="numeric" min="0" max="600" step="5" placeholder="60" value="'+(ed&&ed.mins?ed.mins:"")+'"></div>'+
+      '<div class="fld" role="group" aria-labelledby="lbl-tone"><span class="lbl" id="lbl-tone">Tono de los cuadrados</span><div class="tones">'+tones+'</div></div>'+
+      '<div class="pv" id="pv" style="--c:'+shade(c)+';--fg:'+fgPair(c)+'"><span class="lbl">Así se verá</span><i class="pq on"></i><i class="pq on"></i><i class="pq"></i><i class="pq on"></i><i class="pq on"></i><i class="pq"></i><i class="pq f"></i></div>'+
+      '<p class="err" id="f-err" role="alert" hidden>Escribe un nombre para el hábito.</p>'+
+      '<div class="dlg-b"><button type="button" class="btn btn-line" data-close>Cancelar</button><button type="submit" class="btn btn-dark">'+(isNew?"Añadir":"Guardar")+'</button></div>'+
+      manage+
+    '</div>'+
+    '<div class="confirm" id="dlg-confirm" hidden><p>¿Eliminar «'+esc(ed?ed.name:"")+'»?<span>Se borrará también todo su historial.</span></p>'+
+      '<div class="dlg-b"><button type="button" class="btn btn-line" id="del-no">No, volver</button><button type="button" class="btn btn-dark" id="del-yes">Sí, eliminar</button></div></div>'+
+    '</form></div>';
+}
+function paintTone(){
+  const root=$("#modal-root"),c=D.color;
+  $$(".tn",root).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tone===c)));
+  const pv=$("#pv",root);pv.style.setProperty("--c",shade(c));pv.style.setProperty("--fg",fgPair(c));
+}
+function syncMove(){
+  const act=activos(),i=act.findIndex(h=>h.id===D.id),up=$("#f-up"),dn2=$("#f-down");
+  if(up)up.disabled=i<=0;
+  if(dn2)dn2.disabled=i<0||i>=act.length-1;
+}
+function openHabit(id,trigger){
+  if(!S.ready||SH)return;
+  const ed=id?habit(id):null;
+  if(id&&!ed)return;
+  D={id:ed?ed.id:null,color:ed?okTone(ed.color,0):nextTone(),target:ed?(ed.target||7):7};
+  openSheet("habit",habitHTML(ed),trigger);
+  $("#dlg").addEventListener("submit",e=>{e.preventDefault();saveHabit()});
+  syncMove();
+  if(!ed)setTimeout(()=>{const f=$("#f-name");if(f)f.focus({preventScroll:true})},60);
+}
+function habitClick(t){
+  const tn=t.closest("[data-tone]");
+  if(tn){D.color=tn.dataset.tone;paintTone();return}
+  const tg=t.closest("[data-tg]");
+  if(tg){D.target=+tg.dataset.tg;$$("[data-tg]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.tg===D.target)));$("#tg-v").textContent=tgLabel(D.target);return}
+  if(t.closest("#f-arc")){const id=D.id;closeSheet();archivar(id);return}
+  if(t.closest("#f-del")){$("#dlg-main").hidden=true;$("#dlg-confirm").hidden=false;$("#del-no").focus();return}
+  if(t.closest("#del-no")){$("#dlg-confirm").hidden=true;$("#dlg-main").hidden=false;$("#f-del").focus();return}
+  if(t.closest("#del-yes")){const id=D.id;closeSheet();deleteHabit(id);render();return}
+  if(t.closest("#f-up")){moveHabit(D.id,-1);syncMove();return}
+  if(t.closest("#f-down")){moveHabit(D.id,1);syncMove();return}
+}
+function saveHabit(){
+  const name=$("#f-name").value.trim().slice(0,40),goal=$("#f-goal").value.trim().slice(0,40);
+  if(!name){$("#f-err").hidden=false;$("#f-name").focus();return}
+  const color=okTone(D.color,0),target=D.target||7,mins=Math.max(0,Math.min(600,Math.round(+$("#f-min").value||0)));
+  let focusId=D.id;
+  if(D.id){
+    const h=habit(D.id);
+    if(h){h.name=name;h.goal=goal;h.color=color;h.target=target;h.mins=mins;delete h.sample}
+  }else{
+    focusId=newId();
+    S.habits.push({id:focusId,name:name,goal:goal,color:color,created:keyOf(S.today),target:target,mins:mins});
+  }
+  const isNew=!D.id;
+  if(SH)SH.trigger=null;
+  closeSheet();
+  touch("habits");
+  render();
+  if(isNew)requestAnimationFrame(()=>{const c=findCard(focusId);if(c)c.scrollIntoView({block:"center",behavior:reduceMotion()?"auto":"smooth"})});
+}
+
+/* ===== sonido ===== */
+function syncSoundUI(){
+  const on=Binaural.isOn();
+  $("#snd").classList.toggle("live",on);
+  $("#snd").setAttribute("aria-label",on?"Música ambient activada":"Música ambient desactivada");
+  const sw=$("#sw-on");
+  if(sw)sw.setAttribute("aria-checked",String(on));
+}
+function soundHTML(){
+  const on=Binaural.isOn(),cur=Binaural.preset().id;
+  const list=Binaural.PRESETS.map(p=>'<button type="button" class="pr" role="radio" data-preset="'+p.id+'" aria-checked="'+(p.id===cur)+'"><i></i><span><b>'+p.name+'</b><small>'+p.tag+'</small></span></button>').join("");
+  return'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
+    '<div class="dlg-h"><h2 id="dlg-t">Música</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
+    '<div class="sw-row"><div><b style="font:700 15px var(--sans)">Música ambient</b><div class="note" style="margin-top:4px">Se genera en directo · nunca suena igual</div></div>'+
+      '<button type="button" class="switch" id="sw-on" role="switch" aria-checked="'+on+'" aria-label="Activar música ambient"></button></div>'+
+    '<div class="pr-list" role="radiogroup" aria-label="Modo">'+list+'</div>'+
+    '<div class="vol"><label class="lbl lab ink" for="vol">Volumen · <span id="vol-v">'+Math.round(Binaural.volume()*100)+'%</span></label><input type="range" id="vol" min="0" max="100" step="1" value="'+Math.round(Binaural.volume()*100)+'"></div>'+
+    '<p class="note" id="snd-note">Cada nota se repite en su propio bucle, y ningún bucle dura lo mismo que otro. Por eso las notas se combinan cada vez de una forma distinta.</p>'+
+    '</div></div>';
+}
+function openSound(trigger){
+  if(SH)return;
+  openSheet("sound",soundHTML(),trigger);
+  const v=$("#vol");
+  v.addEventListener("input",()=>{
+    const x=(+v.value)/100;
+    Binaural.setVolume(x);PREFS.vol=x;$("#vol-v").textContent=Math.round(x*100)+"%";savePrefs();
+  });
+  if(!Binaural.supported()){
+    $("#sw-on").disabled=true;
+    $("#snd-note").textContent="Este navegador no permite reproducir sonido generado.";
+  }
+}
+function setSound(want){
+  if(!Binaural.supported())return Promise.resolve(false);
+  if(F){F.userSnd=true;F.snd=!!want;saveF()}
+  if(!want){Binaural.stop();PREFS.sound=false;savePrefs();syncSoundUI();syncChip();return Promise.resolve(false)}
+  return Binaural.start().then(ok=>{
+    PREFS.sound=!!ok;savePrefs();syncSoundUI();syncChip();
+    const n=$("#snd-note");
+    if(!ok&&n)n.textContent="No se pudo iniciar el audio. Toca de nuevo el interruptor.";
+    return ok;
+  });
+}
+function soundClick(t){
+  const sw=t.closest("#sw-on");
+  if(sw){setSound(!Binaural.isOn());return}
+  const pr=t.closest("[data-preset]");
+  if(pr){
+    Binaural.setPreset(pr.dataset.preset);PREFS.preset=Binaural.preset().id;savePrefs();
+    if(F){F.userSnd=true;saveF()}
+    if(!Binaural.isOn())setSound(true);
+    $$("[data-preset]").forEach(b=>b.setAttribute("aria-checked",String(b===pr)));
+  }
+}
+
+/* ===== datos de ejemplo (estables: no cambian de un día a otro) ===== */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeSample(){
+  const T=S.today,A=yStart(dt(T).y-1);
+  const defs=[["Beber agua","8 vasos al día",TONES[0][1],.88],["Leer","20 páginas",TONES[2][1],.8],["Entrenar","4 días por semana",TONES[4][1],.7,4],["Estudiar","1 hora al día",TONES[6][1],.62,7,60]];
+  S.habits=[];S.logs={};S.mins={};
+  defs.forEach((d,i)=>{
+    const id="ej"+(i+1),r=rng(7000+i*131),rate=d[3];
+    S.habits.push({id:id,name:d[0],goal:d[1],color:d[2],created:keyOf(A),target:d[4]||7,mins:d[5]||0,sample:true});
+    let prev=false;
+    for(let n=A;n<T;n++){
+      const p=prev?Math.min(.97,rate+(1-rate)*.35):Math.max(.15,rate*.55);
+      prev=r()<p;
+      if(prev)setMark(id,n,true);
+    }
+  });
+  seedDates();S.needsFull=true;
+}
+function migrateTones(){
+  let ch=false;
+  S.habits.forEach((h,i)=>{if(!isTone(h.color)){h.color=okTone(h.color,i);ch=true}});
+  return ch;
+}
+
+/* ===== guardado: cuenta del usuario (db) o, si no hay, este dispositivo ===== */
+function cleanHabit(h){
+  if(!h||typeof h.id!=="string"||!h.id)return null;
+  const c=parseKey(h.created),tg=Math.round(+h.target||7),mn=Math.round(+h.mins||0);
+  return{id:h.id.slice(0,60),name:String(h.name||"Hábito").slice(0,60),goal:String(h.goal||"").slice(0,60),color:String(h.color||"").toLowerCase(),created:isNaN(c)?keyOf(S.today):h.created,
+    target:tg>=1&&tg<=7?tg:7,mins:mn>0&&mn<=600?mn:0,sample:h.sample===true?true:undefined,
+    archived:(a=>isNaN(a)?undefined:keyOf(a))(parseKey(h.archived))};
+}
+function cleanDate(d){
+  if(!d||typeof d.id!=="string"||!d.id)return null;
+  const n=parseKey(d.date);if(isNaN(n))return null;
+  return{id:d.id.slice(0,60),name:String(d.name||"Fecha").slice(0,40),date:keyOf(n),rep:d.rep===true};
+}
+function cleanDates(a){return Array.isArray(a)?a.map(cleanDate).filter(Boolean).slice(0,60):null}
+function cleanMins(r){
+  const c={};
+  if(r&&typeof r==="object")Object.keys(r).forEach(i=>{const v=Math.round(+r[i]);if(/^\d{1,3}$/.test(i)&&v>0&&v<=1440)c[i]=v});
+  return c;
+}
+function seedDates(){S.dates=DEF_DATES.map((d,i)=>({id:"f"+(i+1),name:d[0],date:d[1],rep:d[2]}));S.datesSeeded=true}
+function serializeDoc(id,D){
+  if(id==="habits")return{v:1,habits:D.habits.map(h=>{const o={id:h.id,name:h.name,goal:h.goal||"",color:h.color,created:h.created,target:h.target||7,mins:h.mins||0};if(h.sample)o.sample=true;if(h.archived)o.archived=h.archived;return o})};
+  if(id==="dates")return{v:1,items:(D.dates||[]).map(d=>({id:d.id,name:d.name,date:d.date,rep:!!d.rep}))};
+  const y=id.slice(5),o={};
+  if(id.indexOf("mins-")===0){D.habits.forEach(h=>{const c=cleanMins(((D.mins||{})[h.id]||{})[y]);if(Object.keys(c).length)o[h.id]=c});return o}
+  D.habits.forEach(h=>{const s=((D.logs[h.id]||{})[y]||"").replace(/0+$/,"");if(s)o[h.id]=s});
+  return o;
+}
+function canon(D){
+  const ys={},ms={};
+  Object.keys(D.logs).forEach(hid=>Object.keys(D.logs[hid]).forEach(y=>{ys[y]=1}));
+  Object.keys(D.mins||{}).forEach(hid=>Object.keys(D.mins[hid]).forEach(y=>{ms[y]=1}));
+  const ids=["habits","dates"].concat(Object.keys(ys).sort().map(y=>"logs-"+y),Object.keys(ms).sort().map(y=>"mins-"+y));
+  return JSON.stringify(ids.map(id=>serializeDoc(id,D)));
+}
+function parseSnap(snap){
+  let hab=null,dates=null;const ylogs={},ymins={};
+  snap.docs.forEach(d=>{
+    if(!d.exists)return;
+    const data=d.data()||{};
+    if(d.id==="habits")hab=data;
+    else if(d.id==="dates")dates=data;
+    else if(d.id.indexOf("logs-")===0){const y=parseInt(d.id.slice(5),10);if(y>1900&&y<2200)ylogs[y]=data}
+    else if(d.id.indexOf("mins-")===0){const y=parseInt(d.id.slice(5),10);if(y>1900&&y<2200)ymins[y]=data}
+  });
+  if(!hab||!Array.isArray(hab.habits))return null;
+  const habits=hab.habits.map(cleanHabit).filter(Boolean),logs={},mins={};
+  Object.keys(ylogs).forEach(y=>Object.keys(ylogs[y]).forEach(hid=>{
+    const s=ylogs[y][hid];
+    if(typeof s==="string"&&/^[01]*$/.test(s)){(logs[hid]||(logs[hid]={}))[y]=s}
+  }));
+  Object.keys(ymins).forEach(y=>Object.keys(ymins[y]).forEach(hid=>{
+    const c=cleanMins(ymins[y][hid]);
+    if(Object.keys(c).length)(mins[hid]||(mins[hid]={}))[y]=c;
+  }));
+  return{habits:habits,logs:logs,mins:mins,dates:dates?cleanDates(dates.items):null};
+}
+function saveLocal(){return lsSet(LS_KEY,JSON.stringify({v:1,habits:S.habits,logs:S.logs,mins:S.mins,dates:S.dates}))}
+function loadLocal(){
+  try{
+    const raw=lsGet(LS_KEY);
+    if(raw){
+      const o=JSON.parse(raw);
+      if(o&&Array.isArray(o.habits)){
+        S.habits=o.habits.map(cleanHabit).filter(Boolean);
+        S.logs=o.logs&&typeof o.logs==="object"?o.logs:{};
+        S.mins={};
+        if(o.mins&&typeof o.mins==="object")Object.keys(o.mins).forEach(hid=>{
+          const r=o.mins[hid];
+          if(r&&typeof r==="object")Object.keys(r).forEach(y=>{const c=cleanMins(r[y]);if(Object.keys(c).length)(S.mins[hid]||(S.mins[hid]={}))[y]=c});
+        });
+        const cd=cleanDates(o.dates);if(cd)S.dates=cd;else seedDates();
+        S.needsFull=false;return;
+      }
+    }
+  }catch(e){}
+  makeSample();
+}
+const STATUS={saved:"Guardado",saving:"Guardando…",error:"Reintentando…",local:WV?"Guardado en el móvil":"Solo en este navegador",nolocal:"No se puede guardar aquí",load:"Cargando…"};
+function setStatus(k){
+  const el=$("#status");el.dataset.k=k;el.textContent=STATUS[k]||"";
+  $("#sdot").classList.toggle("busy",k==="saving"||k==="error"||k==="load");
+}
+const dirty=new Set(),W={busy:false,again:false,fail:0};let timer=null;
+function allYears(){const ys={};Object.keys(S.logs).forEach(hid=>Object.keys(S.logs[hid]).forEach(y=>{ys[y]=1}));return Object.keys(ys)}
+function minYears(){const ys={};Object.keys(S.mins).forEach(hid=>Object.keys(S.mins[hid]).forEach(y=>{ys[y]=1}));return Object.keys(ys)}
+function touch(id){
+  if(STORE.mode==="db"){
+    if(S.needsFull){S.needsFull=false;dirty.add("habits");dirty.add("dates");allYears().forEach(y=>dirty.add("logs-"+y));minYears().forEach(y=>dirty.add("mins-"+y))}
+    dirty.add(id);
+  }
+  setStatus("saving");
+  clearTimeout(timer);
+  timer=setTimeout(flush,STORE.mode==="db"?350:200);
+}
+async function flush(){
+  clearTimeout(timer);
+  if(STORE.mode!=="db"){setStatus(saveLocal()?"local":"nolocal");return}
+  if(W.busy){W.again=true;return}
+  W.busy=true;
+  try{
+    while(dirty.size){
+      const id=dirty.values().next().value;
+      dirty.delete(id);
+      try{await STORE.col.doc(id).set(serializeDoc(id,S))}
+      catch(err){dirty.add(id);throw err}
+    }
+    W.fail=0;setStatus("saved");
+  }catch(err){
+    W.fail++;
+    const code=err&&err.code;
+    const fatal=["invalid_argument","revoked","not_granted","quota_exceeded","capability_disabled","capability_removed"].indexOf(code)>=0;
+    if(fatal||W.fail>=4){STORE.mode="local";dirty.clear();setStatus(saveLocal()?"local":"nolocal")}
+    else{setStatus("error");setTimeout(flush,Math.min(15000,1500*Math.pow(2,W.fail)))}
+  }finally{
+    W.busy=false;
+    if(W.again){W.again=false;if(dirty.size)flush()}
+  }
+}
+async function initStore(){
+  const c=window.claude;
+  if(c&&typeof c.use==="function"){
+    try{
+      const pair=await withTimeout(Promise.all([c.use("db"),c.use("user")]),6000);
+      const user=pair[1],uid=user?await withTimeout(user.id(),4000):null;
+      if(pair[0]&&uid){
+        STORE.col=pair[0].collection("data/users/"+uid);
+        const snap=await withTimeout(STORE.col.get(),9000);
+        STORE.mode="db";
+        const data=parseSnap(snap);
+        if(data){S.habits=data.habits;S.logs=data.logs;S.mins=data.mins;if(data.dates)S.dates=data.dates;else seedDates();S.needsFull=false}
+        else makeSample();
+        return;
+      }
+    }catch(e){STORE.mode="local";STORE.col=null}
+  }
+  STORE.mode="local";
+  loadLocal();
+}
+async function refetch(){
+  if(STORE.mode!=="db"||dirty.size||W.busy||!S.ready||SH)return;
+  try{
+    const snap=await withTimeout(STORE.col.get(),8000);
+    if(dirty.size||W.busy||SH)return;
+    const data=parseSnap(snap);
+    const cmp=data&&Object.assign({},data,{dates:data.dates||S.dates});
+    if(cmp&&canon(cmp)!==canon(S)){S.habits=cmp.habits;S.logs=cmp.logs;S.mins=cmp.mins;S.dates=cmp.dates;migrateTones();render();renderNext()}
+  }catch(e){}
+}
+
+/* ===== fechas: cuenta atrás ===== */
+const DEF_DATES=[];
+let DD=null;
+const newDD=()=>({id:null,name:"",date:keyOf(S.today+7),rep:false});
+const repText=n=>isNaN(n)?"El último de ese día de la semana, cada mes":"El último "+DOWN[wdOf(n)]+" de cada mes";
+function fmtDay(n){const d=dt(n);return DOW3[d.w]+" "+d.d+" "+MON3[d.m]+(d.y!==dt(S.today).y?" "+d.y:"")}
+/* próxima vez que toca: la fecha tal cual, o el último <día de la semana> de cada mes */
+function nextOcc(d){
+  const n0=parseKey(d.date);
+  if(!d.rep||isNaN(n0))return n0;
+  const w=wdOf(n0),from=Math.max(S.today,n0),t=dt(from);
+  let y=t.y,m=t.m;
+  for(let k=0;k<3;k++){
+    const last=dn(y,m+1,1)-1,occ=last-((wdOf(last)-w+7)%7);
+    if(occ>=from)return occ;
+    if(++m>11){m=0;y++}
+  }
+  return n0;
+}
+function upcoming(){return S.dates.map(d=>({d:d,n:nextOcc(d)})).filter(x=>x.n>=S.today).sort((a,b)=>a.n-b.n)}
+function renderDates(){
+  const el=$("#dates");
+  if(!S.ready){el.innerHTML="";return}
+  const up=upcoming();
+  el.innerHTML=up.map(x=>{
+    const k=x.n-S.today,when=k===0?"hoy":k===1?"mañana":"en "+k+" días";
+    return'<button type="button" class="dt'+(k<=3?" soon":"")+'" data-date="'+esc(x.d.id)+'" aria-label="'+esc(x.d.name+", "+when)+'">'+
+      '<b>'+(k===0?"Hoy":k)+'</b><span>'+esc(x.d.name)+'</span><small>'+(k===0?"":k===1?"día · ":"días · ")+fmtDay(x.n)+'</small></button>';
+  }).join("")+'<button type="button" class="dt add" data-date-add aria-label="Añadir fecha">'+ICON.plus+(up.length?"":"<span>Añadir fecha</span>")+'</button>';
+}
+function renderNext(){
+  const el=$("#in-next");if(!el)return;
+  const u=S.ready?upcoming()[0]:null;
+  if(!u){el.hidden=true;return}
+  const k=u.n-S.today;
+  el.textContent=u.d.name+" · "+(k===0?"hoy":k===1?"mañana":"en "+k+" días");
+  el.hidden=false;
+}
+function datesBody(){
+  const ed=DD.id?S.dates.find(x=>x.id===DD.id):null;
+  const all=S.dates.map(d=>({d:d,n:nextOcc(d)})).sort((a,b)=>((a.n<S.today)-(b.n<S.today))||a.n-b.n);
+  const list=all.length?'<div class="fld"><span class="lbl">Tus fechas</span><div class="dl">'+all.map(x=>
+    '<button type="button" class="dr'+(x.d.id===DD.id?" cur":"")+'" data-dpick="'+esc(x.d.id)+'"><span>'+esc(x.d.name)+'</span><small>'+
+    (x.n<S.today?"pasada · ":x.d.rep?"cada mes · ":"")+fmtDay(x.n)+'</small></button>').join("")+'</div></div>':"";
+  return'<div class="dlg-h"><h2 id="dlg-t">'+(ed?"Editar fecha":"Nueva fecha")+'</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
+    '<div style="display:grid;gap:18px">'+
+      '<div class="fld"><label for="d-name">Nombre</label><input type="text" id="d-name" maxlength="40" autocomplete="off" placeholder="Examen, entrega, viaje…" value="'+esc(DD.name)+'"></div>'+
+      '<div class="fld"><label for="d-date">Fecha</label><input type="date" id="d-date" value="'+esc(DD.date)+'"></div>'+
+      '<div class="sw-row" style="margin:0"><div><b style="font:700 15px var(--sans)">Repetir cada mes</b><div class="note" style="margin-top:4px" id="d-rep-t">'+esc(repText(parseKey(DD.date)))+'</div></div>'+
+        '<button type="button" class="switch" id="d-rep" role="switch" aria-checked="'+DD.rep+'" aria-label="Repetir cada mes"></button></div>'+
+      '<p class="err" id="d-err" role="alert" hidden>Pon un nombre y una fecha.</p>'+
+      '<div class="dlg-b">'+(ed?'<button type="button" class="btn btn-line" id="d-new">Nueva</button>':'<button type="button" class="btn btn-line" data-close>Cancelar</button>')+
+        '<button type="submit" class="btn btn-dark">'+(ed?"Guardar":"Añadir")+'</button></div>'+
+      (ed?'<div class="dlg-m" style="margin-top:0"><span class="sp"></span><button type="button" class="mini del" id="d-del">'+ICON.trash+'Eliminar</button></div>':"")+
+      list+
+    '</div>';
+}
+function paintDates(){const f=$("#dlg");if(f)f.innerHTML=datesBody()}
+function openDates(id,trigger){
+  if(!S.ready||SH)return;
+  const d=id?S.dates.find(x=>x.id===id):null;
+  if(id&&!d)return;
+  DD=d?{id:d.id,name:d.name,date:d.date,rep:!!d.rep}:newDD();
+  openSheet("dates",'<div class="ov" id="ov"><form class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" novalidate>'+datesBody()+'</form></div>',trigger);
+  const f=$("#dlg");
+  f.addEventListener("submit",e=>{e.preventDefault();saveDate()});
+  f.addEventListener("change",e=>{if(e.target.id==="d-date"){const tt=$("#d-rep-t");if(tt)tt.textContent=repText(parseKey(e.target.value))}});
+  if(!d)setTimeout(()=>{const x=$("#d-name");if(x)x.focus({preventScroll:true})},60);
+}
+function datesClick(t){
+  if(t.closest("#d-rep")){DD.rep=!DD.rep;$("#d-rep").setAttribute("aria-checked",String(DD.rep));return}
+  const p=t.closest("[data-dpick]");
+  if(p){const d=S.dates.find(x=>x.id===p.dataset.dpick);if(d){DD={id:d.id,name:d.name,date:d.date,rep:!!d.rep};paintDates()}return}
+  if(t.closest("#d-new")){DD=newDD();paintDates();return}
+  if(t.closest("#d-del")){S.dates=S.dates.filter(x=>x.id!==DD.id);touch("dates");DD=newDD();paintDates();render();renderNext();return}
+}
+function saveDate(){
+  const name=$("#d-name").value.trim().slice(0,40),n=parseKey($("#d-date").value);
+  if(!name||isNaN(n)){$("#d-err").hidden=false;return}
+  const item={id:DD.id||("d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),name:name,date:keyOf(n),rep:!!DD.rep};
+  const i=S.dates.findIndex(x=>x.id===item.id);
+  if(i>=0)S.dates[i]=item;else S.dates.push(item);
+  if(SH)SH.trigger=null;
+  closeSheet();touch("dates");render();renderNext();
+}
+
+/* ===== sesiones de foco ===== */
+const DURS=[15,25,50,60,90];
+let F=null,FD=null,foT=null,foKey="",foDrop=false,foView=null,foDone=null,foHist=false,foMiniKey="";
+const foTitle=document.title;
+function readJSON(k){try{return JSON.parse(lsGet(k)||"null")}catch(e){return null}}
+function lastDur(h){const o=readJSON(LS_FDUR)||{},v=+o[h.id];return DURS.indexOf(v)>=0?v:(DURS.indexOf(h.mins)>=0?h.mins:25)}
+function saveDur(hid,v){const o=readJSON(LS_FDUR)||{};o[hid]=v;lsSet(LS_FDUR,JSON.stringify(o))}
+function saveF(){lsSet(LS_FOCUS,F?JSON.stringify(F):"")}
+function fElapsed(){return Math.max(0,(F.pAt||Date.now())-F.t0-F.pMs)}
+function fsetupHTML(h){
+  const today=getMin(h.id,S.today);
+  const info=h.mins?"Hoy llevas "+today+" de "+h.mins+" min":today?"Hoy llevas "+fmtMin(today):"";
+  const rule=h.mins?"Cuando sumes "+h.mins+" min en el día, se marca solo.":"Si completas la sesión, el día se marca solo.";
+  return'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
+    '<div class="dlg-h"><h2 id="dlg-t">'+esc(h.name)+'</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
+    '<div style="display:grid;gap:18px">'+
+      '<p class="lab" style="margin:-8px 0 0">Sesión de foco'+(info?" · "+esc(info):"")+'</p>'+
+      '<div class="fld" role="group" aria-labelledby="lbl-dur"><span class="lbl" id="lbl-dur">Duración</span><div class="opts">'+
+        DURS.map(v=>'<button type="button" class="opt" data-dur="'+v+'" aria-pressed="'+(v===FD.dur)+'">'+v+' min</button>').join("")+'</div></div>'+
+      (Binaural.supported()?'<div class="sw-row" style="margin:0"><div><b style="font:700 15px var(--sans)">Música Foco</b><div class="note" style="margin-top:4px">Piano eléctrico suave · pocas notas</div></div>'+
+        '<button type="button" class="switch" id="fs-snd" role="switch" aria-checked="'+FD.snd+'" aria-label="Música durante la sesión"></button></div>':"")+
+      '<p class="note">'+esc(rule)+'</p>'+
+      '<div class="dlg-b"><button type="button" class="btn btn-line" data-close>Cancelar</button><button type="button" class="btn btn-dark" id="fs-go">Empezar</button></div>'+
+    '</div></div></div>';
+}
+function openFocusSetup(hid,trigger){
+  if(!S.ready||SH||F)return;
+  const h=habit(hid);if(!h)return;
+  FD={hid:h.id,dur:lastDur(h),snd:PREFS.sound!==false&&Binaural.supported()};
+  openSheet("fsetup",fsetupHTML(h),trigger);
+}
+function fsetupClick(t){
+  const d=t.closest("[data-dur]");
+  if(d){FD.dur=+d.dataset.dur;$$("[data-dur]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.dur===FD.dur)));return}
+  if(t.closest("#fs-snd")){FD.snd=!FD.snd;$("#fs-snd").setAttribute("aria-checked",String(FD.snd));return}
+  if(t.closest("#fs-go"))startFocus();
+}
+function startFocus(){
+  const h=habit(FD.hid);if(!h)return;
+  saveDur(h.id,FD.dur);
+  F={hid:h.id,day:S.today,dur:FD.dur,t0:Date.now(),pAt:0,pMs:0,snd:!!FD.snd,prevOn:Binaural.isOn()};
+  if(SH)SH.trigger=null;
+  closeSheet();
+  foDone=null;
+  Binaural.unlock();
+  if(F.snd){Binaural.setPreset("foco");Binaural.start().then(syncFoSnd)}
+  else if(F.prevOn)Binaural.stop();
+  saveF();showFocus();
+}
+/* deja el sonido como estaba antes de la sesión, salvo que lo hayas cambiado tú durante ella */
+function endSound(){
+  if(!F)return;
+  if(F.userSnd){syncSoundUI();return}
+  if(F.prevOn){Binaural.setPreset(PREFS.preset);if(!Binaural.isOn())Binaural.start().then(syncSoundUI)}
+  else{if(Binaural.isOn())Binaural.stop();Binaural.setPreset(PREFS.preset)}
+  syncSoundUI();
+}
+/* la pantalla completa bloquea la app; minimizada, la app se usa con normalidad */
+function lockApp(on){
+  ["#app","#add","#intro"].forEach(s=>{
+    const el=$(s);
+    if(on)el.setAttribute("inert","");
+    else if(s==="#intro"||document.body.dataset.stage==="app")el.removeAttribute("inert");
+  });
+  document.documentElement.style.overflow=on?"hidden":"";
+}
+function startTicker(){clearInterval(foT);foT=setInterval(tick,250)}
+function openOverlay(html){
+  const el=$("#focus");
+  el.innerHTML=html;el.hidden=false;el.classList.remove("paused");
+  document.body.dataset.fo="1";
+  hideMini();
+  lockApp(true);
+  foView="full";
+  /* en la app de Android, «Atrás» minimiza en vez de salir */
+  if(WV&&!foHist){try{history.pushState({foco:1},"");foHist=true}catch(e){}}
+  const b=$("#fo-min")||$("#fo-close");if(b)try{b.focus({preventScroll:true})}catch(e){}
+}
+function hideMini(){
+  const m=$("#fmini");m.hidden=true;m.innerHTML="";m.classList.remove("paused","done");
+  delete document.body.dataset.fomin;
+  foMiniKey="";
+}
+function backIfHist(viaPop){
+  if(foHist){foHist=false;if(!viaPop)try{history.back()}catch(e){}}
+}
+/* cierra todo lo del foco: pantalla completa y mini barra */
+function hideFocus(viaPop){
+  clearInterval(foT);foT=null;
+  const el=$("#focus");el.hidden=true;el.innerHTML="";
+  delete document.body.dataset.fo;
+  hideMini();
+  lockApp(false);
+  foView=null;foDone=null;
+  document.title=foTitle;
+  backIfHist(viaPop);
+}
+/* minimiza: la sesión sigue corriendo y la app queda libre */
+function minimizeFocus(viaPop){
+  if(!F&&!foDone){hideFocus(viaPop);return}
+  const el=$("#focus");el.hidden=true;el.innerHTML="";
+  delete document.body.dataset.fo;
+  lockApp(false);
+  backIfHist(viaPop);
+  if(document.body.dataset.stage==="intro")goApp();
+  foView="mini";
+  paintMini();
+  if(F)startTicker();
+  const b=$("#fm-open");if(b)try{b.focus({preventScroll:true})}catch(e){}
+}
+function paintMini(){
+  const m=$("#fmini");
+  if(foDone){
+    const d=foDone;
+    m.innerHTML='<button type="button" class="fm-open" id="fm-open" aria-label="Ver el resumen de la sesión">'+
+        '<span class="fm-ring" style="--p:100%"><b>'+ICON.check+'</b></span>'+
+        '<span class="fm-txt"><b>'+esc(d.name+" · "+(d.m>0?"+"+fmtMin(d.m):"0 min"))+'</b><small>'+esc(d.lines[d.lines.length-1]||"")+'</small></span></button>'+
+      '<button type="button" class="fm-btn" id="fm-x" aria-label="Cerrar el resumen">'+ICON.x+'</button>';
+    m.classList.add("done");m.classList.remove("paused");
+  }else{
+    const h=habit(F.hid);
+    m.innerHTML='<button type="button" class="fm-open" id="fm-open" aria-label="Volver a la sesión de foco">'+
+        '<span class="fm-ring" id="fm-ring" style="--p:0%"><b>'+esc(codeOf(h?h.name:""))+'</b></span>'+
+        '<span class="fm-txt"><b>'+esc(h?h.name:"Sesión")+'</b><small id="fm-sub"></small></span>'+
+        '<span class="fm-time" id="fm-time"></span></button>'+
+      '<button type="button" class="fm-btn" id="fm-pause"></button>';
+    m.classList.remove("done");
+    foMiniKey="";
+  }
+  m.hidden=false;
+  document.body.dataset.fomin="1";
+  if(F)tick();
+}
+function expandFocus(){
+  if(F)showFocus();
+  else if(foDone)openOverlay(doneHTML(foDone));
+}
+function showFocus(){
+  const h=habit(F.hid);
+  openOverlay('<div class="in-top"><button type="button" class="chip" id="fo-min" aria-label="Minimizar y seguir usando la app">'+ICON.down+'<span>Minimizar</span></button>'+
+      (Binaural.supported()?'<button type="button" class="chip" id="fo-snd" aria-pressed="false">'+ICON.bars+'<span id="fo-snd-t">Sonido off</span></button>':"")+'</div>'+
+    '<div class="fo-mid"><p class="lab" style="margin:0"><i class="dot busy" id="fo-dot"></i>Sesión de foco</p><h2>'+esc(h?h.name:"Sesión")+'</h2>'+
+      '<div class="clock" id="fo-clock" role="timer"></div><div class="bar"><i id="fo-bar"></i></div><p class="lab" id="fo-sub"></p></div>'+
+    '<div class="fo-bot"><div class="fo-row"><button type="button" class="btn btn-line" id="fo-end">Terminar</button><button type="button" class="btn btn-dark" id="fo-pause">'+(F.pAt?"Seguir":"Pausa")+'</button></div>'+
+      '<button type="button" class="mini" id="fo-drop">Descartar</button></div>');
+  foKey="";foDrop=false;startTicker();
+  tick();syncFoSnd();
+}
+function syncFoSnd(){
+  syncSoundUI();
+  const b=$("#fo-snd");if(!b)return;
+  const on=Binaural.isOn();
+  b.setAttribute("aria-pressed",String(on));
+  $("#fo-snd-t").textContent=on?"Sonido on":"Sonido off";
+}
+function tick(){
+  if(!F)return;
+  const h=habit(F.hid);
+  if(!h){endSound();F=null;saveF();hideFocus();return}   /* se borró el hábito de la sesión */
+  const total=F.dur*60000,e=fElapsed(),left=total-e;
+  if(left<=0){finishFocus(true);return}
+  const sec=Math.ceil(left/1000),mm=pad(Math.floor(sec/60)),ss=pad(sec%60),s=mm+ss,pct=Math.min(100,e/total*100);
+  const sub=[F.pAt?"En pausa":F.dur+" min"];
+  if(h.mins)sub.push("hoy "+(getMin(h.id,F.day)+Math.floor(e/60000))+"/"+h.mins+" min");
+  document.title=mm+":"+ss+" · "+h.name;
+  if(foView==="full"){
+    const c=$("#fo-clock");if(!c)return;
+    if(s!==foKey){foKey=s;c.innerHTML=dotDigits(s);c.setAttribute("aria-label","Quedan "+Math.floor(sec/60)+" min "+(sec%60)+" s")}
+    $("#fo-bar").style.width=pct.toFixed(2)+"%";
+    $("#fo-sub").textContent=sub.join(" · ");
+    $("#focus").classList.toggle("paused",!!F.pAt);
+    $("#fo-dot").classList.toggle("busy",!F.pAt);
+  }else if(foView==="mini"){
+    const m=$("#fmini"),t=$("#fm-time");if(!t)return;
+    t.textContent=mm+":"+ss;
+    $("#fm-sub").textContent=sub.join(" · ");
+    $("#fm-ring").style.setProperty("--p",pct.toFixed(1)+"%");
+    m.classList.toggle("paused",!!F.pAt);
+    const k=F.pAt?"p":"r";
+    if(k!==foMiniKey){
+      foMiniKey=k;
+      const b=$("#fm-pause");b.innerHTML=F.pAt?ICON.play:ICON.pause;b.setAttribute("aria-label",F.pAt?"Seguir":"Pausar");
+    }
+  }
+}
+function togglePause(){
+  if(!F)return;
+  if(F.pAt){F.pMs+=Date.now()-F.pAt;F.pAt=0;if(F.snd)Binaural.start().then(syncFoSnd)}
+  else{F.pAt=Date.now();if(Binaural.isOn())Binaural.stop()}
+  const b=$("#fo-pause");if(b)b.textContent=F.pAt?"Seguir":"Pausa";
+  saveF();tick();syncFoSnd();
+}
+function doneHTML(d){
+  return'<div class="in-top"><span class="lab"><i class="dot"></i>'+(d.complete?"Sesión completada":"Sesión terminada")+'</span></div>'+
+    '<div class="fo-mid fo-done"><b>'+(d.m>0?"+"+fmtMin(d.m):"0 min")+'</b><h2>'+esc(d.name)+'</h2>'+
+      '<div class="fo-lines">'+d.lines.map(x=>'<p class="lab" style="margin:0">'+esc(x)+'</p>').join("")+'</div></div>'+
+    '<div class="fo-bot"><button type="button" class="btn btn-dark" id="fo-close">Cerrar</button></div>';
+}
+function finishFocus(complete){
+  if(!F)return;
+  clearInterval(foT);foT=null;
+  const e=Math.min(F.dur*60000,fElapsed()),m=complete?F.dur:Math.floor(e/60000),h=habit(F.hid),day=F.day,lines=[];
+  if(h&&m>0){const y=addMin(h.id,day,m);touch("mins-"+y)}
+  if(h){
+    const tot=getMin(h.id,day),was=isDone(h.id,day),ok=h.mins>0?tot>=h.mins:complete;
+    let marked=false;
+    if(ok&&!was&&day<=S.today){const y=setMark(h.id,day,true);touch("logs-"+y);marked=true}
+    if(m<=0)lines.push("Menos de un minuto: no se guarda");
+    if(h.mins>0)lines.push(tot>=h.mins?"Objetivo del día cumplido · "+tot+"/"+h.mins+" min":"Hoy llevas "+tot+" de "+h.mins+" min · faltan "+(h.mins-tot));
+    else if(m>0)lines.push("Hoy llevas "+fmtMin(tot));
+    lines.push(marked?"Día marcado":was?"El día ya estaba marcado":"Día sin marcar");
+  }
+  if(complete)Binaural.chime();
+  endSound();
+  F=null;saveF();
+  document.title=foTitle;
+  const d={complete:complete,m:m,name:h?h.name:"",lines:lines};
+  /* a pantalla completa se ve el resumen; minimizada, no te saca de lo que estés haciendo */
+  if(foView==="full")openOverlay(doneHTML(d));
+  else{foDone=d;foView="mini";paintMini()}
+  render();
+}
+function focusClick(t){
+  if(t.closest("#fo-close")){hideFocus();return}
+  if(t.closest("#fo-min")){minimizeFocus();return}
+  if(!F)return;
+  if(t.closest("#fo-pause")){togglePause();return}
+  if(t.closest("#fo-snd")){
+    if(Binaural.isOn()){Binaural.stop();F.snd=false}
+    else{F.snd=true;Binaural.setPreset("foco");Binaural.start().then(syncFoSnd)}
+    saveF();syncFoSnd();return;
+  }
+  if(t.closest("#fo-end")){finishFocus(false);return}
+  if(t.closest("#fo-drop")){
+    if(!foDrop){foDrop=true;$("#fo-drop").textContent="Toca otra vez para descartar";return}
+    endSound();F=null;saveF();hideFocus();return;
+  }
+}
+function miniClick(t){
+  if(t.closest("#fm-x")){hideFocus();return}
+  if(t.closest("#fm-pause")){togglePause();return}
+  if(t.closest("#fm-open"))expandFocus();
+}
+window.addEventListener("popstate",()=>{if(foHist){foHist=false;minimizeFocus(true)}});
+/* si cerraste la página con una sesión en marcha, la recupera minimizada (o la cierra si ya acabó) */
+function restoreFocus(){
+  const f=readJSON(LS_FOCUS);
+  if(!f||typeof f!=="object")return;
+  if(!habit(f.hid)||!(+f.dur>0)||!(+f.t0>0)){lsSet(LS_FOCUS,"");return}
+  F={hid:String(f.hid),day:+f.day||S.today,dur:+f.dur,t0:+f.t0,pAt:+f.pAt||0,pMs:+f.pMs||0,snd:false,prevOn:false};
+  foView="mini";
+  if(fElapsed()>=F.dur*60000)finishFocus(true);else{paintMini();startTicker()}
+}
+
+/* ===== copia de seguridad: exportar e importar todos los datos ===== */
+const LS_COPIA="tracker-habitos:copia",LS_ANTES="tracker-habitos:antes-de-importar";
+const EN_CLAUDE=!!(window.claude&&typeof window.claude.use==="function");
+const ANDROID=!!(window.Android&&typeof window.Android.guardarCopia==="function");
+let CP=null;
+function datosCopia(){
+  return{app:"habitos",formato:1,exportado:new Date().toISOString(),
+    habits:serializeDoc("habits",S).habits,logs:S.logs,mins:S.mins,dates:S.dates};
+}
+function cuenta(d){
+  let dias=0,min=0;const ids={};
+  d.habits.forEach(h=>{ids[h.id]=1});
+  Object.keys(d.logs||{}).forEach(hid=>{if(!ids[hid])return;const o=d.logs[hid];Object.keys(o).forEach(y=>{const s=o[y];for(let i=0;i<s.length;i++)if(s.charCodeAt(i)===49)dias++})});
+  Object.keys(d.mins||{}).forEach(hid=>{if(!ids[hid])return;const o=d.mins[hid];Object.keys(o).forEach(y=>{const r=o[y];Object.keys(r).forEach(i=>{min+=+r[i]||0})})});
+  return{habitos:d.habits.length,dias:dias,min:min,fechas:(d.dates||[]).length};
+}
+function textoCuenta(c){
+  return c.habitos+(c.habitos===1?" hábito":" hábitos")+" · "+c.dias+(c.dias===1?" día marcado":" días marcados")+
+    (c.min?" · "+fmtMin(c.min)+" de foco":"")+" · "+c.fechas+(c.fechas===1?" fecha":" fechas");
+}
+/* lee y valida una copia; nunca confía en lo que venga dentro */
+function leerCopia(txt){
+  let o;
+  try{o=JSON.parse(txt)}catch(e){return{error:"Ese texto no es una copia de Hábitos."}}
+  if(!o||typeof o!=="object"||o.app!=="habitos"||!Array.isArray(o.habits))return{error:"Ese archivo no es una copia de Hábitos."};
+  if(+o.formato>1)return{error:"La copia es de una versión más nueva de la app. Actualiza la app y vuelve a intentarlo."};
+  const habits=o.habits.map(cleanHabit).filter(Boolean).slice(0,200),ids={};
+  habits.forEach(h=>{ids[h.id]=1});
+  const logs={},mins={};
+  if(o.logs&&typeof o.logs==="object")Object.keys(o.logs).forEach(hid=>{
+    const r=o.logs[hid];if(!ids[hid]||!r||typeof r!=="object")return;
+    Object.keys(r).forEach(y=>{const s=r[y],yy=parseInt(y,10);if(typeof s==="string"&&s.length<=366&&/^[01]*$/.test(s)&&yy>1900&&yy<2200)(logs[hid]||(logs[hid]={}))[yy]=s});
+  });
+  if(o.mins&&typeof o.mins==="object")Object.keys(o.mins).forEach(hid=>{
+    const r=o.mins[hid];if(!ids[hid]||!r||typeof r!=="object")return;
+    Object.keys(r).forEach(y=>{const yy=parseInt(y,10),c=cleanMins(r[y]);if(yy>1900&&yy<2200&&Object.keys(c).length)(mins[hid]||(mins[hid]={}))[yy]=c});
+  });
+  const f=new Date(o.exportado);
+  return{copia:{habits:habits,logs:logs,mins:mins,dates:cleanDates(o.dates)||[]},fecha:isNaN(f)?null:f};
+}
+/* sustituye todos los datos por los de la copia (y en la cuenta, borra los años que ya no existan) */
+function aplicarCopia(c){
+  const viejos=allYears().map(y=>"logs-"+y).concat(minYears().map(y=>"mins-"+y));
+  S.habits=c.habits;S.logs=c.logs;S.mins=c.mins;S.dates=c.dates;
+  migrateTones();
+  if(STORE.mode==="db"){viejos.forEach(id=>dirty.add(id));S.needsFull=true}
+  touch("habits");
+  render();renderNext();
+}
+function marcarCopia(){lsSet(LS_COPIA,String(Date.now()));renderDatos();renderNotice()}
+function leerAntes(){
+  const o=readJSON(LS_ANTES);
+  return o&&o.datos&&Date.now()-(+o.fecha||0)<7*864e5?o:null;
+}
+function haceCuanto(t){
+  const d=Math.floor((Date.now()-t)/864e5);
+  return d<=0?"hoy":d===1?"ayer":"hace "+d+" días";
+}
+function dondeDatos(){
+  return STORE.mode==="db"?"Se guardan en tu cuenta de claude.ai":WV?"Se guardan solo en este móvil":"Se guardan solo en este navegador";
+}
+/* aviso si los datos solo están en este dispositivo y no hay copia reciente */
+function avisoCopia(){
+  if(!S.ready||STORE.mode==="db"||!S.habits.some(h=>!h.sample))return"";
+  const t=+lsGet(LS_COPIA)||0;
+  if(t&&Date.now()-t<14*864e5)return"";
+  return'<div class="notice"><p>'+esc(dondeDatos())+'. '+(t?"Última copia "+haceCuanto(t):"Aún no has hecho ninguna copia")+'.</p>'+
+    '<button type="button" class="btn-sm" id="exp-aviso">Hacer copia</button></div>';
+}
+function exportHTML(){
+  const nota=EN_CLAUDE?"Aquí no se pueden descargar archivos: copia el texto y guárdalo en una nota, un correo o un archivo .json.":
+    ANDROID?"Elige dónde guardar el archivo, por ejemplo en Drive o en Descargas.":
+    "Se descarga un archivo .json. Guárdalo en un sitio seguro, como Drive o un USB.";
+  return'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
+    '<div class="dlg-h"><h2 id="dlg-t">Exportar copia</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
+    '<div style="display:grid;gap:16px">'+
+      '<p class="resumen">'+esc(textoCuenta(cuenta(datosCopia())))+'<small>Hábitos, días marcados, minutos de foco y fechas</small></p>'+
+      '<p class="note">'+esc(nota)+'</p>'+
+      '<div class="dlg-b">'+(EN_CLAUDE?'<button type="button" class="btn btn-line" data-close>Cerrar</button><button type="button" class="btn btn-dark" id="exp-copy">Copiar texto</button>':
+        '<button type="button" class="btn btn-line" id="exp-copy">Copiar texto</button><button type="button" class="btn btn-dark" id="exp-file">Descargar archivo</button>')+'</div>'+
+      '<p class="ok" id="exp-ok" role="status"></p>'+
+      '<textarea id="exp-txt" readonly hidden aria-label="Texto de la copia"></textarea>'+
+    '</div></div></div>';
+}
+function importHTML(){
+  return'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
+    '<div class="dlg-h"><h2 id="dlg-t">Importar copia</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
+    '<div style="display:grid;gap:16px">'+
+      '<p class="note">La copia sustituye todos tus datos actuales ('+esc(textoCuenta(cuenta(datosCopia())))+'). Podrás deshacerlo.</p>'+
+      '<label class="btn btn-line file-btn">Elegir archivo<input type="file" id="imp-file" accept=".json,application/json,text/plain"></label>'+
+      '<div class="fld"><label for="imp-txt">O pega aquí el texto de la copia</label><textarea id="imp-txt" spellcheck="false" autocomplete="off"></textarea></div>'+
+      '<p class="resumen" id="imp-res" hidden></p>'+
+      '<p class="err" id="imp-err" role="alert" hidden></p>'+
+      '<div class="dlg-b"><button type="button" class="btn btn-line" data-close>Cancelar</button><button type="button" class="btn btn-dark" id="imp-go" disabled>Sustituir mis datos</button></div>'+
+    '</div></div></div>';
+}
+function openCopia(kind,trigger){
+  if(!S.ready)return;
+  const html=kind==="exportar"?exportHTML():importHTML();
+  if(SH&&SH.kind==="ajustes")cambiarHoja(kind,html);
+  else{if(SH)return;openSheet(kind,html,trigger)}
+  if(kind!=="importar")return;
+  CP=null;
+  $("#imp-txt").addEventListener("input",e=>analizarCopia(e.target.value));
+  $("#imp-file").addEventListener("change",e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    if(f.size>5e6){analizarCopia("");mostrarErrorCopia("El archivo es demasiado grande para ser una copia de Hábitos.");return}
+    const r=new FileReader();
+    r.onload=()=>{$("#imp-txt").value="";analizarCopia(String(r.result||""))};
+    r.onerror=()=>mostrarErrorCopia("No se pudo leer el archivo.");
+    r.readAsText(f);
+  });
+}
+function mostrarErrorCopia(m){const e=$("#imp-err");if(e){e.textContent=m;e.hidden=!m}}
+function analizarCopia(txt){
+  const res=$("#imp-res"),go=$("#imp-go");if(!res)return;
+  CP=null;go.disabled=true;res.hidden=true;mostrarErrorCopia("");
+  if(!txt.trim())return;
+  const r=leerCopia(txt.trim());
+  if(r.error){mostrarErrorCopia(r.error);return}
+  CP=r.copia;
+  res.innerHTML=esc(textoCuenta(cuenta(CP)))+'<small>'+esc(r.fecha?"Copia del "+r.fecha.getDate()+" de "+MONTHS[r.fecha.getMonth()]+" de "+r.fecha.getFullYear():"Copia sin fecha")+'</small>';
+  res.hidden=false;go.disabled=false;
+}
+function descargarCopia(){
+  const txt=JSON.stringify(datosCopia()),nombre="habitos-copia-"+keyOf(S.today)+".json";
+  if(ANDROID){try{window.Android.guardarCopia(nombre,txt);return{android:true}}catch(e){}}
+  const url=URL.createObjectURL(new Blob([txt],{type:"application/json"})),a=document.createElement("a");
+  a.href=url;a.download=nombre;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  marcarCopia();
+  return{nombre:nombre};
+}
+function copiarCopia(){
+  const txt=JSON.stringify(datosCopia());
+  const viejo=()=>{
+    const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");
+    ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    ta.remove();return ok;
+  };
+  const fin=ok=>{
+    const o=$("#exp-ok"),t=$("#exp-txt");
+    if(ok){marcarCopia();if(o)o.textContent="Copiada. Pégala en una nota o un correo para guardarla."}
+    else if(o&&t){o.textContent="No se pudo copiar sola: mantén pulsado el texto de abajo y cópialo.";t.value=txt;t.hidden=false;t.select()}
+    return ok;
+  };
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).then(()=>fin(true),()=>fin(viejo()));
+  return Promise.resolve(fin(viejo()));
+}
+/* la app de Android avisa aquí cuando termina de guardar el archivo */
+window.__copiaGuardada=function(ok){
+  const o=$("#exp-ok");
+  if(ok){marcarCopia();if(o)o.textContent="Copia guardada."}
+  else if(o)o.textContent="No se guardó la copia.";
+};
+function importarCopia(){
+  if(!CP)return;
+  const antes={fecha:Date.now(),datos:datosCopia()};
+  if(!lsSet(LS_ANTES,JSON.stringify(antes))){mostrarErrorCopia("No hay espacio para guardar una copia de lo actual, así que no importo nada.");return}
+  const c=CP;CP=null;
+  if(SH)SH.trigger=null;
+  closeSheet();
+  aplicarCopia(c);
+}
+function deshacerImportacion(){
+  const a=leerAntes();if(!a)return;
+  const r=leerCopia(JSON.stringify(a.datos));
+  if(r.copia)aplicarCopia(r.copia);
+  try{localStorage.removeItem(LS_ANTES)}catch(e){}
+  render();renderDatos();
+}
+function copiaClick(t){
+  if(t.closest("#exp-file")){const r=descargarCopia(),o=$("#exp-ok");if(o)o.textContent=r.android?"Elige dónde guardarla…":"Descargada: "+r.nombre;return}
+  if(t.closest("#exp-copy")){copiarCopia();return}
+  if(t.closest("#imp-go")){importarCopia();return}
+}
+
+/* ===== hábitos archivados: salen de la lista pero conservan su historial ===== */
+const activos=()=>S.habits.filter(h=>!h.archived);
+let ARCH=null;   /* último hábito archivado, para el aviso con «Deshacer» */
+function archivar(id){
+  const h=habit(id);if(!h)return;
+  h.archived=keyOf(S.today);
+  ARCH={id:id,t:Date.now()};
+  touch("habits");render();
+}
+function desarchivar(id){
+  const h=habit(id);if(!h)return;
+  delete h.archived;
+  if(ARCH&&ARCH.id===id)ARCH=null;
+  touch("habits");render();
+}
+function avisoArchivado(){
+  if(!ARCH||Date.now()-ARCH.t>120000)return"";
+  const h=habit(ARCH.id);if(!h||!h.archived)return"";
+  return'<div class="notice"><p>«'+esc(h.name)+'» archivado. Lo tienes en Ajustes.</p><button type="button" class="btn-sm" data-unarc-last>Deshacer</button></div>';
+}
+function avisoImportado(){
+  const a=leerAntes();
+  if(!a||Date.now()-(+a.fecha||0)>30*60000)return"";
+  return'<div class="notice"><p>Has importado una copia.</p><button type="button" class="btn-sm" data-undo-imp>Deshacer</button></div>';
+}
+
+/* ===== ajustes: apariencia, tus datos y hábitos archivados ===== */
+let DELARC=null;
+function datosHTML(){
+  const t=+lsGet(LS_COPIA)||0;
+  return'<p class="lab ink" id="datos-t">Tus datos</p>'+
+    '<p class="note">'+esc(dondeDatos())+' · Última copia: '+esc(t?haceCuanto(t):"nunca")+'</p>'+
+    '<div class="opts"><button type="button" class="mini" id="exp">'+ICON.down+'Exportar copia</button>'+
+      '<button type="button" class="mini" id="imp">'+ICON.up+'Importar copia</button>'+
+      (leerAntes()?'<button type="button" class="mini" data-undo-imp>Deshacer importación</button>':'')+'</div>';
+}
+/* si Ajustes está abierto, repinta «Tus datos» (lo llaman la copia y deshacer) */
+function renderDatos(){const s=$("#aj-datos");if(s)s.innerHTML=datosHTML()}
+function fechaCorta(k){const n=parseKey(k);if(isNaN(n))return"";const d=dt(n);return d.d+" "+MON3[d.m]+(d.y!==dt(S.today).y?" "+d.y:"")}
+function archivadosHTML(){
+  const arch=S.habits.filter(h=>h.archived);
+  if(!arch.length)return'<p class="note">Cuando archives un hábito desde su menú ⋯ aparecerá aquí. Deja de verse en la lista, pero conserva sus días, rachas y minutos.</p>';
+  return'<div class="ar-list">'+arch.map(h=>{
+    const dias=Object.keys(S.logs[h.id]||{}).reduce((a,y)=>a+(S.logs[h.id][y].split("1").length-1),0);
+    const min=sumMin(h.id,-1e9,1e9);
+    const borrar=DELARC===h.id;
+    return'<div class="ar"><span class="av" style="'+cvars(h)+'" aria-hidden="true">'+esc(codeOf(h.name))+'</span>'+
+      '<span class="ar-t"><b>'+esc(h.name)+'</b><small>'+esc("Archivado el "+fechaCorta(h.archived)+" · "+dias+(dias===1?" día":" días")+(min?" · "+fmtMin(min)+" de foco":""))+'</small></span>'+
+      '<span class="ar-b"><button type="button" class="mini" data-unarc="'+esc(h.id)+'">Recuperar</button>'+
+      '<button type="button" class="mini del'+(borrar?' sure':'')+'" data-delarc="'+esc(h.id)+'" aria-label="'+esc((borrar?"Confirmar: eliminar para siempre ":"Eliminar ")+"«"+h.name+"»")+'">'+ICON.trash+(borrar?'¿Seguro? Toca otra vez':'Eliminar')+'</button></span></div>';
+  }).join("")+'</div>';
+}
+function ajustesBody(){
+  const n=S.habits.filter(h=>h.archived).length;
+  return'<section class="aj-s" aria-labelledby="aj-ap"><p class="lab ink" id="aj-ap">Apariencia</p>'+
+      '<div class="pr-list" role="radiogroup" aria-labelledby="aj-ap">'+THEMES.map(t=>
+        '<button type="button" class="pr" role="radio" data-thm="'+t[0]+'" aria-checked="'+(t[0]===THEME)+'"><i></i><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span></button>').join("")+'</div></section>'+
+    '<section class="aj-s" id="aj-datos" aria-labelledby="datos-t">'+datosHTML()+'</section>'+
+    '<section class="aj-s" aria-labelledby="aj-ar"><p class="lab ink" id="aj-ar">Hábitos archivados'+(n?" · "+n:"")+'</p>'+archivadosHTML()+'</section>';
+}
+function openAjustes(trigger){
+  if(!S.ready||SH)return;
+  DELARC=null;
+  openSheet("ajustes",'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
+    '<div class="dlg-h"><h2 id="dlg-t">Ajustes</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
+    '<div class="aj" id="aj">'+ajustesBody()+'</div></div></div>',trigger);
+}
+function repintarAjustes(){const a=$("#aj");if(a)a.innerHTML=ajustesBody()}
+/* pasa de Ajustes a otra hoja (exportar o importar) sin cerrar y abrir: así «Atrás» en Android sigue cuadrando */
+function cambiarHoja(kind,html){
+  const root=$("#modal-root");
+  root.innerHTML=html;SH.kind=kind;
+  const ov=$("#ov");if(ov)ov.style.animation="none";
+}
+function ajustesClick(t){
+  if(t.closest("[data-thm]")){themeClick(t);return}
+  if(t.closest("#exp")){openCopia("exportar");return}
+  if(t.closest("#imp")){openCopia("importar");return}
+  if(t.closest("[data-undo-imp]")){deshacerImportacion();repintarAjustes();return}
+  let el;
+  if((el=t.closest("[data-unarc]"))){desarchivar(el.dataset.unarc);DELARC=null;repintarAjustes();return}
+  if((el=t.closest("[data-delarc]"))){
+    const id=el.dataset.delarc;
+    if(DELARC!==id){DELARC=id;repintarAjustes();return}
+    DELARC=null;deleteHabit(id);render();repintarAjustes();return;
+  }
+}
+
+/* ===== estadísticas de foco ===== */
+let STV="semanas";
+function focoDias(){
+  const out=[];
+  S.habits.forEach(h=>{
+    const o=S.mins[h.id];if(!o)return;
+    Object.keys(o).forEach(y=>{const base=yStart(+y),r=o[y];Object.keys(r).forEach(i=>{const m=+r[i]||0;if(m>0)out.push({h:h,n:base+(+i),m:m})})});
+  });
+  return out;
+}
+const suma=(L,a,b)=>L.reduce((s,x)=>x.n>=a&&x.n<=b?s+x.m:s,0);
+function fmtCorto(m){
+  if(m<60)return m+" min";
+  const h=Math.round(m/6)/10;
+  return String(h).replace(".",",")+" h";
+}
+function tramos(){
+  const T=S.today,out=[];
+  if(STV==="semanas"){
+    const w0=T-wdOf(T);
+    for(let k=7;k>=0;k--){const a=w0-7*k,d=dt(a);out.push({a:a,b:a+6,label:d.d+" "+MON3[d.m],cur:k===0,largo:"semana del "+d.d+" de "+MONTHS[d.m]})}
+  }else{
+    const t=dt(T);
+    for(let k=5;k>=0;k--){const a=dn(t.y,t.m-k,1),d=dt(a);out.push({a:a,b:dn(d.y,d.m+1,1)-1,label:MON3[d.m],cur:k===0,largo:MONTHS[d.m]+" de "+d.y})}
+  }
+  return out;
+}
+function statsBody(){
+  const L=focoDias();
+  if(!L.length)return'<p class="note">Aún no hay minutos de foco. Empieza una sesión con el reloj ⏱ de cualquier hábito y aquí verás tus horas por semana y por hábito.</p>';
+  const T=S.today,w0=T-wdOf(T),t=dt(T);
+  const sem=suma(L,w0,T),ant=suma(L,w0-7,w0-1),mes=suma(L,dn(t.y,t.m,1),T),tot=suma(L,-1e9,1e9);
+  const dif=sem-ant;
+  const cmp=!ant&&!sem?"":dif===0?"igual que la anterior":(dif>0?"+":"−")+fmtMin(Math.abs(dif))+" que la anterior";
+  const tile=(k,v,e)=>'<div class="st-t"><small>'+k+'</small><b>'+esc(v)+'</b>'+(e?'<em>'+esc(e)+'</em>':'')+'</div>';
+  const tr=tramos(),max=Math.max(60,...tr.map(x=>suma(L,x.a,x.b)));
+  const cols=tr.map(x=>{
+    const tot2=suma(L,x.a,x.b);
+    const seg=S.habits.map(h=>{const m=L.reduce((s,y)=>y.h===h&&y.n>=x.a&&y.n<=x.b?s+y.m:s,0);return m?'<i style="flex:'+m+' 1 0;background:'+shade(h.color)+'"></i>':""}).join("");
+    return'<div class="st-col'+(x.cur?" cur":"")+'" title="'+esc(cap(x.largo)+": "+fmtMin(tot2))+'"><span class="st-v">'+(tot2?esc(fmtCorto(tot2)):"")+'</span>'+
+      '<div class="st-track"><div class="st-bar" style="height:'+(tot2?Math.max(2,tot2/max*100).toFixed(1):0)+'%">'+seg+'</div></div><small>'+esc(x.label)+'</small></div>';
+  }).join("");
+  const a0=tr[0].a,b0=tr[tr.length-1].b,enTramo=suma(L,a0,b0);
+  const filas=S.habits.map(h=>({h:h,m:L.reduce((s,y)=>y.h===h&&y.n>=a0&&y.n<=b0?s+y.m:s,0)})).filter(x=>x.m).sort((p,q)=>q.m-p.m);
+  const media=enTramo/tr.length;
+  const resumen=(STV==="semanas"?"Últimas 8 semanas":"Últimos 6 meses")+": "+fmtMin(enTramo)+" · media de "+fmtMin(Math.round(media))+(STV==="semanas"?" por semana":" al mes");
+  return'<div class="st-tiles">'+tile("Esta semana",fmtMin(sem),cmp)+tile("Este mes",fmtMin(mes))+tile("Total",fmtMin(tot))+'</div>'+
+    '<div class="seg seg2" role="group" aria-label="Periodo del gráfico"><button type="button" data-stv="semanas" aria-pressed="'+(STV==="semanas")+'">8 semanas</button>'+
+      '<button type="button" data-stv="meses" aria-pressed="'+(STV==="meses")+'">6 meses</button></div>'+
+    '<div class="st-chart" style="--k:'+tr.length+'" role="img" aria-label="'+esc(resumen)+'">'+cols+'</div>'+
+    '<p class="note">'+esc(resumen)+'</p>'+
+    (filas.length?'<div class="st-rows">'+filas.map(x=>'<div class="st-row"><span class="st-dot" style="background:'+shade(x.h.color)+'"></span>'+
+      '<span class="st-n">'+esc(x.h.name)+(x.h.archived?'<em>archivado</em>':'')+'</span><span class="st-m">'+esc(fmtMin(x.m))+'</span>'+
+      '<span class="st-p"><i style="width:'+(x.m/enTramo*100).toFixed(1)+'%;background:'+shade(x.h.color)+'"></i></span></div>').join("")+'</div>':
+      '<p class="note">En este periodo no hay minutos de foco.</p>');
+}
+function openStats(trigger){
+  if(!S.ready||SH)return;
+  openSheet("stats",'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
+    '<div class="dlg-h"><h2 id="dlg-t">Foco</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
+    '<div class="st" id="st-body">'+statsBody()+'</div></div></div>',trigger);
+}
+function statsClick(t){
+  const b=t.closest("[data-stv]");
+  if(b){STV=b.dataset.stv;$("#st-body").innerHTML=statsBody()}
+}
+
+/* ===== apariencia: automático, claro u oscuro (se recuerda en este dispositivo) ===== */
+const LS_THEME="tracker-habitos:tema";
+const THEMES=[["auto","Automático","Igual que el móvil o el ordenador"],["light","Claro","Fondo blanco"],["dark","Oscuro","Fondo negro, mejor de noche"]];
+let THEME=(v=>THEMES.some(t=>t[0]===v)?v:"auto")(lsGet(LS_THEME));
+function applyTheme(){
+  const r=document.documentElement;
+  if(THEME==="auto")r.removeAttribute("data-mode");else r.setAttribute("data-mode",THEME);
+}
+function themeClick(t){
+  const o=t.closest("[data-thm]");if(!o)return;
+  THEME=o.dataset.thm;lsSet(LS_THEME,THEME);applyTheme();
+  $$("[data-thm]").forEach(b=>b.setAttribute("aria-checked",String(b===o)));
+}
+
+/* ===== entrar a la app ===== */
+function goApp(){
+  if(document.body.dataset.stage!=="intro")return;
+  if(PREFS.sound&&Binaural.supported()&&!F)Binaural.start().then(syncSoundUI);
+  document.body.dataset.stage="app";
+  $("#intro").classList.add("out");
+  $("#app").removeAttribute("inert");
+  $("#add").removeAttribute("inert");
+  const h=$(".hello");if(h){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){}}
+  window.scrollTo(0,0);
+}
+
+/* ===== eventos ===== */
+document.addEventListener("click",e=>{
+  /* los clics de las hojas los atiende su propio manejador; si ese manejador ya redibujó la hoja,
+     el botón tocado ya no está en la página y no debe confundirse con uno de la lista */
+  const t=e.target;if(!t.closest||!t.isConnected||t.closest("#modal-root"))return;
+  let el;
+  if(t.closest("#focus")){focusClick(t);return}
+  if(t.closest("#fmini")){miniClick(t);return}
+  if(t.closest("#go")){goApp();return}
+  if(t.closest("#in-sound")){PREFS.sound=!PREFS.sound;savePrefs();syncChip();return}
+  if(document.body.dataset.stage==="intro")return;
+  if((el=t.closest(".seg button"))){setView(el.dataset.view);return}
+  if(t.closest("#prev")){step(-1);return}
+  if(t.closest("#next")){step(1);return}
+  if(t.closest("#today")){V.cur=S.today;render();return}
+  if((el=t.closest(".sq"))){if(!el.disabled)toggle(el.dataset.h,+el.dataset.n);return}
+  if((el=t.closest("[data-foco]"))){if(F){expandFocus();return}if(foDone)hideFocus();openFocusSetup(el.dataset.foco,el);return}
+  if((el=t.closest("[data-date]"))){openDates(el.dataset.date,el);return}
+  if((el=t.closest("[data-date-add]"))){openDates(null,el);return}
+  if((el=t.closest("[data-edit]"))){openHabit(el.dataset.edit,el);return}
+  if((el=t.closest(".yr-grid"))){yearClick(e,el);return}
+  if((el=t.closest("#add,[data-add]"))){openHabit(null,el);return}
+  if((el=t.closest("#stats"))){openStats(el);return}
+  if((el=t.closest("#ajustes"))){openAjustes(el);return}
+  if((el=t.closest("#snd"))){openSound(el);return}
+  if((el=t.closest("#exp-aviso"))){openCopia("exportar",el);return}
+  if(t.closest("[data-undo-imp]")){deshacerImportacion();return}
+  if(t.closest("[data-unarc-last]")){if(ARCH)desarchivar(ARCH.id);ARCH=null;render();return}
+  if(t.closest("#clear-sample")){clearSample();return}
+});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(SH)closeSheet();else if(foView==="full")minimizeFocus()});
+function syncToday(){
+  const t=todayN();
+  if(t===S.today)return;
+  const follow=V.cur===S.today;
+  S.today=t;if(follow)V.cur=t;
+  renderHello();renderNext();
+  if(document.body.dataset.stage==="intro")renderIntro();
+  render();
+}
+setInterval(syncToday,60000);
+(function arm(){
+  const n=new Date(),nx=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,1);
+  setTimeout(()=>{syncToday();arm()},Math.max(1000,nx-n));
+})();
+setInterval(()=>{if(document.body.dataset.stage==="intro")drawClock()},1000);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){if(dirty.size){clearTimeout(timer);flush()}return}
+  syncToday();refetch();Binaural.resume();if(F)tick();
+});
+let rzT=null;
+window.addEventListener("resize",()=>{
+  clearTimeout(rzT);
+  rzT=setTimeout(()=>{if(S.ready&&V.view==="year"&&!SH)renderList()},160);
+});
+window.addEventListener("pagehide",()=>{if(dirty.size){clearTimeout(timer);flush()}});
+
+/* ===== arranque ===== */
+(async function boot(){
+  const v=lsGet(LS_VIEW);if(v==="week"||v==="month"||v==="year")V.view=v;
+  $("#add").setAttribute("inert","");
+  applyTheme();renderIntro();renderHello();setStatus("load");render();syncSoundUI();
+  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,STORE:STORE,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia}};
+  await initStore();
+  S.ready=true;
+  const mig=migrateTones();
+  setStatus(STORE.mode==="db"?"saved":"local");
+  render();
+  if(mig)touch("habits");
+  if(S.datesSeeded){S.datesSeeded=false;touch("dates")}
+  renderNext();restoreFocus();
+})();
+
+})();
+</script>
+</body>
+</html>
