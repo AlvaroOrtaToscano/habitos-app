@@ -393,6 +393,78 @@ a.mini{text-decoration:none;color:var(--ink)}
 .dia-lienzo{display:block;width:100%;border:1px solid var(--line);border-radius:16px;background:#fff;touch-action:none;cursor:crosshair}
 .dia .tones{padding:4px 6px}
 
+/* ===== calendario ===== */
+.dlg.cal{width:min(100%,640px)}
+.cal-cab .cal-acc{display:flex;gap:8px}
+.cal-ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:-6px 0 14px}
+.cal-ctl .pg{display:flex;align-items:center;gap:6px}
+.seg.seg4{grid-template-columns:repeat(4,1fr);flex:1;min-width:250px}
+.seg.seg4 button{height:34px;font-size:9.5px;letter-spacing:.12em}
+/* mes */
+.cal-sem,.cal-mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal-sem span{text-align:center;font:700 9.5px var(--mono);letter-spacing:.14em;color:var(--ink3);padding:4px 0}
+.cal-mes{touch-action:pan-y}
+.cd{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px 2px;border:0;border-radius:14px;background:transparent;color:var(--ink);overflow:hidden}
+.cal-mes.tit .cd{min-height:78px;align-items:stretch}
+.cd b{display:grid;place-items:center;width:28px;height:28px;margin:0 auto;border-radius:50%;font:700 14px var(--sans)}
+.cd.fuera{color:var(--ink3)}
+.cd.es-hoy b{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cd.sel b{background:var(--ink);color:var(--bg);box-shadow:none}
+.cps{display:flex;gap:3px;justify-content:center}
+.cps i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.ct{display:block;font:700 9px/1.25 var(--sans);font-style:normal;padding:1px 4px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--c) 18%,transparent);
+  border-left:2.5px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.ct.mas{background:none;border:0;color:var(--ink3);font-family:var(--mono)}
+.cal-pie{display:flex;justify-content:flex-end;margin:8px 0 14px}
+.cal-dia{display:grid;gap:10px;border-top:1px solid var(--line2);padding-top:14px}
+.cal-dia .lab{margin:0}
+.cal-dia>.mini{justify-self:start}
+/* filas de eventos */
+.ev{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);text-align:left}
+.ev i{flex:none;width:4px;align-self:stretch;border-radius:4px;background:var(--c)}
+.ev-t{min-width:0;display:grid;gap:3px}
+.ev-t b{font:700 14px/1.2 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev-t small{font:700 9.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev.fecha{border-style:dashed}
+/* semana y lista */
+.cal-lista{display:grid;gap:12px}
+.cal-dg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start}
+.cal-dt{display:grid;justify-items:center;gap:2px;padding:6px 0;border:0;border-radius:14px;background:var(--fill);color:var(--ink)}
+.cal-dt b{font:800 20px/1 var(--sans)}
+.cal-dt span{font:700 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.cal-dg.es-hoy .cal-dt{background:var(--ink);color:var(--bg)}
+.cal-dg.es-hoy .cal-dt span{color:inherit;opacity:.7}
+.cal-dg .note{padding:10px 0}
+/* día por horas */
+.cal-todo{margin-bottom:10px}
+.cal-horas{max-height:60vh;max-height:60dvh;overflow:auto;border:1px solid var(--line2);border-radius:18px}
+.cal-rejilla{position:relative}
+.cal-h{position:absolute;left:0;right:0;border:0;border-top:1px solid var(--line2);background:transparent;padding:0;text-align:left}
+.cal-h span{position:absolute;top:4px;left:8px;font:700 9.5px var(--mono);color:var(--ink3)}
+.cal-ahora{position:absolute;left:48px;right:0;height:2px;background:#e5484d;pointer-events:none}
+.cal-ahora::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#e5484d}
+.cal-b{position:absolute;display:grid;align-content:start;gap:2px;overflow:hidden;padding:4px 6px;border:0;border-left:3px solid var(--c);border-radius:8px;
+  background:color-mix(in srgb,var(--c) 20%,var(--bg));color:var(--ink);text-align:left}
+.cal-b b{font:700 11.5px/1.2 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-b small{font:700 8.5px var(--mono);color:var(--ink2);white-space:nowrap}
+/* formulario, repetición y calendarios */
+.cal-form{display:grid;gap:16px}
+.cal-form .pr-list{margin:0}
+.cal-fh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+.cal-fh input:only-child{grid-column:span 2}
+.cal-fh input,.cal-form input[type=date],.cal-form input[type=time]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;height:52px;border:1px solid var(--line);border-radius:16px;padding:0 14px;
+  font:600 15px var(--sans);color:var(--ink);background:var(--bg);outline:0}
+.cal-fh input:focus,.cal-form input[type=date]:focus{border-color:var(--ink)}
+.cal-form>.fld>input[type=date],.cal-form>.fld>input[type=number]{margin-top:4px}
+.opt.cc{display:inline-flex;align-items:center;gap:8px}
+.opt.cc i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cal-dsem .opt{min-width:44px;padding:0}
+.cal-crs{display:grid;gap:8px}
+.cal-cr{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:18px}
+.cal-cr i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.cal-cr b{flex:1;min-width:0;font:700 15px var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-form>.mini{justify-self:start}
+.cal-alc{display:grid;gap:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1464,7 +1536,7 @@ const todayN=()=>{const t=new Date();return dn(t.getFullYear(),t.getMonth(),t.ge
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ===== estado ===== */
-const S={habits:[],logs:{},mins:{},ses:{},dates:[],diario:{},ready:false,today:todayN()};
+const S={habits:[],logs:{},mins:{},ses:{},cal:{cals:{},ev:{}},dates:[],diario:{},ready:false,today:todayN()};
 const V={view:"week",cur:S.today};
 const LS_KEY="tracker-habitos:v1",LS_VIEW="tracker-habitos:vista",LS_PREFS="tracker-habitos:sonido",LS_FOCUS="tracker-habitos:foco",LS_FDUR="tracker-habitos:foco-dur";
 const TAP_MIN=12;
@@ -1669,6 +1741,8 @@ const ICON={
   up:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
   down:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
   trash:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  capas:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4l8.5 4.5L12 13 3.5 8.5zM3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/></svg>',
   libro:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3.5h11.5a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6zM9.5 3.5v17M13 8.5h3M13 12h3"/></svg>',
   lapiz:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 19.5l1-4.5L15.8 4.7a2.1 2.1 0 0 1 3 3L8.5 18zM13.8 6.7l3 3"/></svg>',
   imagen:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-5-5L6.5 19"/></svg>',
@@ -1985,7 +2059,7 @@ function closeSheet(viaPop){
   root.innerHTML="";root.onclick=null;root.onkeydown=null;
   document.documentElement.style.overflow="";
   document.body.removeAttribute("data-modal");
-  SH=null;D=null;SE=null;
+  SH=null;D=null;SE=null;CA=null;
   if(!viaPop)hsClose();
   if(t&&document.contains(t)){try{t.focus({preventScroll:true})}catch(e){}}
 }
@@ -2011,6 +2085,7 @@ function onSheetClick(e){
   else if(SH.kind==="fsetup")fsetupClick(t);
   else if(SH.kind==="diario")diarioClick(t);
   else if(SH.kind==="sesiones")sesionesClick(t);
+  else if(SH.kind==="calendario")calClick(t);
 }
 
 /* ===== hoja de hábito ===== */
@@ -2197,7 +2272,7 @@ function seedDates(){S.dates=DEF_DATES.map((d,i)=>({id:"f"+(i+1),name:d[0],date:
 function habitosParaGuardar(habits){
   return habits.map(h=>{const o={id:h.id,name:h.name,goal:h.goal||"",color:h.color,created:h.created,target:h.target||7,mins:h.mins||0};if(h.sample)o.sample=true;if(h.archived)o.archived=h.archived;return o});
 }
-function saveLocal(){return lsSet(LS_KEY,JSON.stringify({v:1,habits:S.habits,logs:S.logs,mins:S.mins,ses:S.ses,dates:S.dates}))}
+function saveLocal(){return lsSet(LS_KEY,JSON.stringify({v:1,habits:S.habits,logs:S.logs,mins:S.mins,ses:S.ses,cal:S.cal,dates:S.dates}))}
 function loadLocal(){
   try{
     const raw=lsGet(LS_KEY);
@@ -2212,6 +2287,7 @@ function loadLocal(){
           if(r&&typeof r==="object")Object.keys(r).forEach(y=>{const c=cleanMins(r[y]);if(Object.keys(c).length)(S.mins[hid]||(S.mins[hid]={}))[y]=c});
         });
         S.ses=leerSesiones(o.ses)||{};
+        S.cal=leerCalendario(o.cal)||{cals:{},ev:{}};
         const cd=cleanDates(o.dates);if(cd)S.dates=cd;else seedDates();
         return;
       }
@@ -2262,6 +2338,8 @@ function nextOcc(d){
   return n0;
 }
 function upcoming(){return S.dates.map(d=>({d:d,n:nextOcc(d)})).filter(x=>x.n>=S.today).sort((a,b)=>a.n-b.n)}
+/* ¿hay algo hoy en el calendario? (las fechas de la cuenta atrás ya se ven en su tarjeta) */
+const hayHoy=()=>instancias(S.today,S.today).some(x=>!x.fecha);
 function renderDates(){
   const el=$("#dates");
   if(!S.ready){el.innerHTML="";return}
@@ -2271,7 +2349,8 @@ function renderDates(){
     return'<button type="button" class="dt'+(k<=3?" soon":"")+'" data-date="'+esc(x.d.id)+'" aria-label="'+esc(x.d.name+", "+when)+'">'+
       '<b>'+(k===0?"Hoy":k)+'</b><span>'+esc(x.d.name)+'</span><small>'+(k===0?"":k===1?"día · ":"días · ")+fmtDay(x.n)+'</small></button>';
   }).join("")+'<button type="button" class="dt add" data-date-add aria-label="Añadir fecha">'+ICON.plus+(up.length?"":"<span>Añadir fecha</span>")+'</button>'+
-    '<button type="button" class="dt dia-btn" data-diario aria-label="'+(S.diario[keyOf(S.today)]?"Diario: hoy ya has escrito":"Diario")+'">'+ICON.libro+'<span>Diario</span>'+(S.diario[keyOf(S.today)]?'<i class="dia-hoy" aria-hidden="true"></i>':'')+'</button>';
+    '<button type="button" class="dt dia-btn" data-diario aria-label="'+(S.diario[keyOf(S.today)]?"Diario: hoy ya has escrito":"Diario")+'">'+ICON.libro+'<span>Diario</span>'+(S.diario[keyOf(S.today)]?'<i class="dia-hoy" aria-hidden="true"></i>':'')+'</button>'+
+    '<button type="button" class="dt dia-btn" data-calendario aria-label="'+(hayHoy()?"Calendario: hoy tienes algo":"Calendario")+'">'+ICON.cal+'<span>Calendario</span>'+(hayHoy()?'<i class="dia-hoy" aria-hidden="true"></i>':'')+'</button>';
 }
 function renderNext(){
   const el=$("#in-next");if(!el)return;
@@ -2302,11 +2381,13 @@ function datesBody(){
 }
 function paintDates(){const f=$("#dlg");if(f)f.innerHTML=datesBody()}
 function openDates(id,trigger){
-  if(!S.ready||SH)return;
+  /* se puede abrir también desde el calendario: entonces sustituye a su hoja */
+  if(!S.ready||(SH&&SH.kind!=="calendario"))return;
   const d=id?S.dates.find(x=>x.id===id):null;
   if(id&&!d)return;
   DD=d?{id:d.id,name:d.name,date:d.date,rep:!!d.rep}:newDD();
-  openSheet("dates",'<div class="ov" id="ov"><form class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" novalidate>'+datesBody()+'</form></div>',trigger);
+  const html='<div class="ov" id="ov"><form class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" novalidate>'+datesBody()+'</form></div>';
+  if(SH)cambiarHoja("dates",html);else openSheet("dates",html,trigger);
   const f=$("#dlg");
   f.addEventListener("submit",e=>{e.preventDefault();saveDate()});
   f.addEventListener("change",e=>{if(e.target.id==="d-date"){const tt=$("#d-rep-t");if(tt)tt.textContent=repText(parseKey(e.target.value))}});
@@ -2329,6 +2410,621 @@ function saveDate(){
   closeSheet();touch("dates");render();renderNext();
 }
 
+/* ===== calendario: eventos con hora o de todo el día, en calendarios de colores, que se repiten como en el
+   iPhone (cada día, semana, 2 semanas, mes, año, o a medida), con vistas de mes, semana, día y lista ===== */
+
+/* --- datos ---
+   S.cal = {cals: {id: {nombre, color}}, ev: {id: evento}}
+   evento = {titulo, cal, todo (todo el día), ini, hIni, fin, hFin (días AAAA-MM-DD y horas HH:MM; sin horas si
+             es de todo el día), lugar, notas, rep (null o la regla de repetición), exc (días quitados de una
+             serie), de (la serie de la que salió, si es un cambio de «solo este»)}
+   rep = {cada: "dia"|"semana"|"mes"|"año", n (cada cuántos), dias (semana: 0 = lunes … 6 = domingo),
+          modo: "dia" (el mismo día del mes) | "pos" (el primer/segundo/…/último <día de la semana>), pos (1-4 o -1),
+          dsem (0-6), hasta (último día, o ""), veces (cuántas veces en total, o 0)}
+   Qué calendarios se ven es de cada dispositivo (tracker-habitos:cal-ocultos): no se sincroniza */
+const COLORES_CAL=[["rojo","Rojo","#e5484d","#ff6369"],["naranja","Naranja","#ef6a1a","#ff8b3e"],["amarillo","Amarillo","#d49b00","#ffc53d"],
+  ["verde","Verde","#2f9e62","#3dd68c"],["azul","Azul","#1a7fe0","#4fa3ff"],["morado","Morado","#8e4ec6","#bf7af0"],
+  ["rosa","Rosa","#e93d82","#ff7eb6"],["marron","Marrón","#9b7765","#c4a08a"]];
+const CALS_INICIO={personal:{nombre:"Personal",color:"azul"},trabajo:{nombre:"Trabajo",color:"rojo"}};
+const LS_CAL_OCULTOS="tracker-habitos:cal-ocultos";
+const CADAS=["dia","semana","mes","año"];
+const ID_OK=/^[A-Za-z0-9_-]{1,40}$/,HORA_OK=/^([01]\d|2[0-3]):[0-5]\d$/;
+const colorCal=k=>{const c=COLORES_CAL.find(x=>x[0]===k)||COLORES_CAL[4];return LD?"light-dark("+c[2]+","+c[3]+")":c[2]};
+const minDe=h=>HORA_OK.test(h||"")?(+h.slice(0,2))*60+(+h.slice(3)):0;
+const horaDe=m=>pad(Math.floor(m/60)%24)+":"+pad(m%60);
+
+function limpiarRep(r,ini){
+  if(!r||typeof r!=="object"||CADAS.indexOf(r.cada)<0)return null;
+  const s0=parseKey(ini),wd=isNaN(s0)?0:wdOf(s0),d0=isNaN(s0)?1:dt(s0).d;
+  const o={cada:r.cada,n:Math.max(1,Math.min(99,Math.round(+r.n)||1))};
+  if(o.cada==="semana"){
+    const ds=Array.isArray(r.dias)?r.dias.map(x=>Math.round(+x)).filter(x=>x>=0&&x<=6):[];
+    o.dias=ds.length?Array.from(new Set(ds)).sort((a,b)=>a-b):[wd];
+  }
+  if(o.cada==="mes"||o.cada==="año"){
+    o.modo=r.modo==="pos"?"pos":"dia";
+    if(o.modo==="pos"){
+      const p=Math.round(+r.pos);o.pos=[1,2,3,4,-1].indexOf(p)>=0?p:(d0>28?-1:Math.ceil(d0/7));
+      const s=Math.round(+r.dsem);o.dsem=s>=0&&s<=6?s:wd;
+    }
+  }
+  const h=parseKey(r.hasta);o.hasta=!isNaN(h)&&h>=s0?keyOf(h):"";
+  const v=Math.round(+r.veces);o.veces=v>0&&v<=999?v:0;
+  return o;
+}
+function limpiarEvento(e,cals){
+  if(!e||typeof e!=="object")return null;
+  const s0=parseKey(e.ini);if(isNaN(s0)||keyOf(s0)!==e.ini)return null;
+  let f=parseKey(e.fin);if(isNaN(f)||keyOf(f)!==e.fin||f<s0)f=s0;
+  const todo=e.todo===true;
+  const o={titulo:String(e.titulo||"").trim().slice(0,80)||"Evento",cal:typeof e.cal==="string"&&ID_OK.test(e.cal)?e.cal:"personal",todo:todo,
+    ini:keyOf(s0),hIni:todo?"":(HORA_OK.test(e.hIni)?e.hIni:"09:00"),fin:keyOf(f),hFin:todo?"":(HORA_OK.test(e.hFin)?e.hFin:"10:00"),
+    lugar:String(e.lugar||"").slice(0,120),notas:String(e.notas||"").slice(0,1000),rep:limpiarRep(e.rep,keyOf(s0)),
+    exc:Array.isArray(e.exc)?Array.from(new Set(e.exc.filter(k=>typeof k==="string"&&keyOf(parseKey(k))===k))).sort().slice(-2000):[]};
+  /* con hora: el final no puede ser antes que el principio */
+  if(!todo&&f===s0&&minDe(o.hFin)<=minDe(o.hIni))o.hFin=horaDe(Math.min(1439,minDe(o.hIni)+60));
+  if(typeof e.de==="string"&&ID_OK.test(e.de))o.de=e.de;
+  if(cals&&!cals[o.cal])o.cal=Object.keys(cals)[0]||"personal";
+  return o;
+}
+/* valida un calendario que viene de fuera (copia, GitHub, este dispositivo); null si no hay */
+function leerCalendario(o){
+  if(!o||typeof o!=="object"||Array.isArray(o))return null;
+  const r={cals:{},ev:{}};
+  if(o.cals&&typeof o.cals==="object")Object.keys(o.cals).forEach(id=>{
+    const c=o.cals[id];if(!ID_OK.test(id)||!c||typeof c!=="object")return;
+    r.cals[id]={nombre:String(c.nombre||"").trim().slice(0,40)||"Calendario",color:COLORES_CAL.some(x=>x[0]===c.color)?c.color:"azul"};
+  });
+  if(o.ev&&typeof o.ev==="object")Object.keys(o.ev).forEach(id=>{if(!ID_OK.test(id))return;const e=limpiarEvento(o.ev[id]);if(e)r.ev[id]=e});
+  return r;
+}
+/* mientras no hay ninguno se muestran los de inicio, pero no se guardan hasta que se crea algo: así un
+   dispositivo nuevo no pisa, al sincronizar, los nombres o colores que se les cambiaron en otro. Tienen ids
+   fijos, así que si dos dispositivos los guardan, son el mismo */
+const cals=()=>Object.keys(S.cal.cals).length?S.cal.cals:CALS_INICIO;
+function calListo(){if(!Object.keys(S.cal.cals).length)S.cal.cals=JSON.parse(JSON.stringify(CALS_INICIO))}
+const calsOcultos=()=>{const o=readJSON(LS_CAL_OCULTOS);return Array.isArray(o)?o:[]};
+const calDe=e=>cals()[e.cal]?e.cal:Object.keys(cals())[0];
+const colorDe=x=>x.fecha?"var(--ink)":colorCal(cals()[calDe(x.e)].color);
+
+/* --- repeticiones ---
+   Días (números de día) en que empieza un evento, entre a y b. También los que empezaron antes y aún duran
+   (eventos de varios días). Las veces se cuentan desde el principio de la serie, como en el estándar
+   iCalendar, y los días quitados (exc) no cuentan para mostrarse pero sí para el total */
+function iniciosEvento(e,a,b){
+  const s0=parseKey(e.ini);if(isNaN(s0))return[];
+  const dur=Math.max(0,parseKey(e.fin)-s0)||0,lo=a-dur,out=[],exc=e.exc&&e.exc.length?new Set(e.exc):null;
+  const mete=n=>{if(n>=lo&&n<=b&&!(exc&&exc.has(keyOf(n))))out.push(n)};
+  const r=e.rep;
+  if(!r){mete(s0);return out}
+  const hasta=r.hasta?parseKey(r.hasta):Infinity,veces=r.veces>0?r.veces:Infinity,N=Math.max(1,r.n|0),tope=Math.min(b,hasta);
+  if(s0>tope)return out;
+  let cuenta=0;
+  if(r.cada==="dia"){
+    let k=veces===Infinity?Math.max(0,Math.ceil((lo-s0)/N)):0;
+    for(;k<veces;k++){const n=s0+k*N;if(n>tope)break;mete(n)}
+    return out;
+  }
+  if(r.cada==="semana"){
+    const dias=r.dias&&r.dias.length?r.dias:[wdOf(s0)],w0=s0-wdOf(s0),primera=dias.filter(d=>w0+d>=s0).length;
+    let p=Math.max(0,Math.floor((lo-w0)/(7*N))-1);
+    if(p>0)cuenta=primera+(p-1)*dias.length;
+    for(;;p++){
+      const base=w0+p*7*N;if(base>tope)break;
+      for(const d of dias){const n=base+d;if(n<s0)continue;if(++cuenta>veces||n>tope)return out;mete(n)}
+    }
+    return out;
+  }
+  /* mes y año: se recorren desde el principio (son pocos pasos aunque la serie sea larga) */
+  const t0=dt(s0),pos=r.modo==="pos";
+  const enMes=(y,m)=>{
+    if(!pos){const n=dn(y,m,t0.d);return dt(n).m===((m%12)+12)%12?n:NaN}   /* sin 31 en ese mes: ese mes no hay */
+    const f=dn(y,m,1),ult=dn(y,m+1,1)-1;
+    if(r.pos===-1)return ult-((wdOf(ult)-r.dsem+7)%7);
+    const n=f+((r.dsem-wdOf(f)+7)%7)+(r.pos-1)*7;return n<=ult?n:NaN;
+  };
+  for(let k=0;;k++){
+    const y=r.cada==="mes"?t0.y:t0.y+k*N,m=r.cada==="mes"?t0.m+k*N:t0.m;
+    if(dn(y,m,1)>tope)break;
+    const n=enMes(y,m);
+    if(isNaN(n)||n<s0)continue;
+    if(++cuenta>veces||n>tope)break;
+    mete(n);
+  }
+  return out;
+}
+/* todo lo que pasa entre a y b: {e, id, n (día en que empieza), f (día en que acaba)}, de los calendarios
+   visibles; también las fechas de la cuenta atrás, como «Cuenta atrás» */
+function instancias(a,b){
+  const ocultos=calsOcultos(),out=[];
+  Object.keys(S.cal.ev).forEach(id=>{
+    const e=S.cal.ev[id];if(ocultos.indexOf(calDe(e))>=0)return;
+    const dur=Math.max(0,parseKey(e.fin)-parseKey(e.ini)),h24=!e.todo&&dur>0&&e.hFin==="00:00";
+    /* si acaba a las 00:00 del día siguiente, su último día es el anterior (y en el día por horas llega hasta el final) */
+    iniciosEvento(e,a,b).forEach(n=>{const f=n+dur-(h24?1:0);if(f>=a)out.push({e:e,id:id,n:n,f:f,h24:h24})});
+  });
+  if(ocultos.indexOf("_fechas")<0)S.dates.forEach(d=>fechasEntre(d,a,b).forEach(n=>out.push({fecha:d,id:d.id,n:n,f:n,
+    e:{titulo:d.name,todo:true,hIni:"",hFin:"",lugar:"",notas:""}})));
+  return out.sort((x,y)=>x.n-y.n||(x.e.todo===y.e.todo?minDe(x.e.hIni)-minDe(y.e.hIni):x.e.todo?-1:1)||(x.e.titulo<y.e.titulo?-1:1));
+}
+/* días de una fecha de la cuenta atrás entre a y b (la fecha, o el último <día de la semana> de cada mes) */
+function fechasEntre(d,a,b){
+  const n0=parseKey(d.date);if(isNaN(n0))return[];
+  if(!d.rep)return n0>=a&&n0<=b?[n0]:[];
+  const w=wdOf(n0),out=[];let t=dt(Math.max(a,n0)),y=t.y,m=t.m;
+  for(let k=0;k<400;k++){
+    const ult=dn(y,m+1,1)-1,occ=ult-((wdOf(ult)-w+7)%7);
+    if(occ>b)break;
+    if(occ>=n0&&occ>=a)out.push(occ);
+    if(++m>11){m=0;y++}
+  }
+  return out;
+}
+/* «Cada 2 semanas: lun y mié · 10 veces» */
+const ORD=["","primer","segundo","tercer","cuarto"];
+function textoRep(r,ini){
+  if(!r)return"Nunca";
+  const s0=parseKey(ini),N=r.n||1,uno=N===1;
+  const lista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];
+  let t;
+  if(r.cada==="dia")t=uno?"Cada día":"Cada "+N+" días";
+  else if(r.cada==="semana"){
+    t=uno?"Cada semana":"Cada "+N+" semanas";
+    const ds=r.dias||[];if(!(ds.length===1&&!isNaN(s0)&&ds[0]===wdOf(s0)))t+=": "+lista(ds.map(d=>DOW3[d]));
+  }else{
+    const base=r.cada==="mes"?(uno?"Cada mes":"Cada "+N+" meses"):(uno?"Cada año":"Cada "+N+" años");
+    t=base+(r.modo==="pos"?", el "+(r.pos===-1?"último":ORD[r.pos])+" "+DOWN[r.dsem]+(r.cada==="año"&&!isNaN(s0)?" de "+MONTHS[dt(s0).m]:""):
+      r.cada==="mes"&&!isNaN(s0)?", el día "+dt(s0).d:"");
+  }
+  if(r.hasta)t+=" · hasta el "+fmtDay(parseKey(r.hasta));
+  else if(r.veces)t+=" · "+r.veces+(r.veces===1?" vez":" veces");
+  return t;
+}
+
+/* --- la hoja del calendario ---
+   CA guarda dónde estás: la vista (mes, semana, día o lista), el día que se mira (cur) y el elegido (sel), y si
+   hay abierto un panel encima: el evento que se edita, su repetición, los calendarios o la pregunta de a qué
+   repeticiones afecta un cambio */
+let CA=null;
+const VISTAS_CAL=[["mes","Mes"],["semana","Semana"],["dia","Día"],["lista","Lista"]];
+const idNuevo=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fechaLarga=n=>{const d=dt(n);return cap(DOWN[d.w])+", "+d.d+" de "+MONTHS[d.m]+(d.y!==dt(S.today).y?" de "+d.y:"")};
+function horaTxt(x){
+  if(x.e.todo)return x.f>x.n?"Varios días":"Todo el día";
+  return x.e.hIni+"–"+x.e.hFin+(x.f>x.n?" ("+(x.f-x.n+1)+" días)":"");
+}
+function filaEv(x,dia){
+  const datos=x.fecha?' data-evfecha="'+esc(x.id)+'"':' data-ev="'+esc(x.id)+'" data-evn="'+x.n+'"';
+  const h=x.e.todo||dia==null||x.f===x.n?horaTxt(x):dia===x.n?"Desde "+x.e.hIni:dia===x.f?"Hasta "+x.e.hFin:"Todo el día";
+  return'<button type="button" class="ev'+(x.fecha?" fecha":"")+'"'+datos+' style="--c:'+colorDe(x)+'"><i aria-hidden="true"></i><span class="ev-t"><b>'+esc(x.e.titulo)+'</b>'+
+    '<small>'+esc(h+(x.fecha?" · cuenta atrás":"")+(x.e.lugar?" · "+x.e.lugar:"")+(x.e.rep?" · se repite":""))+'</small></span></button>';
+}
+/* los eventos de cada día entre a y b: {día: [instancias]} (un evento de varios días sale en todos) */
+function porDia(a,b){
+  const m={};
+  instancias(a,b).forEach(x=>{for(let n=Math.max(a,x.n);n<=Math.min(b,x.f);n++)(m[n]||(m[n]=[])).push(x)});
+  return m;
+}
+function calCab(titulo,acciones){
+  return'<div class="dlg-h cal-cab"><h2 id="dlg-t">'+esc(titulo)+'</h2><span class="cal-acc">'+(acciones||"")+
+    '<button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></span></div>';
+}
+function calVistaHTML(){
+  const v=CA.vista,t=dt(CA.cur);
+  const titulo=v==="mes"?cap(MONTHS[t.m])+" "+t.y:v==="semana"?"Semana del "+fmtDay(CA.cur-wdOf(CA.cur)):v==="dia"?fechaLarga(CA.cur):"Próximos";
+  let o=calCab(titulo,'<button type="button" class="circ sm" id="ca-cals" aria-label="Calendarios">'+ICON.capas+'</button>'+
+    '<button type="button" class="circ sm" id="ca-nuevo" aria-label="Nuevo evento">'+ICON.plus+'</button>');
+  o+='<div class="cal-ctl"><div class="seg seg4" role="group" aria-label="Vista">'+VISTAS_CAL.map(x=>'<button type="button" data-cvista="'+x[0]+'" aria-pressed="'+(x[0]===v)+'">'+x[1]+'</button>').join("")+'</div>'+
+    '<span class="pg"><button type="button" class="circ sm" id="ca-prev" aria-label="Anterior">'+ICON.izq+'</button><button type="button" class="hoy" id="ca-hoy">Hoy</button>'+
+    '<button type="button" class="circ sm" id="ca-next" aria-label="Siguiente">'+ICON.der+'</button></span></div>';
+  if(v==="mes")o+=calMesHTML();else if(v==="semana")o+=calSemanaHTML();else if(v==="dia")o+=calDiaHTML();else o+=calListaHTML();
+  return o;
+}
+function calMesHTML(){
+  const t=dt(CA.cur),f=dn(t.y,t.m,1),len=dn(t.y,t.m+1,1)-f,a=f-wdOf(f),filas=Math.ceil((wdOf(f)+len)/7),b=a+filas*7-1,m=porDia(a,b);
+  let g='<div class="cal-sem" aria-hidden="true">'+DOWL.map(d=>"<span>"+d+"</span>").join("")+'</div><div class="cal-mes'+(CA.titulos?" tit":"")+'" id="ca-mes">';
+  for(let n=a;n<=b;n++){
+    const d=dt(n),L=m[n]||[],fuera=d.m!==t.m;
+    const marcas=CA.titulos?L.slice(0,3).map(x=>'<i class="ct" style="--c:'+colorDe(x)+'">'+esc(x.e.titulo)+'</i>').join("")+(L.length>3?'<i class="ct mas">+'+(L.length-3)+'</i>':""):
+      (L.length?'<span class="cps">'+L.slice(0,3).map(x=>'<i style="--c:'+colorDe(x)+'"></i>').join("")+'</span>':"");
+    g+='<button type="button" class="cd'+(fuera?" fuera":"")+(n===S.today?" es-hoy":"")+(n===CA.sel?" sel":"")+'" data-cdia="'+n+'" aria-label="'+esc(fechaLarga(n)+(L.length?", "+L.length+(L.length===1?" evento":" eventos"):""))+'"'+(n===CA.sel?' aria-current="date"':'')+'>'+
+      '<b>'+d.d+'</b>'+marcas+'</button>';
+  }
+  g+='</div><div class="cal-pie"><button type="button" class="mini" id="ca-titulos">'+(CA.titulos?"Ver puntos":"Ver títulos")+'</button></div>';
+  const L=m[CA.sel]||(CA.sel<a||CA.sel>b?porDia(CA.sel,CA.sel)[CA.sel]:null)||[];
+  g+='<div class="cal-dia"><p class="lab ink">'+esc(fechaLarga(CA.sel))+'</p>'+(L.length?'<div class="dl">'+L.map(x=>filaEv(x,CA.sel)).join("")+'</div>':'<p class="note">Sin eventos</p>')+
+    '<button type="button" class="mini" id="ca-nuevo-dia">'+ICON.plus+'Añadir evento</button></div>';
+  return g;
+}
+function calSemanaHTML(){
+  const a=CA.cur-wdOf(CA.cur),m=porDia(a,a+6);
+  let o='<div class="cal-lista">';
+  for(let n=a;n<a+7;n++){
+    const L=m[n]||[];
+    o+='<section class="cal-dg'+(n===S.today?" es-hoy":"")+'"><button type="button" class="cal-dt" data-cirdia="'+n+'"><b>'+dt(n).d+'</b><span>'+DOW3[wdOf(n)]+'</span></button>'+
+      '<div class="dl">'+(L.length?L.map(x=>filaEv(x,n)).join(""):'<p class="note">—</p>')+'</div></section>';
+  }
+  return o+'</div>';
+}
+/* el día por horas: los de todo el día arriba y los demás en su hora; si coinciden, se ponen uno al lado del otro */
+const PX_H=48;
+function calDiaHTML(){
+  const n=CA.cur,L=porDia(n,n)[n]||[],todos=L.filter(x=>x.e.todo||(x.n<n&&x.f>n)),conHora=L.filter(x=>todos.indexOf(x)<0);
+  const bloques=conHora.map(x=>{const a=x.n<n?0:minDe(x.e.hIni);return{x:x,a:a,b:x.f>n||x.h24?1440:Math.max(minDe(x.e.hFin),a+20)}}).sort((p,q)=>p.a-q.a||q.b-p.b);
+  /* columnas: cada bloque va en la primera libre; un grupo de bloques que se solapan comparte el ancho */
+  let grupo=[],fin=-1;const cerrar=()=>{const k=Math.max(1,...grupo.map(g=>g.col+1));grupo.forEach(g=>{g.k=k});grupo=[]};
+  const cols=[];
+  bloques.forEach(g=>{
+    if(g.a>=fin&&grupo.length){cerrar();cols.length=0}
+    let c=cols.findIndex(b=>b<=g.a);if(c<0){c=cols.length;cols.push(0)}
+    cols[c]=g.b;g.col=c;grupo.push(g);fin=Math.max(fin,g.b);
+  });
+  if(grupo.length)cerrar();
+  let o=(todos.length?'<div class="cal-todo dl">'+todos.map(x=>filaEv(x,n)).join("")+'</div>':'')+'<div class="cal-horas" id="ca-horas"><div class="cal-rejilla" style="height:'+(24*PX_H)+'px">';
+  for(let h=0;h<24;h++)o+='<button type="button" class="cal-h" data-chora="'+h+'" style="top:'+(h*PX_H)+'px;height:'+PX_H+'px" aria-label="Nuevo evento a las '+pad(h)+':00"><span>'+pad(h)+':00</span></button>';
+  if(n===S.today){const ahora=new Date(),mi=ahora.getHours()*60+ahora.getMinutes();o+='<i class="cal-ahora" style="top:'+(mi/60*PX_H)+'px"></i>'}
+  bloques.forEach(g=>{
+    const x=g.x;
+    o+='<button type="button" class="cal-b" data-ev="'+esc(x.id)+'" data-evn="'+x.n+'" style="--c:'+colorDe(x)+';top:'+(g.a/60*PX_H)+'px;height:'+Math.max(20,(g.b-g.a)/60*PX_H-2)+'px;'+
+      'left:calc(52px + (100% - 56px) * '+(g.col/g.k)+');width:calc((100% - 56px) / '+g.k+' - 3px)"><b>'+esc(x.e.titulo)+'</b><small>'+esc(horaTxt(x))+'</small></button>';
+  });
+  return o+'</div></div>';
+}
+function calListaHTML(){
+  const a=CA.cur,b=a+89,m=porDia(a,b),dias=Object.keys(m).map(Number).sort((x,y)=>x-y);
+  if(!dias.length)return'<p class="note">No hay nada en los próximos 90 días.</p>';
+  return'<div class="cal-lista">'+dias.map(n=>'<section class="cal-dg'+(n===S.today?" es-hoy":"")+'"><button type="button" class="cal-dt" data-cirdia="'+n+'"><b>'+dt(n).d+'</b><span>'+DOW3[wdOf(n)]+' '+MON3[dt(n).m]+'</span></button>'+
+    '<div class="dl">'+m[n].map(x=>filaEv(x,n)).join("")+'</div></section>').join("")+'</div>';
+}
+
+/* --- formulario de un evento --- */
+function nuevoForm(n,h){
+  const ahora=new Date(),hh=h!=null?h:n===S.today?Math.min(23,ahora.getHours()+1):9;
+  return{eid:null,n:null,titulo:"",lugar:"",notas:"",todo:false,ini:keyOf(n),hIni:pad(hh)+":00",fin:keyOf(hh===23?n+1:n),hFin:pad((hh+1)%24)+":00",
+    cal:CA.ultCal&&cals()[CA.ultCal]?CA.ultCal:Object.keys(cals())[0],rep:null};
+}
+function formDe(id,n){
+  const e=S.cal.ev[id];if(!e)return null;
+  const dur=Math.max(0,parseKey(e.fin)-parseKey(e.ini));
+  return{eid:id,n:n,titulo:e.titulo,lugar:e.lugar,notas:e.notas,todo:e.todo,ini:keyOf(n),hIni:e.hIni||"09:00",fin:keyOf(n+dur),hFin:e.hFin||"10:00",
+    cal:calDe(e),rep:e.rep?JSON.parse(JSON.stringify(e.rep)):null,repOrig:e.rep?JSON.stringify(e.rep):""};
+}
+/* al mover el día de inicio, una repetición «cada semana» (o «el segundo martes») que caía ese día pasa al nuevo */
+function moverRep(r,a,b){
+  if(!r||a===b)return r;
+  const wa=wdOf(a),wb=wdOf(b),t=dt(b);r=JSON.parse(JSON.stringify(r));
+  if(r.cada==="semana"&&r.dias&&r.dias.length===1&&r.dias[0]===wa)r.dias=[wb];
+  if(r.modo==="pos"&&r.dsem===wa){r.dsem=wb;r.pos=t.d>28||(r.pos===-1&&dn(t.y,t.m+1,1)-b<=7)?-1:Math.ceil(t.d/7)}
+  return r;
+}
+function enlazaForm(){
+  const ini=$("#ce-ini"),hi=$("#ce-hini");
+  if(ini)ini.addEventListener("change",()=>{
+    const F_=CA.form,a=parseKey(F_.ini),b=parseKey(ini.value),fi=$("#ce-fin");
+    if(isNaN(a)||isNaN(b)||a===b)return;
+    const f=parseKey(fi.value);fi.value=keyOf((isNaN(f)?a:f)+(b-a));
+    F_.rep=moverRep(F_.rep,a,b);
+    guardaForm();
+    const r=$("#ce-rep small");if(r)r.textContent=textoRep(F_.rep,F_.ini);
+  });
+  if(hi)hi.addEventListener("change",()=>{
+    const F_=CA.form,hf=$("#ce-hfin"),antes=minDe(F_.hIni),ahora=minDe(hi.value);
+    if(hf&&HORA_OK.test(hi.value)&&$("#ce-ini").value===$("#ce-fin").value){
+      const dur=Math.max(15,minDe(hf.value)-antes);
+      if(ahora+dur<1440)hf.value=horaDe(ahora+dur);
+      else{hf.value=horaDe((ahora+dur)%1440);$("#ce-fin").value=keyOf(parseKey($("#ce-ini").value)+1)}
+    }
+    guardaForm();
+  });
+}
+const camposForm=F_=>JSON.stringify([F_.titulo.trim(),F_.lugar,F_.notas,F_.todo,F_.ini,F_.todo?"":F_.hIni,F_.fin,F_.todo?"":F_.hFin,F_.cal,F_.rep?limpiarRep(F_.rep,F_.ini):null]);
+function guardaForm(){
+  const F_=CA&&CA.form;if(!F_||!$("#ce-tit"))return;
+  F_.titulo=$("#ce-tit").value;F_.lugar=$("#ce-lugar").value;F_.notas=$("#ce-notas").value;
+  F_.ini=$("#ce-ini").value||F_.ini;F_.fin=$("#ce-fin").value||F_.fin;
+  if($("#ce-hini"))F_.hIni=$("#ce-hini").value||F_.hIni;
+  if($("#ce-hfin"))F_.hFin=$("#ce-hfin").value||F_.hFin;
+}
+function calFormHTML(){
+  const F_=CA.form,ed=!!F_.eid,c=cals();
+  return calCab(ed?"Editar evento":"Nuevo evento")+'<div class="cal-form">'+
+    '<div class="fld"><label for="ce-tit">Título</label><input type="text" id="ce-tit" maxlength="80" autocomplete="off" placeholder="Examen, cumpleaños, cita…" value="'+esc(F_.titulo)+'"></div>'+
+    '<div class="fld"><label for="ce-lugar">Lugar <em>(opcional)</em></label><input type="text" id="ce-lugar" maxlength="120" autocomplete="off" value="'+esc(F_.lugar)+'"></div>'+
+    '<div class="sw-row" style="margin:0"><b style="font:700 15px var(--sans)">Todo el día</b><button type="button" class="switch" id="ce-todo" role="switch" aria-checked="'+F_.todo+'" aria-label="Todo el día"></button></div>'+
+    '<div class="fld"><span class="lbl">Empieza</span><div class="cal-fh"><input type="date" id="ce-ini" aria-label="Día de inicio" value="'+esc(F_.ini)+'">'+(F_.todo?'':'<input type="time" id="ce-hini" aria-label="Hora de inicio" value="'+esc(F_.hIni)+'">')+'</div></div>'+
+    '<div class="fld"><span class="lbl">Termina</span><div class="cal-fh"><input type="date" id="ce-fin" aria-label="Día de fin" value="'+esc(F_.fin)+'">'+(F_.todo?'':'<input type="time" id="ce-hfin" aria-label="Hora de fin" value="'+esc(F_.hFin)+'">')+'</div></div>'+
+    '<button type="button" class="dr" id="ce-rep"><span>Repetir</span><small>'+esc(textoRep(F_.rep,F_.ini))+'</small></button>'+
+    '<div class="fld" role="group" aria-labelledby="ce-cal-l"><span class="lbl" id="ce-cal-l">Calendario</span><div class="opts">'+Object.keys(c).map(id=>
+      '<button type="button" class="opt cc" data-cecal="'+esc(id)+'" aria-pressed="'+(id===F_.cal)+'" style="--c:'+colorCal(c[id].color)+'"><i aria-hidden="true"></i>'+esc(c[id].nombre)+'</button>').join("")+'</div></div>'+
+    '<div class="fld"><label for="ce-notas">Notas <em>(opcional)</em></label><textarea id="ce-notas" maxlength="1000">'+esc(F_.notas)+'</textarea></div>'+
+    '<p class="err" id="ce-err" role="alert" hidden></p>'+
+    '<div class="dlg-b"><button type="button" class="btn btn-line" id="ce-no">Cancelar</button><button type="button" class="btn btn-dark" id="ce-ok">'+(ed?"Guardar":"Añadir")+'</button></div>'+
+    (ed?'<div class="dlg-m"><span class="sp"></span><button type="button" class="mini del'+(CA.borrar?' sure':'')+'" id="ce-del">'+ICON.trash+(CA.borrar?'¿Seguro? Toca otra vez':'Borrar evento')+'</button></div>':'')+
+  '</div>';
+}
+
+/* --- repetición, como en el iPhone: las de siempre y una a medida --- */
+const PRESETS_REP=[["nunca","Nunca"],["dia","Cada día"],["semana","Cada semana"],["2semanas","Cada 2 semanas"],["mes","Cada mes"],["año","Cada año"]];
+function presetDe(r,ini){
+  if(!r)return"nunca";
+  const s0=parseKey(ini);   /* cuándo termina no cuenta: se elige aparte */
+  if(r.cada==="dia"&&r.n===1)return"dia";
+  if(r.cada==="semana"&&(r.n===1||r.n===2)&&r.dias&&r.dias.length===1&&r.dias[0]===wdOf(s0))return r.n===1?"semana":"2semanas";
+  if((r.cada==="mes"||r.cada==="año")&&r.n===1&&r.modo!=="pos")return r.cada;
+  return"";
+}
+function repDePreset(p,ini){
+  const wd=wdOf(parseKey(ini));
+  return p==="nunca"?null:p==="dia"?{cada:"dia",n:1}:p==="semana"?{cada:"semana",n:1,dias:[wd]}:p==="2semanas"?{cada:"semana",n:2,dias:[wd]}:{cada:p,n:1,modo:"dia"};
+}
+function guardaRep(){
+  const r=CA.rep;if(!r)return;
+  const n=$("#cr-n");if(n)r.n=Math.max(1,Math.min(99,Math.round(+n.value)||1));
+  const h=$("#cr-hasta");if(h&&CA.repFin==="hasta")r.hasta=h.value||r.hasta;
+  const v=$("#cr-veces");if(v&&CA.repFin==="veces")r.veces=Math.max(1,Math.min(999,Math.round(+v.value)||1));
+}
+function calRepHTML(){
+  const ini=CA.form.ini,s0=parseKey(ini),pre=CA.repMedida?"":presetDe(CA.rep,ini),r=CA.rep;
+  let o=calCab("Repetir")+'<div class="cal-form"><p class="resumen">'+esc(textoRep(r?limpiarRep(r,ini):null,ini))+'<small>Empieza el '+esc(fmtDay(s0))+'</small></p>'+
+    '<div class="pr-list" role="radiogroup" aria-label="Repetir">'+PRESETS_REP.map(x=>'<button type="button" class="pr" role="radio" data-rpre="'+x[0]+'" aria-checked="'+(pre===x[0])+'"><i></i><span><b>'+x[1]+'</b></span></button>').join("")+
+    '<button type="button" class="pr" role="radio" data-rpre="medida" aria-checked="'+(pre==="")+'"><i></i><span><b>Personalizado</b><small>Cada varios días, semanas, meses o años</small></span></button></div>';
+  if(pre===""&&r){
+    const u={dia:["día","días"],semana:["semana","semanas"],mes:["mes","meses"],año:["año","años"]}[r.cada];
+    o+='<div class="seg seg4" role="group" aria-label="Frecuencia">'+[["dia","Días"],["semana","Semanas"],["mes","Meses"],["año","Años"]].map(x=>'<button type="button" data-rcada="'+x[0]+'" aria-pressed="'+(r.cada===x[0])+'">'+x[1]+'</button>').join("")+'</div>'+
+      '<div class="fld"><label for="cr-n">Cada cuántos '+esc(u[1])+'</label><input type="number" id="cr-n" inputmode="numeric" min="1" max="99" step="1" value="'+(r.n||1)+'"></div>';
+    if(r.cada==="semana")o+='<div class="fld" role="group" aria-label="Qué días"><span class="lbl">Qué días</span><div class="opts cal-dsem">'+DOWL.map((d,i)=>'<button type="button" class="opt" data-rdia="'+i+'" aria-pressed="'+((r.dias||[]).indexOf(i)>=0)+'" aria-label="'+DOWN[i]+'">'+d+'</button>').join("")+'</div></div>';
+    if(r.cada==="mes"||r.cada==="año"){
+      const t0=dt(s0),pos=r.modo==="pos";
+      o+='<div class="pr-list" role="radiogroup" aria-label="Qué día">'+
+        '<button type="button" class="pr" role="radio" data-rmodo="dia" aria-checked="'+!pos+'"><i></i><span><b>'+(r.cada==="mes"?"El día "+t0.d:"El "+t0.d+" de "+MONTHS[t0.m])+'</b></span></button>'+
+        '<button type="button" class="pr" role="radio" data-rmodo="pos" aria-checked="'+pos+'"><i></i><span><b>Un día de la semana</b><small>Por ejemplo, el segundo martes'+(r.cada==="año"?" de "+MONTHS[t0.m]:"")+'</small></span></button></div>';
+      if(pos)o+='<div class="opts">'+[[1,"Primer"],[2,"Segundo"],[3,"Tercer"],[4,"Cuarto"],[-1,"Último"]].map(x=>'<button type="button" class="opt" data-rpos="'+x[0]+'" aria-pressed="'+(r.pos===x[0])+'">'+x[1]+'</button>').join("")+'</div>'+
+        '<div class="opts cal-dsem">'+DOWL.map((d,i)=>'<button type="button" class="opt" data-rdsem="'+i+'" aria-pressed="'+(r.dsem===i)+'" aria-label="'+DOWN[i]+'">'+d+'</button>').join("")+'</div>';
+    }
+  }
+  if(r){
+    o+='<div class="fld" role="group" aria-label="Termina"><span class="lbl">Termina</span><div class="opts">'+[["nunca","Nunca"],["hasta","Un día"],["veces","Tras unas veces"]].map(x=>'<button type="button" class="opt" data-rfin="'+x[0]+'" aria-pressed="'+(CA.repFin===x[0])+'">'+x[1]+'</button>').join("")+'</div>'+
+      (CA.repFin==="hasta"?'<input type="date" id="cr-hasta" aria-label="Último día" value="'+esc(r.hasta||keyOf(s0+30))+'">':'')+
+      (CA.repFin==="veces"?'<input type="number" id="cr-veces" inputmode="numeric" min="1" max="999" aria-label="Cuántas veces" value="'+(r.veces||10)+'">':'')+'</div>';
+  }
+  return o+'<p class="err" id="cr-err" role="alert" hidden></p><div class="dlg-b"><button type="button" class="btn btn-line" id="cr-no">Volver</button><button type="button" class="btn btn-dark" id="cr-ok">Listo</button></div></div>';
+}
+
+/* --- calendarios: nombre, color y si se ven en este dispositivo --- */
+function calCalsHTML(){
+  const c=cals(),oc=calsOcultos();
+  if(CA.calEd){
+    const nuevo=CA.calEd==="nuevo",x=nuevo?{nombre:"",color:CA.calColor||"verde"}:c[CA.calEd];
+    const col=CA.calColor||x.color,n=nuevo?0:Object.keys(S.cal.ev).filter(id=>S.cal.ev[id].cal===CA.calEd).length;
+    return calCab(nuevo?"Nuevo calendario":"Editar calendario")+'<div class="cal-form">'+
+      '<div class="fld"><label for="cc-nom">Nombre</label><input type="text" id="cc-nom" maxlength="40" autocomplete="off" placeholder="Estudios" value="'+esc(CA.calNom!=null?CA.calNom:x.nombre)+'"></div>'+
+      '<div class="fld" role="group" aria-label="Color"><span class="lbl">Color</span><div class="tones">'+COLORES_CAL.map(k=>'<button type="button" class="tn" data-cccol="'+k[0]+'" style="--c:'+colorCal(k[0])+'" aria-label="'+k[1]+'" aria-pressed="'+(k[0]===col)+'"></button>').join("")+'</div></div>'+
+      '<p class="err" id="cc-err" role="alert" hidden></p>'+
+      '<div class="dlg-b"><button type="button" class="btn btn-line" id="cc-no">Volver</button><button type="button" class="btn btn-dark" id="cc-ok">'+(nuevo?"Añadir":"Guardar")+'</button></div>'+
+      (nuevo||Object.keys(c).length<2?'':'<div class="dlg-m"><span class="sp"></span><button type="button" class="mini del'+(CA.calBorrar?' sure':'')+'" id="cc-del">'+ICON.trash+
+        esc(CA.calBorrar?(n===1?"¿Seguro? Se borra su evento":n?"¿Seguro? Se borran sus "+n+" eventos":"¿Seguro? Toca otra vez"):"Borrar calendario")+'</button></div>')+'</div>';
+  }
+  const fila=(id,nombre,col,editable)=>'<div class="cal-cr"><i style="--c:'+col+'" aria-hidden="true"></i><b>'+esc(nombre)+'</b>'+
+    (editable?'<button type="button" class="mini" data-cved="'+esc(id)+'">Editar</button>':'')+
+    '<button type="button" class="switch" data-cvis="'+esc(id)+'" role="switch" aria-checked="'+(oc.indexOf(id)<0)+'" aria-label="Ver '+esc(nombre)+'"></button></div>';
+  return calCab("Calendarios")+'<div class="cal-form"><p class="note">Con el interruptor eliges qué se ve en este dispositivo.</p><div class="cal-crs">'+
+    Object.keys(c).map(id=>fila(id,c[id].nombre,colorCal(c[id].color),true)).join("")+fila("_fechas","Cuenta atrás","var(--ink)",false)+'</div>'+
+    '<button type="button" class="mini" id="cc-nuevo">'+ICON.plus+'Nuevo calendario</button>'+
+    '<div class="dlg-b" style="grid-template-columns:1fr"><button type="button" class="btn btn-dark" id="cc-fin">Listo</button></div></div>';
+}
+
+/* --- ¿a qué repeticiones afecta? («solo este», «este y los siguientes», «todos») --- */
+function calAlcanceHTML(){
+  const a=CA.alcance,txt={este:"Solo este",siguientes:"Este y los siguientes",todos:"Todos"};
+  return calCab(a.accion==="borrar"?"Borrar evento":"Guardar cambios")+'<div class="cal-form"><p class="resumen">Este evento se repite.<small>¿'+(a.accion==="borrar"?"Cuáles quieres borrar":"A cuáles se aplica el cambio")+'?</small></p>'+
+    '<div class="cal-alc">'+a.opciones.map(o=>'<button type="button" class="btn'+(o==="este"?" btn-dark":"")+'" data-alc="'+o+'">'+txt[o]+'</button>').join("")+
+    '<button type="button" class="btn btn-line" id="ca-alc-no">Cancelar</button></div></div>';
+}
+
+function pintarCal(){
+  const d=$("#dlg");if(!d||!CA)return;
+  /* al cambiar de panel se empieza arriba; dentro del mismo, se queda donde estabas */
+  const p=CA.panel,y=p===CA.panelAntes?(d.scrollTop||0):0;CA.panelAntes=p;
+  d.innerHTML=p==="evento"?calFormHTML():p==="rep"?calRepHTML():p==="cals"?calCalsHTML():p==="alcance"?calAlcanceHTML():calVistaHTML();
+  if(p==="evento")enlazaForm();
+  if(!p&&CA.vista==="dia"){const h=$("#ca-horas");if(h&&CA.scrollHoras!=null){h.scrollTop=CA.scrollHoras}else if(h){h.scrollTop=Math.max(0,(CA.cur===S.today?new Date().getHours()-1:8)*PX_H);CA.scrollHoras=h.scrollTop}}
+  d.scrollTop=y;
+}
+function openCalendario(trigger){
+  if(!S.ready||SH)return;
+  CA={vista:lsGet("tracker-habitos:cal-vista")||"mes",cur:S.today,sel:S.today,titulos:lsGet("tracker-habitos:cal-titulos")==="1",panel:null,form:null};
+  if(!VISTAS_CAL.some(v=>v[0]===CA.vista))CA.vista="mes";
+  openSheet("calendario",'<div class="ov" id="ov"><div class="dlg cal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"></div></div>',trigger);
+  pintarCal();
+  /* en el mes, deslizar a un lado pasa de mes */
+  const d=$("#dlg");let x0=null,y0=0;
+  d.addEventListener("pointerdown",e=>{x0=e.target.closest&&e.target.closest("#ca-mes")?e.clientX:null;y0=e.clientY});
+  d.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+    /* el toque que acaba un deslizamiento no elige día (y si no llega, se olvida enseguida) */
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){CA.sinClic=true;setTimeout(()=>{if(CA)CA.sinClic=false},80);paso(dx<0?1:-1)}});
+}
+function paso(dir){
+  const t=dt(CA.cur);
+  if(CA.vista==="mes"){CA.cur=dn(t.y,t.m+dir,1);const h=dt(S.today);CA.sel=h.y===dt(CA.cur).y&&h.m===dt(CA.cur).m?S.today:CA.cur}
+  else if(CA.vista==="semana"){CA.cur+=7*dir;CA.sel=CA.cur}
+  else if(CA.vista==="dia"){CA.cur+=dir;CA.sel=CA.cur;CA.scrollHoras=null}
+  else{CA.cur+=30*dir;CA.sel=CA.cur}
+  pintarCal();
+}
+function abrirEvento(f){CA.form=f;f.orig=camposForm(f);f.repTocada=false;CA.borrar=false;CA.panel="evento";pintarCal();if(!f.eid){const i=$("#ce-tit");if(i)try{i.focus({preventScroll:true})}catch(e){}}}
+function errCal(sel,m){const e=$(sel);if(e){e.textContent=m;e.hidden=!m}}
+
+/* --- guardar y borrar ---
+   En una serie: «solo este» quita ese día de la serie y crea un evento suelto con el cambio; «este y los
+   siguientes» acaba la serie el día antes y empieza otra con el cambio; «todos» cambia la serie entera */
+function eventoDeForm(){
+  const F_=CA.form;
+  return limpiarEvento({titulo:F_.titulo,cal:F_.cal,todo:F_.todo,ini:F_.ini,hIni:F_.hIni,fin:F_.fin,hFin:F_.hFin,lugar:F_.lugar,notas:F_.notas,rep:F_.rep},cals());
+}
+function validaForm(){
+  const F_=CA.form,a=parseKey(F_.ini),b=parseKey(F_.fin);
+  if(isNaN(a)||isNaN(b))return"Pon el día de inicio y el de fin.";
+  if(b<a)return"El evento no puede terminar antes de empezar.";
+  if(!F_.todo&&a===b&&minDe(F_.hFin)<=minDe(F_.hIni))return"La hora de fin tiene que ser después de la de inicio.";
+  return"";
+}
+function hecho(){calListo();touch("cal");CA.panel=null;CA.form=null;CA.alcance=null;render();pintarCal()}
+function guardarEvento(){
+  guardaForm();
+  const m=validaForm();if(m){errCal("#ce-err",m);return}
+  const F_=CA.form;
+  if(F_.eid&&camposForm(F_)===F_.orig){CA.panel=null;CA.form=null;pintarCal();return}   /* sin cambios */
+  const nuevo=eventoDeForm();
+  CA.ultCal=F_.cal;CA.sel=parseKey(F_.ini);if(CA.vista!=="mes")CA.cur=CA.sel;
+  if(!F_.eid){S.cal.ev[idNuevo("e")]=nuevo;hecho();return}
+  const serie=S.cal.ev[F_.eid];
+  if(!serie||!serie.rep){if(serie)nuevo.exc=serie.exc,nuevo.de=serie.de;S.cal.ev[F_.eid]=limpiarEvento(nuevo);hecho();return}
+  const primero=F_.n===parseKey(serie.ini),repCambia=F_.repTocada;
+  const op=repCambia?(primero?["todos"]:["siguientes","todos"]):(primero?["este","todos"]:["este","siguientes","todos"]);
+  if(op.length===1){aplicarCambio("todos",nuevo);return}
+  CA.alcance={accion:"guardar",opciones:op,nuevo:nuevo};CA.panel="alcance";pintarCal();
+}
+function aplicarCambio(alc,nuevo){
+  const F_=CA.form,id=F_.eid,serie=S.cal.ev[id],n=F_.n,s0=parseKey(serie.ini);
+  if(alc==="este"){
+    serie.exc=Array.from(new Set((serie.exc||[]).concat([keyOf(n)]))).sort();
+    nuevo.rep=null;nuevo.de=id;S.cal.ev[idNuevo("e")]=nuevo;
+  }else if(alc==="siguientes"){
+    const antes=iniciosEvento(Object.assign({},serie,{exc:[]}),s0,n-1).filter(x=>x>=s0&&x<n).length;
+    const r=serie.rep,quedan=r.veces?Math.max(1,r.veces-antes):0;
+    if(nuevo.rep&&r.veces&&nuevo.rep.veces===r.veces)nuevo.rep.veces=quedan;
+    nuevo.exc=(serie.exc||[]).filter(k=>parseKey(k)>=n);
+    serie.exc=(serie.exc||[]).filter(k=>parseKey(k)<n);
+    serie.rep=Object.assign({},r,{hasta:keyOf(n-1),veces:r.veces?antes:0});
+    S.cal.ev[idNuevo("e")]=limpiarEvento(nuevo);
+  }else{
+    /* todos: si el día cambió, se mueve la serie entera los mismos días */
+    const delta=parseKey(nuevo.ini)-n,dur=parseKey(nuevo.fin)-parseKey(nuevo.ini),ini=s0+delta;
+    if(nuevo.rep&&nuevo.rep.cada==="semana"&&delta%7&&nuevo.rep.dias&&nuevo.rep.dias.length===1&&nuevo.rep.dias[0]===wdOf(n))nuevo.rep.dias=[wdOf(n+delta)];
+    nuevo.ini=keyOf(ini);nuevo.fin=keyOf(ini+dur);
+    nuevo.exc=delta?(serie.exc||[]).map(k=>keyOf(parseKey(k)+delta)):(serie.exc||[]);
+    if(serie.de)nuevo.de=serie.de;
+    S.cal.ev[id]=limpiarEvento(nuevo);
+  }
+  hecho();
+}
+function borrarEvento(){
+  const F_=CA.form,serie=S.cal.ev[F_.eid];if(!serie)return;
+  if(!serie.rep){if(!CA.borrar){CA.borrar=true;guardaForm();pintarCal();return}delete S.cal.ev[F_.eid];hecho();return}
+  const primero=F_.n===parseKey(serie.ini);
+  CA.alcance={accion:"borrar",opciones:primero?["este","todos"]:["este","siguientes","todos"]};CA.panel="alcance";guardaForm();pintarCal();
+}
+function aplicarBorrado(alc){
+  const F_=CA.form,id=F_.eid,serie=S.cal.ev[id],n=F_.n;
+  if(alc==="este")serie.exc=Array.from(new Set((serie.exc||[]).concat([keyOf(n)]))).sort();
+  else if(alc==="siguientes"){
+    const s0=parseKey(serie.ini),antes=iniciosEvento(Object.assign({},serie,{exc:[]}),s0,n-1).filter(x=>x>=s0&&x<n).length;
+    serie.rep=Object.assign({},serie.rep,{hasta:keyOf(n-1),veces:serie.rep.veces?antes:0});
+    serie.exc=(serie.exc||[]).filter(k=>parseKey(k)<n);
+    Object.keys(S.cal.ev).forEach(k=>{if(S.cal.ev[k].de===id&&parseKey(S.cal.ev[k].ini)>=n)delete S.cal.ev[k]});
+  }else{
+    delete S.cal.ev[id];
+    Object.keys(S.cal.ev).forEach(k=>{if(S.cal.ev[k].de===id)delete S.cal.ev[k]});
+  }
+  hecho();
+}
+
+function calClick(t){
+  if(CA.sinClic){CA.sinClic=false;return}
+  let el;
+  const p=CA.panel;
+  if(!p){
+    if((el=t.closest("[data-cvista]"))){CA.vista=el.dataset.cvista;lsSet("tracker-habitos:cal-vista",CA.vista);CA.cur=CA.sel;CA.scrollHoras=null;pintarCal();return}
+    if(t.closest("#ca-prev")){paso(-1);return}
+    if(t.closest("#ca-next")){paso(1);return}
+    if(t.closest("#ca-hoy")){CA.cur=CA.sel=S.today;CA.scrollHoras=null;pintarCal();return}
+    if(t.closest("#ca-titulos")){CA.titulos=!CA.titulos;lsSet("tracker-habitos:cal-titulos",CA.titulos?"1":"0");pintarCal();return}
+    if((el=t.closest("[data-cdia]"))){const n=+el.dataset.cdia;CA.sel=n;if(dt(n).m!==dt(CA.cur).m)CA.cur=dn(dt(n).y,dt(n).m,1);pintarCal();return}
+    if((el=t.closest("[data-cirdia]"))){CA.cur=CA.sel=+el.dataset.cirdia;CA.vista="dia";CA.scrollHoras=null;pintarCal();return}
+    if((el=t.closest("[data-evfecha]"))){openDates(el.dataset.evfecha);return}
+    if((el=t.closest("[data-ev]"))){const f=formDe(el.dataset.ev,+el.dataset.evn);if(f)abrirEvento(f);return}
+    if((el=t.closest("[data-chora]"))){abrirEvento(nuevoForm(CA.cur,+el.dataset.chora));return}
+    if(t.closest("#ca-nuevo,#ca-nuevo-dia")){abrirEvento(nuevoForm(CA.vista==="mes"||CA.vista==="lista"?CA.sel:CA.cur));return}
+    if(t.closest("#ca-cals")){CA.panel="cals";CA.calEd=null;pintarCal();return}
+    return;
+  }
+  if(p==="evento"){
+    if(t.closest("#ce-todo")){guardaForm();CA.form.todo=!CA.form.todo;pintarCal();return}
+    if((el=t.closest("[data-cecal]"))){guardaForm();CA.form.cal=el.dataset.cecal;pintarCal();return}
+    if(t.closest("#ce-rep")){
+      guardaForm();
+      CA.rep=CA.form.rep?JSON.parse(JSON.stringify(CA.form.rep)):null;
+      CA.repMedida=!!CA.rep&&presetDe(CA.rep,CA.form.ini)==="";
+      CA.repFin=CA.rep&&CA.rep.hasta?"hasta":CA.rep&&CA.rep.veces?"veces":"nunca";
+      CA.panel="rep";pintarCal();return;
+    }
+    if(t.closest("#ce-no")){CA.panel=null;CA.form=null;pintarCal();return}
+    if(t.closest("#ce-ok")){guardarEvento();return}
+    if(t.closest("#ce-del")){borrarEvento();return}
+    return;
+  }
+  if(p==="rep"){
+    const ini=CA.form.ini;
+    guardaRep();
+    if((el=t.closest("[data-rpre]"))){
+      const k=el.dataset.rpre;
+      if(k==="medida"){CA.repMedida=true;if(!CA.rep)CA.rep={cada:"semana",n:1,dias:[wdOf(parseKey(ini))]}}
+      else{const fin={hasta:CA.rep&&CA.rep.hasta||"",veces:CA.rep&&CA.rep.veces||0};CA.repMedida=false;CA.rep=repDePreset(k,ini);if(CA.rep)Object.assign(CA.rep,fin)}
+      pintarCal();return;
+    }
+    const r=CA.rep;if(!r){if(t.closest("#cr-no")){CA.panel="evento";pintarCal()}else if(t.closest("#cr-ok")){if(CA.form.rep)CA.form.repTocada=true;CA.form.rep=null;CA.panel="evento";pintarCal()}return}
+    if((el=t.closest("[data-rcada]"))){r.cada=el.dataset.rcada;if(r.cada==="semana"&&!(r.dias&&r.dias.length))r.dias=[wdOf(parseKey(ini))];if((r.cada==="mes"||r.cada==="año")&&!r.modo)r.modo="dia";pintarCal();return}
+    if((el=t.closest("[data-rdia]"))){const d=+el.dataset.rdia,ds=new Set(r.dias||[]);if(ds.has(d)){if(ds.size>1)ds.delete(d)}else ds.add(d);r.dias=Array.from(ds).sort((a,b)=>a-b);pintarCal();return}
+    if((el=t.closest("[data-rmodo]"))){r.modo=el.dataset.rmodo;if(r.modo==="pos"){const d0=dt(parseKey(ini)).d;if(r.pos==null)r.pos=d0>28?-1:Math.ceil(d0/7);if(r.dsem==null)r.dsem=wdOf(parseKey(ini))}pintarCal();return}
+    if((el=t.closest("[data-rpos]"))){r.pos=+el.dataset.rpos;pintarCal();return}
+    if((el=t.closest("[data-rdsem]"))){r.dsem=+el.dataset.rdsem;pintarCal();return}
+    if((el=t.closest("[data-rfin]"))){CA.repFin=el.dataset.rfin;if(CA.repFin==="nunca"){r.hasta="";r.veces=0}else if(CA.repFin==="hasta"){r.veces=0;if(!r.hasta)r.hasta=keyOf(parseKey(ini)+30)}else{r.hasta="";if(!r.veces)r.veces=10}pintarCal();return}
+    if(t.closest("#cr-no")){CA.panel="evento";pintarCal();return}
+    if(t.closest("#cr-ok")){
+      if(CA.repFin==="hasta"&&parseKey(r.hasta)<parseKey(ini)){errCal("#cr-err","El último día no puede ser antes del primero.");return}
+      const nueva=limpiarRep(r,ini);
+      if(JSON.stringify(nueva)!==JSON.stringify(CA.form.rep?limpiarRep(CA.form.rep,ini):null))CA.form.repTocada=true;
+      CA.form.rep=nueva;CA.panel="evento";pintarCal();return;
+    }
+    return;
+  }
+  if(p==="cals"){
+    if(CA.calEd){
+      if($("#cc-nom"))CA.calNom=$("#cc-nom").value;
+      if((el=t.closest("[data-cccol]"))){CA.calColor=el.dataset.cccol;pintarCal();return}
+      if(t.closest("#cc-no")){CA.calEd=null;pintarCal();return}
+      if(t.closest("#cc-ok")){
+        const nom=(CA.calNom||"").trim().slice(0,40);
+        if(!nom){errCal("#cc-err","Ponle un nombre.");return}
+        calListo();
+        const id=CA.calEd==="nuevo"?idNuevo("c"):CA.calEd,antes=S.cal.cals[id]||{};
+        S.cal.cals[id]={nombre:nom,color:CA.calColor||antes.color||"verde"};
+        touch("cal");CA.calEd=null;render();pintarCal();return;
+      }
+      if(t.closest("#cc-del")){
+        if(!CA.calBorrar){CA.calBorrar=true;pintarCal();return}
+        calListo();
+        const id=CA.calEd;delete S.cal.cals[id];
+        Object.keys(S.cal.ev).forEach(k=>{if(S.cal.ev[k].cal===id)delete S.cal.ev[k]});
+        touch("cal");CA.calEd=null;render();pintarCal();return;
+      }
+      return;
+    }
+    if((el=t.closest("[data-cved]"))){CA.calEd=el.dataset.cved;CA.calColor=null;CA.calNom=null;CA.calBorrar=false;pintarCal();return}
+    if(t.closest("#cc-nuevo")){CA.calEd="nuevo";CA.calColor=null;CA.calNom="";CA.calBorrar=false;pintarCal();return}
+    if((el=t.closest("[data-cvis]"))){
+      const id=el.dataset.cvis,oc=calsOcultos(),i=oc.indexOf(id);
+      if(i>=0)oc.splice(i,1);else oc.push(id);
+      lsSet(LS_CAL_OCULTOS,JSON.stringify(oc));render();pintarCal();return;
+    }
+    if(t.closest("#cc-fin")){CA.panel=null;pintarCal();return}
+    return;
+  }
+  if(p==="alcance"){
+    if((el=t.closest("[data-alc]"))){const a=CA.alcance;if(a.accion==="borrar")aplicarBorrado(el.dataset.alc);else aplicarCambio(el.dataset.alc,a.nuevo);return}
+    if(t.closest("#ca-alc-no")){CA.panel="evento";CA.alcance=null;pintarCal();return}
+  }
+}
 /* ===== sesiones de foco ===== */
 const DURS=[15,25,45,60,90],DUR_MAX=300;
 const durOk=v=>Number.isInteger(v)&&v>=1&&v<=DUR_MAX;
@@ -2661,7 +3357,7 @@ const ANDROID=!!(window.Android&&typeof window.Android.guardarCopia==="function"
 let CP=null;
 function datosCopia(){
   return{app:"habitos",formato:1,exportado:new Date().toISOString(),
-    habits:habitosParaGuardar(S.habits),logs:S.logs,mins:S.mins,sesiones:S.ses,dates:S.dates,diario:S.diario};
+    habits:habitosParaGuardar(S.habits),logs:S.logs,mins:S.mins,sesiones:S.ses,calendario:S.cal,dates:S.dates,diario:S.diario};
 }
 function cuenta(d){
   let dias=0,min=0;const ids={};
@@ -2669,12 +3365,13 @@ function cuenta(d){
   Object.keys(d.logs||{}).forEach(hid=>{if(!ids[hid])return;const o=d.logs[hid];Object.keys(o).forEach(y=>{const s=o[y];for(let i=0;i<s.length;i++)if(s.charCodeAt(i)===49)dias++})});
   Object.keys(d.mins||{}).forEach(hid=>{if(!ids[hid])return;const o=d.mins[hid];Object.keys(o).forEach(y=>{const r=o[y];Object.keys(r).forEach(i=>{min+=+r[i]||0})})});
   Object.keys(d.sesiones||{}).forEach(hid=>{if(!ids[hid])return;const o=d.sesiones[hid];Object.keys(o).forEach(id=>{min+=+o[id].min||0})});
-  return{habitos:d.habits.length,dias:dias,min:min,fechas:(d.dates||[]).length,diario:Object.keys(d.diario||{}).length};
+  return{habitos:d.habits.length,dias:dias,min:min,fechas:(d.dates||[]).length,diario:Object.keys(d.diario||{}).length,eventos:Object.keys((d.calendario&&d.calendario.ev)||{}).length};
 }
 function textoCuenta(c){
   return c.habitos+(c.habitos===1?" hábito":" hábitos")+" · "+c.dias+(c.dias===1?" día marcado":" días marcados")+
     (c.min?" · "+fmtMin(c.min)+" de foco":"")+" · "+c.fechas+(c.fechas===1?" fecha":" fechas")+
-    (c.diario?" · "+c.diario+(c.diario===1?" entrada de diario":" entradas de diario"):"");
+    (c.diario?" · "+c.diario+(c.diario===1?" entrada de diario":" entradas de diario"):"")+
+    (c.eventos?" · "+c.eventos+(c.eventos===1?" evento":" eventos"):"");
 }
 /* lee y valida una copia; nunca confía en lo que venga dentro */
 function leerCopia(txt){
@@ -2695,13 +3392,14 @@ function leerCopia(txt){
   });
   const f=new Date(o.exportado);
   /* las copias antiguas no traen diario (diario: null): al importarlas, el diario de ahora se queda como está */
-  /* tampoco traen sesiones (sesiones: null): las de ahora se quedan como están */
-  return{copia:{habits:habits,logs:logs,mins:mins,sesiones:leerSesiones(o.sesiones,ids),dates:cleanDates(o.dates)||[],diario:leerDiario(o.diario,true)},fecha:isNaN(f)?null:f};
+  /* tampoco traen sesiones ni calendario (null): los de ahora se quedan como están */
+  return{copia:{habits:habits,logs:logs,mins:mins,sesiones:leerSesiones(o.sesiones,ids),calendario:leerCalendario(o.calendario),dates:cleanDates(o.dates)||[],diario:leerDiario(o.diario,true)},fecha:isNaN(f)?null:f};
 }
-/* sustituye todos los datos por los de la copia (una copia sin diario o sin sesiones no toca los de ahora) */
+/* sustituye todos los datos por los de la copia (una copia sin diario, sesiones o calendario no toca los de ahora) */
 function aplicarCopia(c){
   if(c.diario){S.diario=c.diario;DIARIO.sucio=true}
   if(c.sesiones)S.ses=c.sesiones;
+  if(c.calendario)S.cal=c.calendario;
   S.habits=c.habits;S.logs=c.logs;S.mins=c.mins;S.dates=c.dates;
   migrateTones();
   touch("habits");
@@ -2734,7 +3432,7 @@ function exportHTML(){
   return'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
     '<div class="dlg-h"><h2 id="dlg-t">Exportar copia</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
     '<div style="display:grid;gap:16px">'+
-      '<p class="resumen">'+esc(textoCuenta(cuenta(datosCopia())))+'<small>Hábitos, días marcados, sesiones de foco, fechas y diario</small></p>'+
+      '<p class="resumen">'+esc(textoCuenta(cuenta(datosCopia())))+'<small>Hábitos, días marcados, sesiones de foco, fechas, diario y calendario</small></p>'+
       '<p class="note">'+esc(nota)+'</p>'+
       '<div class="dlg-b"><button type="button" class="btn btn-line" id="exp-copy">Copiar texto</button><button type="button" class="btn btn-dark" id="exp-file">Descargar archivo</button></div>'+
       '<p class="ok" id="exp-ok" role="status"></p>'+
@@ -3399,15 +4097,20 @@ function statsClick(t){
    este dispositivo y GitHub: lo que solo cambió en un lado se aplica en los dos (también los borrados);
    si lo mismo cambió en los dos, gana este dispositivo. El archivo del Gist es una copia de seguridad normal. */
 const LS_SYNC="tracker-habitos:sync";
-const SYNC_FILE="habitos-sync.json",SYNC_DIARIO="habitos-diario.json",SYNC_SES="habitos-sesiones.json",SYNC_DESC="Hábitos · sincronización entre dispositivos (no lo borres)";
+const SYNC_FILE="habitos-sync.json",SYNC_DIARIO="habitos-diario.json",SYNC_SES="habitos-sesiones.json",SYNC_CAL="habitos-calendario.json",SYNC_DESC="Hábitos · sincronización entre dispositivos (no lo borres)";
 const SYNC_API=(location.hash==="#test"&&lsGet("__api"))||"https://api.github.com";
 const SY={busy:false,again:false,t:null,eleccion:null,off:false,cambios:true};
 const syncCfg=()=>{const c=readJSON(LS_SYNC);return c&&c.token&&c.gist?c:null};
 const syncGuarda=c=>lsSet(LS_SYNC,JSON.stringify(c));
 const firma=m=>JSON.stringify(Object.keys(m).sort().map(k=>[k,m[k]]));
 const esDiario=k=>k.charCodeAt(0)===106&&k.charCodeAt(1)===58;   /* "j:" */
-/* cada clave va en un archivo del Gist: «j» el diario, «s» las sesiones, «d» todo lo demás (habitos-sync.json) */
-const grupoDe=k=>esDiario(k)?"j":k.charCodeAt(0)===115&&k.charCodeAt(1)===58?"s":"d";   /* "s:" */
+/* cada clave va en un archivo del Gist: «j» el diario, «s» las sesiones, «k» el calendario («c:» calendarios y
+   «e:» eventos), «d» todo lo demás (habitos-sync.json) */
+const grupoDe=k=>{
+  if(k.charCodeAt(1)!==58)return"d";
+  const c=k.charCodeAt(0);
+  return c===106?"j":c===115?"s":c===99||c===101?"k":"d";   /* j: s: c: e: */
+};
 const soloGrupo=(m,g)=>{const o={};Object.keys(m).forEach(k=>{if(grupoDe(k)===g)o[k]=m[k]});return o};
 /* huella corta de un texto: la base guardada lleva la huella de cada entrada del diario, no la entrada
    entera, para no ocupar dos veces el espacio de las imágenes en este dispositivo */
@@ -3429,17 +4132,22 @@ function aplanar(d){
   (d.dates||[]).forEach(x=>{m["d:"+x.id]=JSON.stringify({id:x.id,name:x.name,date:x.date,rep:!!x.rep})});
   Object.keys(d.diario||{}).forEach(k=>{if(d.diario[k])m["j:"+k]=d.diario[k]});
   Object.keys(d.ses||{}).forEach(hid=>{const o=d.ses[hid];Object.keys(o).forEach(id=>{const x=o[id];m["s:"+hid+":"+id]=JSON.stringify({dia:x.dia,hora:x.hora,min:x.min,titulo:x.titulo,desc:x.desc})})});
+  const cal=d.cal||{};
+  Object.keys(cal.cals||{}).forEach(id=>{const c=cal.cals[id];m["c:"+id]=JSON.stringify({nombre:c.nombre,color:c.color})});
+  Object.keys(cal.ev||{}).forEach(id=>{m["e:"+id]=JSON.stringify(limpiarEvento(cal.ev[id]))});
   return m;
 }
 function desaplanar(m){
-  const hs={},logs={},mins={},dates=[],diario={},ses={};
+  const hs={},logs={},mins={},dates=[],diario={},ses={},cal={cals:{},ev:{}};
   const parte=k=>{const a=k.lastIndexOf(":"),b=k.lastIndexOf(":",a-1);return{hid:k.slice(2,b),y:+k.slice(b+1,a),i:+k.slice(a+1)}};
   Object.keys(m).forEach(k=>{
     const t=k.slice(0,2);
     if(t==="h:"){try{const h=cleanHabit(JSON.parse(m[k]));if(h)hs[h.id]=h}catch(e){}}
     else if(t==="d:"){try{const d=cleanDate(JSON.parse(m[k]));if(d)dates.push(d)}catch(e){}}
     else if(t==="j:"){const dia=k.slice(2);if(claveDia(dia)&&typeof m[k]==="string"&&m[k])diario[dia]=m[k]}
+    else if(t==="c:"||t==="e:"){const id=k.slice(2);if(ID_OK.test(id))try{(t==="c:"?cal.cals:cal.ev)[id]=JSON.parse(m[k])}catch(e){}}
   });
+  const calOk=leerCalendario(cal)||{cals:{},ev:{}};
   /* sesiones: solo las de hábitos que existen */
   Object.keys(m).forEach(k=>{
     if(k.slice(0,2)!=="s:")return;
@@ -3464,7 +4172,7 @@ function desaplanar(m){
   (Array.isArray(orden)?orden:[]).forEach(id=>{if(hs[id]&&habits.indexOf(hs[id])<0)habits.push(hs[id])});
   Object.keys(hs).forEach(id=>{if(habits.indexOf(hs[id])<0)habits.push(hs[id])});
   dates.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
-  return{habits:habits,logs:logs,mins:mins,ses:ses,dates:dates,diario:diario};
+  return{habits:habits,logs:logs,mins:mins,ses:ses,cal:calOk,dates:dates,diario:diario};
 }
 /* fusión a tres bandas: base (última sincronizada), local y remoto.
    En la base, las entradas del diario pueden ser solo su huella (ver compactar) */
@@ -3488,11 +4196,12 @@ function aplicarDatos(d,conEjemplos){
       ej.forEach(h=>{if(S.logs[h.id])d.logs[h.id]=S.logs[h.id];if(S.mins[h.id])d.mins[h.id]=S.mins[h.id];if(S.ses[h.id])d.ses[h.id]=S.ses[h.id]});
     }
   }
-  S.habits=d.habits;S.logs=d.logs;S.mins=d.mins;S.ses=d.ses||{};S.dates=d.dates;
+  S.habits=d.habits;S.logs=d.logs;S.mins=d.mins;S.ses=d.ses||{};S.cal=d.cal||{cals:{},ev:{}};S.dates=d.dates;
   if(d.diario){S.diario=d.diario;DIARIO.sucio=true}
   migrateTones();saveLocal();guardarDiarioLocal();render();renderNext();refrescarDiario();
   if(SH&&SH.kind==="ajustes"&&!SY.eleccion)repintarAjustes();
   if(SH&&SH.kind==="sesiones")pintarSesiones();
+  if(SH&&SH.kind==="calendario")pintarCal();
 }
 
 /* --- GitHub: solo se usan los endpoints de Gists --- */
@@ -3549,9 +4258,9 @@ async function gistLeer(c){
   const sinCambios=res.status===304;
   if(!sinCambios){GC.gist=c.gist;GC.etag=res.etag;GC.g=res.datos}
   const fs=(GC.g&&GC.g.files)||{},usados={};
-  const txt=await gistContenido(fs[SYNC_FILE],usados),txtD=await gistContenido(fs[SYNC_DIARIO],usados),txtS=await gistContenido(fs[SYNC_SES],usados);
+  const txt=await gistContenido(fs[SYNC_FILE],usados),txtD=await gistContenido(fs[SYNC_DIARIO],usados),txtS=await gistContenido(fs[SYNC_SES],usados),txtC=await gistContenido(fs[SYNC_CAL],usados);
   GC.raw=usados;
-  const R={datos:null,diario:null,ses:null,estDatos:"falta",estDiario:"falta",estSes:"falta",sinCambios:sinCambios};
+  const R={datos:null,diario:null,ses:null,cal:null,estDatos:"falta",estDiario:"falta",estSes:"falta",estCal:"falta",sinCambios:sinCambios};
   if(txt!=null){
     const r=leerCopia(txt);
     if(r.copia){R.datos=r.copia;R.estDatos="ok"}
@@ -3569,23 +4278,30 @@ async function gistLeer(c){
     else if(!o||o.app!=="habitos-sesiones"||!o.sesiones||typeof o.sesiones!=="object"||Array.isArray(o.sesiones))R.estSes="dañado";
     else{R.ses=leerSesiones(o.sesiones)||{};R.estSes="ok"}
   }
+  if(txtC!=null){
+    let o=null;try{o=JSON.parse(txtC)}catch(e){}
+    if(o&&o.app==="habitos-calendario"&&+o.formato>1)R.estCal="nueva";
+    else if(!o||o.app!=="habitos-calendario"||!o.calendario||typeof o.calendario!=="object"||Array.isArray(o.calendario))R.estCal="dañado";
+    else{R.cal=leerCalendario(o.calendario)||{cals:{},ev:{}};R.estCal="ok"}
+  }
   return R;
 }
 /* lo que se sincroniza: todo menos los hábitos de ejemplo, que son de cada dispositivo */
 function sinEjemplos(d){
   const ej={};(d.habits||[]).forEach(h=>{if(h.sample)ej[h.id]=1});
   const quita=o=>{const r={};Object.keys(o||{}).forEach(k=>{if(!ej[k])r[k]=o[k]});return r};
-  return{habits:(d.habits||[]).filter(h=>!h.sample),logs:quita(d.logs),mins:quita(d.mins),ses:quita(d.ses),dates:d.dates||[],diario:d.diario||{}};
+  return{habits:(d.habits||[]).filter(h=>!h.sample),logs:quita(d.logs),mins:quita(d.mins),ses:quita(d.ses),cal:d.cal||{cals:{},ev:{}},dates:d.dates||[],diario:d.diario||{}};
 }
 const estadoSync=()=>sinEjemplos(S);
 /* lo que hay en GitHub, como pares clave → valor. Si a GitHub le falta un archivo, se toma lo de este
    dispositivo (y luego se vuelve a crear con ello); si no se puede leer, no se sincroniza */
 function remotoPlano(R,L){
-  if(R.estDatos==="nueva"||R.estDiario==="nueva"||R.estSes==="nueva")throw ErrSync("nueva");
+  if(R.estDatos==="nueva"||R.estDiario==="nueva"||R.estSes==="nueva"||R.estCal==="nueva")throw ErrSync("nueva");
   if(R.estDatos==="dañado")throw ErrSync("datos");
   if(R.estDiario==="dañado")throw ErrSync("diario");
   if(R.estSes==="dañado")throw ErrSync("sesiones");
-  const m=R.datos?soloGrupo(aplanar(Object.assign(sinEjemplos(R.datos),{diario:{},ses:{}})),"d"):soloGrupo(L,"d");
+  if(R.estCal==="dañado")throw ErrSync("calendario");
+  const m=R.datos?soloGrupo(aplanar(Object.assign(sinEjemplos(R.datos),{diario:{},ses:{},cal:{}})),"d"):soloGrupo(L,"d");
   if(R.diario)Object.assign(m,soloGrupo(aplanar({habits:[],diario:R.diario}),"j"));else Object.assign(m,soloGrupo(L,"j"));
   if(R.ses){
     /* las sesiones de hábitos de ejemplo no cuentan (sinEjemplos las quita de lo de aquí) */
@@ -3593,15 +4309,18 @@ function remotoPlano(R,L){
     const q={};Object.keys(R.ses).forEach(hid=>{if(!ej[hid])q[hid]=R.ses[hid]});
     Object.assign(m,soloGrupo(aplanar({habits:[],ses:q}),"s"));
   }else Object.assign(m,soloGrupo(L,"s"));
+  if(R.cal)Object.assign(m,soloGrupo(aplanar({habits:[],cal:R.cal}),"k"));else Object.assign(m,soloGrupo(L,"k"));
   return m;
 }
-async function gistEscribir(c,d,datos,diario,sesiones){
+async function gistEscribir(c,d,datos,diario,sesiones,calendario){
   const files={},ahora=new Date().toISOString();
   if(datos)files[SYNC_FILE]={content:JSON.stringify({app:"habitos",formato:1,exportado:ahora,
     habits:habitosParaGuardar(d.habits),logs:d.logs,mins:d.mins,dates:d.dates})};
   if(diario)files[SYNC_DIARIO]={content:JSON.stringify({app:"habitos-diario",formato:1,exportado:ahora,diario:d.diario||{}})};
   /* las sesiones van en su propio archivo: una versión antigua de la app, que no las conoce, no puede borrarlas */
   if(sesiones)files[SYNC_SES]={content:JSON.stringify({app:"habitos-sesiones",formato:1,exportado:ahora,sesiones:d.ses||{}})};
+  /* el calendario, también aparte, por lo mismo */
+  if(calendario)files[SYNC_CAL]={content:JSON.stringify({app:"habitos-calendario",formato:1,exportado:ahora,calendario:d.cal||{cals:{},ev:{}}})};
   const res=await ghResp(c.token,"/gists/"+encodeURIComponent(c.gist),"PATCH",{files:files});
   /* la respuesta ya es el Gist nuevo: así la siguiente lectura puede contestar «sin cambios» */
   if(res.datos&&res.datos.files&&res.etag){GC.gist=c.gist;GC.etag=res.etag;GC.g=res.datos}else olvidarGist();
@@ -3639,11 +4358,12 @@ async function sincronizar(){
     const B=c.base?JSON.parse(c.base):{};
     const M=fusionar(B,L,RM),fm=firma(M);
     if(fm!==firma(L))aplicarDatos(desaplanar(M));
-    const mD=soloGrupo(M,"j"),mS=soloGrupo(M,"s");
+    const mD=soloGrupo(M,"j"),mS=soloGrupo(M,"s"),mK=soloGrupo(M,"k");
     const datos=R.estDatos!=="ok"||firma(soloGrupo(M,"d"))!==firma(soloGrupo(RM,"d"));
     const diario=firma(mD)!==firma(soloGrupo(RM,"j"))||(R.estDiario!=="ok"&&Object.keys(mD).length>0);
     const sesiones=firma(mS)!==firma(soloGrupo(RM,"s"))||(R.estSes!=="ok"&&Object.keys(mS).length>0);
-    if(datos||diario||sesiones)await gistEscribir(c,desaplanar(M),datos,diario,sesiones);
+    const calendario=firma(mK)!==firma(soloGrupo(RM,"k"))||(R.estCal!=="ok"&&Object.keys(mK).length>0);
+    if(datos||diario||sesiones||calendario)await gistEscribir(c,desaplanar(M),datos,diario,sesiones,calendario);
     const c2=syncCfg();
     if(c2&&c2.gist===c.gist){c2.base=JSON.stringify(compactar(M));c2.last=Date.now();c2.err="";syncGuarda(c2)}
     setStatus(SY.cambios?"pend":"synced");
@@ -3671,6 +4391,7 @@ function textoErrSync(t){
     datos:"El archivo de tus datos en GitHub está dañado: no sincronizo para no perder nada.",
     diario:"El diario guardado en GitHub está dañado: no sincronizo para no perder nada.",
     sesiones:"Las sesiones de foco guardadas en GitHub están dañadas: no sincronizo para no perder nada.",
+    calendario:"El calendario guardado en GitHub está dañado: no sincronizo para no perder nada.",
     limite:"GitHub pide esperar un poco. Se intentará de nuevo solo.",
     github:"GitHub no responde ahora mismo. Se intentará de nuevo solo.",
     red:"No hay conexión con GitHub. Se intentará de nuevo solo."}[t]||"No se pudo sincronizar.";
@@ -3808,6 +4529,7 @@ document.addEventListener("click",e=>{
   if((el=t.closest("[data-date]"))){openDates(el.dataset.date,el);return}
   if((el=t.closest("[data-date-add]"))){openDates(null,el);return}
   if((el=t.closest("[data-diario]"))){openDiario(el);return}
+  if((el=t.closest("[data-calendario]"))){openCalendario(el);return}
   if((el=t.closest("[data-edit]"))){openHabit(el.dataset.edit,el);return}
   if((el=t.closest(".yr-grid"))){yearClick(e,el);return}
   if((el=t.closest("#add,[data-add]"))){openHabit(null,el);return}
@@ -3861,7 +4583,7 @@ window.addEventListener("pagehide",()=>{BG.doc=true;segundoPlano();if(DI)guardar
   const v=lsGet(LS_VIEW);if(v==="week"||v==="month"||v==="year")V.view=v;
   $("#add").setAttribute("inert","");
   applyTheme();applyPaleta();renderIntro();renderHello();setStatus("load");render();syncSoundUI();
-  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,PALETAS:PALETAS,paleta:()=>PALETA,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia},sync:{aplanar:aplanar,desaplanar:desaplanar,fusionar:fusionar,firma:firma,cfg:syncCfg,sincronizar:sincronizar,compactar:compactar,huella:huella,sinEjemplos:sinEjemplos,olvidar:olvidarGist,estado:()=>({cambios:SY.cambios,etag:GC.etag})},sesiones:{de:sesionesDe,abrir:abrirSesiones,leer:leerSesiones,nueva:nuevaSesion},diario:{limpiar:limpiarHTML,vacio:diaVacio,leer:leerDiario,reducir:reducirImagen,uso:()=>DIARIO,medir:medirEspacio,LS:LS_DIARIO}};
+  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,PALETAS:PALETAS,paleta:()=>PALETA,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia},sync:{aplanar:aplanar,desaplanar:desaplanar,fusionar:fusionar,firma:firma,cfg:syncCfg,sincronizar:sincronizar,compactar:compactar,huella:huella,sinEjemplos:sinEjemplos,olvidar:olvidarGist,estado:()=>({cambios:SY.cambios,etag:GC.etag})},sesiones:{de:sesionesDe,abrir:abrirSesiones,leer:leerSesiones,nueva:nuevaSesion},calendario:{inicios:iniciosEvento,instancias:instancias,textoRep:textoRep,leer:leerCalendario,limpiar:limpiarEvento,abrir:openCalendario,estado:()=>CA},diario:{limpiar:limpiarHTML,vacio:diaVacio,leer:leerDiario,reducir:reducirImagen,uso:()=>DIARIO,medir:medirEspacio,LS:LS_DIARIO}};
   cargarDatos();
   S.ready=true;
   medirEspacio();
