@@ -352,6 +352,32 @@ body[data-stage=intro] .fmini{display:none!important}
 .pasos a,.aj-s .note a{color:var(--ink)}
 a.mini{text-decoration:none;color:var(--ink)}
 
+/* ===== diario ===== */
+.dt.dia-btn{position:relative;display:flex;gap:8px;align-items:center;padding:0 18px}
+.dt.dia-btn span{font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.dia-hoy{position:absolute;top:9px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.dia{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.dia .fld,.dia .dl{grid-template-columns:minmax(0,1fr)}
+.dia .note,.dia .err{margin:0}
+.dia-nav{display:flex;align-items:center;gap:8px}
+.dia-nav .lab{flex:1;min-width:0;margin:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dia-bar{display:flex;align-items:center;gap:6px}
+.dia-bar .sp{flex:1}
+.dia-b{flex:none;width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:0;font:700 17px/1 var(--sans);cursor:pointer}
+.dia-b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dia-b i{font-family:Georgia,serif}
+.dia-txt{min-height:220px;max-height:52vh;max-height:52dvh;overflow:auto;padding:14px 16px;border:1px solid var(--line);border-radius:20px;font:400 16px/1.5 var(--sans);color:var(--ink);background:var(--bg);outline:0;-webkit-user-select:text;user-select:text;overflow-wrap:anywhere;cursor:text}
+.dia-txt:focus{border-color:var(--ink)}
+.dia-txt:empty::before{content:attr(data-ph);color:var(--ink3);pointer-events:none}
+.dia-txt img{display:block;max-width:100%;height:auto;margin:8px 0;border-radius:12px;border:1px solid var(--line)}
+.dia-txt img.sel{outline:2.5px solid var(--ink);outline-offset:2px}
+.dia-txt ul,.dia-txt ol{margin:4px 0;padding-left:24px}
+.dia-txt p{margin:0 0 6px}
+.dia-quitar{display:flex;justify-content:flex-end}
+.note.aviso{color:var(--ink);padding:10px 12px;border:1px dashed var(--ink);border-radius:14px}
+.dia-lienzo{display:block;width:100%;border:1px solid var(--line);border-radius:16px;background:#fff;touch-action:none;cursor:crosshair}
+.dia .tones{padding:4px 6px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1408,7 +1434,7 @@ const todayN=()=>{const t=new Date();return dn(t.getFullYear(),t.getMonth(),t.ge
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ===== estado ===== */
-const S={habits:[],logs:{},mins:{},dates:[],ready:false,today:todayN(),needsFull:false};
+const S={habits:[],logs:{},mins:{},dates:[],diario:{},ready:false,today:todayN(),needsFull:false};
 const V={view:"week",cur:S.today};
 const STORE={mode:"local",col:null};
 const LS_KEY="tracker-habitos:v1",LS_VIEW="tracker-habitos:vista",LS_PREFS="tracker-habitos:sonido",LS_FOCUS="tracker-habitos:foco",LS_FDUR="tracker-habitos:foco-dur";
@@ -1557,7 +1583,15 @@ const ICON={
   x:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   up:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
   down:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
-  trash:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
+  trash:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
+  libro:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3.5h11.5a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6zM9.5 3.5v17M13 8.5h3M13 12h3"/></svg>',
+  lapiz:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 19.5l1-4.5L15.8 4.7a2.1 2.1 0 0 1 3 3L8.5 18zM13.8 6.7l3 3"/></svg>',
+  imagen:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-5-5L6.5 19"/></svg>',
+  lista:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9.5 7h10M9.5 12h10M9.5 17h10"/><circle cx="5" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="5" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  listan:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 7h10M10 12h10M10 17h10M4 5.5l1.5-1v5M3.8 13.8a1.4 1.4 0 0 1 2.6.7c0 1-2.6 2-2.6 3.3h2.8"/></svg>',
+  izq:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  der:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  atras:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>'
 };
 
 /* ===== entrada: reloj de puntos y frase del día ===== */
@@ -1722,7 +1756,7 @@ function renderStrip(){
 }
 function renderNotice(){
   const has=S.ready&&S.habits.some(h=>h.sample);
-  $("#notice").innerHTML=(has?'<div class="notice"><p>Hábitos de ejemplo para que veas cómo funciona.</p><button type="button" class="btn-sm" id="clear-sample">Quitar</button></div>':"")+avisoArchivado()+avisoImportado()+avisoCopia();
+  $("#notice").innerHTML=(has?'<div class="notice"><p>Hábitos de ejemplo para que veas cómo funciona.</p><button type="button" class="btn-sm" id="clear-sample">Quitar</button></div>':"")+avisoArchivado()+avisoImportado()+avisoCopia()+avisoEspacio();
 }
 function renderList(){
   const L=$("#list");
@@ -1860,6 +1894,7 @@ function openSheet(kind,html,trigger){
 }
 function closeSheet(viaPop){
   if(!SH)return;
+  if(SH.kind==="diario")cerrarDiario();
   const root=$("#modal-root"),t=SH.trigger;
   root.innerHTML="";root.onclick=null;root.onkeydown=null;
   document.documentElement.style.overflow="";
@@ -1871,7 +1906,7 @@ function closeSheet(viaPop){
 function trapTab(e){
   if(e.key!=="Tab")return;
   const dlg=$("#dlg");if(!dlg)return;
-  const f=$$("button:not([disabled]),input:not([disabled])",dlg).filter(el=>el.offsetParent!==null);
+  const f=$$("button:not([disabled]),input:not([disabled]),[contenteditable=true]",dlg).filter(el=>el.offsetParent!==null);
   if(!f.length)return;
   const first=f[0],last=f[f.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
@@ -1888,6 +1923,7 @@ function onSheetClick(e){
   else if(SH.kind==="stats")statsClick(t);
   else if(SH.kind==="exportar"||SH.kind==="importar")copiaClick(t);
   else if(SH.kind==="fsetup")fsetupClick(t);
+  else if(SH.kind==="diario")diarioClick(t);
 }
 
 /* ===== hoja de hábito ===== */
@@ -2070,6 +2106,7 @@ function seedDates(){S.dates=DEF_DATES.map((d,i)=>({id:"f"+(i+1),name:d[0],date:
 function serializeDoc(id,D){
   if(id==="habits")return{v:1,habits:D.habits.map(h=>{const o={id:h.id,name:h.name,goal:h.goal||"",color:h.color,created:h.created,target:h.target||7,mins:h.mins||0};if(h.sample)o.sample=true;if(h.archived)o.archived=h.archived;return o})};
   if(id==="dates")return{v:1,items:(D.dates||[]).map(d=>({id:d.id,name:d.name,date:d.date,rep:!!d.rep}))};
+  if(id.indexOf("diario-")===0){const h=(D.diario||{})[id.slice(7)];return h?{v:1,html:h}:{}}
   const y=id.slice(5),o={};
   if(id.indexOf("mins-")===0){D.habits.forEach(h=>{const c=cleanMins(((D.mins||{})[h.id]||{})[y]);if(Object.keys(c).length)o[h.id]=c});return o}
   D.habits.forEach(h=>{const s=((D.logs[h.id]||{})[y]||"").replace(/0+$/,"");if(s)o[h.id]=s});
@@ -2083,11 +2120,12 @@ function canon(D){
   return JSON.stringify(ids.map(id=>serializeDoc(id,D)));
 }
 function parseSnap(snap){
-  let hab=null,dates=null;const ylogs={},ymins={};
+  let hab=null,dates=null;const ylogs={},ymins={},diario={};
   snap.docs.forEach(d=>{
     if(!d.exists)return;
     const data=d.data()||{};
     if(d.id==="habits")hab=data;
+    else if(d.id.indexOf("diario-")===0){const k=d.id.slice(7);if(claveDia(k)&&typeof data.html==="string"&&data.html&&data.html.length<=DIA_ENTRADA_MAX)diario[k]=data.html}
     else if(d.id==="dates")dates=data;
     else if(d.id.indexOf("logs-")===0){const y=parseInt(d.id.slice(5),10);if(y>1900&&y<2200)ylogs[y]=data}
     else if(d.id.indexOf("mins-")===0){const y=parseInt(d.id.slice(5),10);if(y>1900&&y<2200)ymins[y]=data}
@@ -2102,7 +2140,7 @@ function parseSnap(snap){
     const c=cleanMins(ymins[y][hid]);
     if(Object.keys(c).length)(mins[hid]||(mins[hid]={}))[y]=c;
   }));
-  return{habits:habits,logs:logs,mins:mins,dates:dates?cleanDates(dates.items):null};
+  return{habits:habits,logs:logs,mins:mins,dates:dates?cleanDates(dates.items):null,diario:diario};
 }
 function saveLocal(){return lsSet(LS_KEY,JSON.stringify({v:1,habits:S.habits,logs:S.logs,mins:S.mins,dates:S.dates}))}
 function loadLocal(){
@@ -2127,17 +2165,19 @@ function loadLocal(){
 }
 const STATUS={saved:"Guardado",saving:"Guardando…",error:"Reintentando…",local:WV?"Guardado en el móvil":"Solo en este navegador",nolocal:"No se puede guardar aquí",load:"Cargando…",
   pend:"Cambios sin sincronizar",sync:"Sincronizando…",synced:"Sincronizado",syncoff:"Sin conexión · se sincroniza luego",
-  synctoken:"Revisa el token en Ajustes",syncnogist:"Revisa la sincronización en Ajustes"};
+  synctoken:"Revisa el token en Ajustes",syncnogist:"Revisa la sincronización en Ajustes",diarionook:"Diario sin guardar · ábrelo para ver por qué"};
 function setStatus(k){
   const el=$("#status");el.dataset.k=k;el.textContent=STATUS[k]||"";
   $("#sdot").classList.toggle("busy",k==="saving"||k==="error"||k==="load"||k==="sync");
 }
 const dirty=new Set(),W={busy:false,again:false,fail:0};let timer=null;
+const FATAL=["invalid_argument","revoked","not_granted","quota_exceeded","capability_disabled","capability_removed"];
 function allYears(){const ys={};Object.keys(S.logs).forEach(hid=>Object.keys(S.logs[hid]).forEach(y=>{ys[y]=1}));return Object.keys(ys)}
 function minYears(){const ys={};Object.keys(S.mins).forEach(hid=>Object.keys(S.mins[hid]).forEach(y=>{ys[y]=1}));return Object.keys(ys)}
 function touch(id){
+  if(id.indexOf("diario-")===0)DIARIO.sucio=true;
   if(STORE.mode==="db"){
-    if(S.needsFull){S.needsFull=false;dirty.add("habits");dirty.add("dates");allYears().forEach(y=>dirty.add("logs-"+y));minYears().forEach(y=>dirty.add("mins-"+y))}
+    if(S.needsFull){S.needsFull=false;dirty.add("habits");dirty.add("dates");allYears().forEach(y=>dirty.add("logs-"+y));minYears().forEach(y=>dirty.add("mins-"+y));Object.keys(S.diario).forEach(k=>dirty.add("diario-"+k))}
     dirty.add(id);
   }
   setStatus("saving");
@@ -2146,21 +2186,25 @@ function touch(id){
 }
 async function flush(){
   clearTimeout(timer);
-  if(STORE.mode!=="db"){setStatus(saveLocal()?(syncCfg()?"pend":"local"):"nolocal");programarSync();return}
+  if(STORE.mode!=="db"){const ok=saveLocal(),okD=guardarDiarioLocal();setStatus(!ok?"nolocal":!okD?"diarionook":syncCfg()?"pend":"local");programarSync();return}
   if(W.busy){W.again=true;return}
   W.busy=true;
   try{
     while(dirty.size){
       const id=dirty.values().next().value;
       dirty.delete(id);
-      try{await STORE.col.doc(id).set(serializeDoc(id,S))}
-      catch(err){dirty.add(id);throw err}
+      try{await STORE.col.doc(id).set(serializeDoc(id,S));if(id.indexOf("diario-")===0&&DIARIO.err){DIARIO.err="";pintarEstadoDiario()}}
+      catch(err){
+        /* una entrada del diario que la cuenta no acepta (p. ej., demasiado grande) no estropea el resto del guardado */
+        if(id.indexOf("diario-")===0&&FATAL.indexOf(err&&err.code)>=0){DIARIO.err="grande";pintarEstadoDiario();continue}
+        dirty.add(id);throw err;
+      }
     }
-    W.fail=0;setStatus("saved");
+    W.fail=0;DIARIO.sucio=false;setStatus(DIARIO.err?"diarionook":"saved");
   }catch(err){
     W.fail++;
     const code=err&&err.code;
-    const fatal=["invalid_argument","revoked","not_granted","quota_exceeded","capability_disabled","capability_removed"].indexOf(code)>=0;
+    const fatal=FATAL.indexOf(code)>=0;
     if(fatal||W.fail>=4){STORE.mode="local";dirty.clear();setStatus(saveLocal()?"local":"nolocal")}
     else{setStatus("error");setTimeout(flush,Math.min(15000,1500*Math.pow(2,W.fail)))}
   }finally{
@@ -2179,7 +2223,7 @@ async function initStore(){
         const snap=await withTimeout(STORE.col.get(),9000);
         STORE.mode="db";
         const data=parseSnap(snap);
-        if(data){S.habits=data.habits;S.logs=data.logs;S.mins=data.mins;if(data.dates)S.dates=data.dates;else seedDates();S.needsFull=false}
+        if(data){S.habits=data.habits;S.logs=data.logs;S.mins=data.mins;S.diario=data.diario;if(data.dates)S.dates=data.dates;else seedDates();S.needsFull=false}
         else makeSample();
         return;
       }
@@ -2187,6 +2231,7 @@ async function initStore(){
   }
   STORE.mode="local";
   loadLocal();
+  cargarDiario();
 }
 async function refetch(){
   if(STORE.mode!=="db"||dirty.size||W.busy||!S.ready||SH)return;
@@ -2195,7 +2240,7 @@ async function refetch(){
     if(dirty.size||W.busy||SH)return;
     const data=parseSnap(snap);
     const cmp=data&&Object.assign({},data,{dates:data.dates||S.dates});
-    if(cmp&&canon(cmp)!==canon(S)){S.habits=cmp.habits;S.logs=cmp.logs;S.mins=cmp.mins;S.dates=cmp.dates;migrateTones();render();renderNext()}
+    if(cmp&&(canon(cmp)!==canon(S)||firmaDiario(cmp.diario)!==firmaDiario(S.diario))){S.habits=cmp.habits;S.logs=cmp.logs;S.mins=cmp.mins;S.dates=cmp.dates;S.diario=cmp.diario;migrateTones();render();renderNext()}
   }catch(e){}
 }
 
@@ -2227,7 +2272,8 @@ function renderDates(){
     const k=x.n-S.today,when=k===0?"hoy":k===1?"mañana":"en "+k+" días";
     return'<button type="button" class="dt'+(k<=3?" soon":"")+'" data-date="'+esc(x.d.id)+'" aria-label="'+esc(x.d.name+", "+when)+'">'+
       '<b>'+(k===0?"Hoy":k)+'</b><span>'+esc(x.d.name)+'</span><small>'+(k===0?"":k===1?"día · ":"días · ")+fmtDay(x.n)+'</small></button>';
-  }).join("")+'<button type="button" class="dt add" data-date-add aria-label="Añadir fecha">'+ICON.plus+(up.length?"":"<span>Añadir fecha</span>")+'</button>';
+  }).join("")+'<button type="button" class="dt add" data-date-add aria-label="Añadir fecha">'+ICON.plus+(up.length?"":"<span>Añadir fecha</span>")+'</button>'+
+    '<button type="button" class="dt dia-btn" data-diario aria-label="'+(S.diario[keyOf(S.today)]?"Diario: hoy ya has escrito":"Diario")+'">'+ICON.libro+'<span>Diario</span>'+(S.diario[keyOf(S.today)]?'<i class="dia-hoy" aria-hidden="true"></i>':'')+'</button>';
 }
 function renderNext(){
   const el=$("#in-next");if(!el)return;
@@ -2546,18 +2592,19 @@ const ANDROID=!!(window.Android&&typeof window.Android.guardarCopia==="function"
 let CP=null;
 function datosCopia(){
   return{app:"habitos",formato:1,exportado:new Date().toISOString(),
-    habits:serializeDoc("habits",S).habits,logs:S.logs,mins:S.mins,dates:S.dates};
+    habits:serializeDoc("habits",S).habits,logs:S.logs,mins:S.mins,dates:S.dates,diario:S.diario};
 }
 function cuenta(d){
   let dias=0,min=0;const ids={};
   d.habits.forEach(h=>{ids[h.id]=1});
   Object.keys(d.logs||{}).forEach(hid=>{if(!ids[hid])return;const o=d.logs[hid];Object.keys(o).forEach(y=>{const s=o[y];for(let i=0;i<s.length;i++)if(s.charCodeAt(i)===49)dias++})});
   Object.keys(d.mins||{}).forEach(hid=>{if(!ids[hid])return;const o=d.mins[hid];Object.keys(o).forEach(y=>{const r=o[y];Object.keys(r).forEach(i=>{min+=+r[i]||0})})});
-  return{habitos:d.habits.length,dias:dias,min:min,fechas:(d.dates||[]).length};
+  return{habitos:d.habits.length,dias:dias,min:min,fechas:(d.dates||[]).length,diario:Object.keys(d.diario||{}).length};
 }
 function textoCuenta(c){
   return c.habitos+(c.habitos===1?" hábito":" hábitos")+" · "+c.dias+(c.dias===1?" día marcado":" días marcados")+
-    (c.min?" · "+fmtMin(c.min)+" de foco":"")+" · "+c.fechas+(c.fechas===1?" fecha":" fechas");
+    (c.min?" · "+fmtMin(c.min)+" de foco":"")+" · "+c.fechas+(c.fechas===1?" fecha":" fechas")+
+    (c.diario?" · "+c.diario+(c.diario===1?" entrada de diario":" entradas de diario"):"");
 }
 /* lee y valida una copia; nunca confía en lo que venga dentro */
 function leerCopia(txt){
@@ -2577,11 +2624,13 @@ function leerCopia(txt){
     Object.keys(r).forEach(y=>{const yy=parseInt(y,10),c=cleanMins(r[y]);if(yy>1900&&yy<2200&&Object.keys(c).length)(mins[hid]||(mins[hid]={}))[yy]=c});
   });
   const f=new Date(o.exportado);
-  return{copia:{habits:habits,logs:logs,mins:mins,dates:cleanDates(o.dates)||[]},fecha:isNaN(f)?null:f};
+  /* las copias antiguas no traen diario (diario: null): al importarlas, el diario de ahora se queda como está */
+  return{copia:{habits:habits,logs:logs,mins:mins,dates:cleanDates(o.dates)||[],diario:leerDiario(o.diario,true)},fecha:isNaN(f)?null:f};
 }
 /* sustituye todos los datos por los de la copia (y en la cuenta, borra los años que ya no existan) */
 function aplicarCopia(c){
   const viejos=allYears().map(y=>"logs-"+y).concat(minYears().map(y=>"mins-"+y));
+  if(c.diario){Object.keys(S.diario).forEach(k=>viejos.push("diario-"+k));S.diario=c.diario;DIARIO.sucio=true}
   S.habits=c.habits;S.logs=c.logs;S.mins=c.mins;S.dates=c.dates;
   migrateTones();
   if(STORE.mode==="db"){viejos.forEach(id=>dirty.add(id));S.needsFull=true}
@@ -2616,7 +2665,7 @@ function exportHTML(){
   return'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
     '<div class="dlg-h"><h2 id="dlg-t">Exportar copia</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
     '<div style="display:grid;gap:16px">'+
-      '<p class="resumen">'+esc(textoCuenta(cuenta(datosCopia())))+'<small>Hábitos, días marcados, minutos de foco y fechas</small></p>'+
+      '<p class="resumen">'+esc(textoCuenta(cuenta(datosCopia())))+'<small>Hábitos, días marcados, minutos de foco, fechas y diario</small></p>'+
       '<p class="note">'+esc(nota)+'</p>'+
       '<div class="dlg-b">'+(EN_CLAUDE?'<button type="button" class="btn btn-line" data-close>Cerrar</button><button type="button" class="btn btn-dark" id="exp-copy">Copiar texto</button>':
         '<button type="button" class="btn btn-line" id="exp-copy">Copiar texto</button><button type="button" class="btn btn-dark" id="exp-file">Descargar archivo</button>')+'</div>'+
@@ -2646,7 +2695,7 @@ function openCopia(kind,trigger){
   $("#imp-txt").addEventListener("input",e=>analizarCopia(e.target.value));
   $("#imp-file").addEventListener("change",e=>{
     const f=e.target.files&&e.target.files[0];if(!f)return;
-    if(f.size>5e6){analizarCopia("");mostrarErrorCopia("El archivo es demasiado grande para ser una copia de Hábitos.");return}
+    if(f.size>3e7){analizarCopia("");mostrarErrorCopia("El archivo es demasiado grande para ser una copia de Hábitos.");return}
     const r=new FileReader();
     r.onload=()=>{$("#imp-txt").value="";analizarCopia(String(r.result||""))};
     r.onerror=()=>mostrarErrorCopia("No se pudo leer el archivo.");
@@ -2699,7 +2748,10 @@ window.__copiaGuardada=function(ok){
 function importarCopia(){
   if(!CP)return;
   const antes={fecha:Date.now(),datos:datosCopia()};
-  if(!lsSet(LS_ANTES,JSON.stringify(antes))){mostrarErrorCopia("No hay espacio para guardar una copia de lo actual, así que no importo nada.");return}
+  let ok=lsSet(LS_ANTES,JSON.stringify(antes));
+  /* si la copia no trae diario, el diario de ahora no cambia: para poder deshacer basta con guardar lo demás */
+  if(!ok&&!CP.diario){delete antes.datos.diario;ok=lsSet(LS_ANTES,JSON.stringify(antes))}
+  if(!ok){mostrarErrorCopia("No hay espacio para guardar una copia de lo actual, así que no importo nada.");return}
   const c=CP;CP=null;
   if(SH)SH.trigger=null;
   closeSheet();
@@ -2716,6 +2768,356 @@ function copiaClick(t){
   if(t.closest("#exp-file")){const r=descargarCopia(),o=$("#exp-ok");if(o)o.textContent=r.android?"Elige dónde guardarla…":"Descargada: "+r.nombre;return}
   if(t.closest("#exp-copy")){copiarCopia();return}
   if(t.closest("#imp-go")){importarCopia();return}
+}
+
+/* ===== diario: una entrada por día, con negrita, cursiva, listas, dibujos e imágenes =====
+   Cada entrada es HTML sencillo, siempre pasado por limpiarHTML. Las imágenes y los dibujos se reducen a
+   JPEG de 1000 px como mucho, porque en el iPhone solo caben unos 5 MB en total. En este dispositivo se
+   guarda en su propia clave (tracker-habitos:diario); en claude.ai, un documento por día (diario-AAAA-MM-DD). */
+const LS_DIARIO="tracker-habitos:diario";
+const DIA_MAX=1000,DIA_IMG_OBJ=260000,DIA_IMG_MAX=2e6,DIA_ENTRADA_MAX=4e6;
+const DIA_ESPACIO=5e6,DIA_RESERVA=3e5,DIA_AVISO=.8;
+const DIARIO={sucio:false,err:"",uso:0};
+const TINTAS=[["Negro","#1f1f1f"],["Azul","#2563eb"],["Rojo","#dc2626"],["Verde","#16a34a"],["Naranja","#ea7317"]];
+let DI=null;
+const claveDia=k=>typeof k==="string"&&keyOf(parseKey(k))===k;
+
+/* deja solo el formato del diario: texto, negrita, cursiva, listas, saltos e imágenes guardadas dentro */
+const DIA_TAGS={B:"b",STRONG:"b",I:"i",EM:"i",U:"u",UL:"ul",OL:"ol",LI:"li",BR:"br",P:"p",DIV:"div"};
+const DIA_FUERA=/^(SCRIPT|STYLE|IFRAME|FRAME|OBJECT|EMBED|TEMPLATE|SVG|MATH|NOSCRIPT|TEXTAREA|SELECT|OPTION|BUTTON|INPUT|LINK|META|HEAD|TITLE|VIDEO|AUDIO|SOURCE|CANVAS|FORM|PICTURE)$/;
+const IMG_OK=/^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/;
+function limpiarHTML(html){
+  if(typeof html!=="string"||!html)return"";
+  let doc;
+  try{doc=new DOMParser().parseFromString("<!DOCTYPE html><body>"+html,"text/html")}catch(e){return""}
+  const caja=doc.createElement("div");
+  (function copia(de,a,n){
+    if(n>40)return;
+    Array.from(de.childNodes).forEach(x=>{
+      if(x.nodeType===3){a.appendChild(doc.createTextNode(x.data));return}
+      if(x.nodeType!==1)return;
+      const tag=x.tagName.toUpperCase();
+      if(DIA_FUERA.test(tag))return;
+      if(tag==="IMG"){
+        const src=x.getAttribute("src")||"";
+        if(src.length<=DIA_IMG_MAX&&IMG_OK.test(src)){const im=doc.createElement("img");im.setAttribute("src",src);im.setAttribute("alt",x.getAttribute("alt")==="Dibujo"?"Dibujo":"Imagen");a.appendChild(im)}
+        return;
+      }
+      const t=DIA_TAGS[tag];
+      if(t){const e=doc.createElement(t);a.appendChild(e);copia(x,e,n+1)}
+      else copia(x,a,n+1);
+    });
+  })(doc.body,caja,0);
+  return caja.innerHTML;
+}
+const diaImagenes=h=>(h.match(/<img\b/gi)||[]).length;
+const diaTexto=h=>h.replace(/<img\b[^>]*>/gi,"").replace(/<\/?(br|div|p|li|ul|ol)\b[^>]*>/gi," ").replace(/<[^>]*>/g,"")
+  .replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+const diaVacio=h=>!h||(!diaImagenes(h)&&!diaTexto(h));
+/* valida un diario que viene de fuera (copia, GitHub) o de este dispositivo; null si no hay diario */
+function leerDiario(o,limpiar){
+  if(!o||typeof o!=="object"||Array.isArray(o))return null;
+  const r={};
+  Object.keys(o).forEach(k=>{
+    const v=o[k];
+    if(!claveDia(k)||typeof v!=="string"||!v||v.length>DIA_ENTRADA_MAX)return;
+    const h=limpiar?limpiarHTML(v):v;
+    if(!diaVacio(h))r[k]=h;
+  });
+  return r;
+}
+function cargarDiario(){const o=readJSON(LS_DIARIO);S.diario=(o&&leerDiario(o.dias,false))||{}}
+
+/* ---- espacio en este dispositivo ---- */
+function medirEspacio(){
+  let n=0;
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k)||"";n+=(k.length+v.length)*(/[^\u0000-ÿ]/.test(v)?2:1)}}catch(e){}
+  DIARIO.uso=n;return n;
+}
+const fmtMB=n=>n<1e5?"menos de 0,1 MB":(n/1e6).toFixed(1).replace(".",",")+" MB";
+const espacioLocal=()=>STORE.mode!=="db";
+const pocoEspacio=()=>espacioLocal()&&DIARIO.uso>DIA_ESPACIO*DIA_AVISO;
+function avisoEspacio(){
+  if(!S.ready||!pocoEspacio())return"";
+  return'<div class="notice"><p>Queda poco espacio en este dispositivo: '+esc(fmtMB(DIA_ESPACIO-DIARIO.uso))+' libres. Las imágenes del diario ocupan mucho.</p><button type="button" class="btn-sm" data-diario>Diario</button></div>';
+}
+/* guarda el diario en este dispositivo; si no cabe, antes que el diario se pierde poder deshacer la última importación */
+function guardarDiarioLocal(){
+  if(STORE.mode==="db")return true;
+  if(!DIARIO.sucio)return DIARIO.err!=="lleno";
+  const txt=JSON.stringify({v:1,dias:S.diario});
+  let ok=lsSet(LS_DIARIO,txt);
+  if(!ok&&lsGet(LS_ANTES)!==null){try{localStorage.removeItem(LS_ANTES)}catch(e){}ok=lsSet(LS_DIARIO,txt)}
+  DIARIO.sucio=!ok;DIARIO.err=ok?"":"lleno";
+  medirEspacio();pintarEstadoDiario();
+  return ok;
+}
+
+/* ---- la hoja ---- */
+function fechaDia(n){
+  const d=dt(n),k=S.today-n;
+  return(k===0?"Hoy · ":k===1?"Ayer · ":"")+DOWN[d.w]+" "+d.d+" de "+MONTHS[d.m]+(d.y!==dt(S.today).y?" de "+d.y:"");
+}
+function diarioHTML(){
+  const fmt=(cmd,label,icono)=>'<button type="button" class="dia-b" data-fmt="'+cmd+'" aria-label="'+label+'" aria-pressed="false">'+icono+'</button>';
+  return'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
+    '<div class="dlg-h"><h2 id="dlg-t">Diario</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
+    '<div class="dia" id="dia-main">'+
+      '<div class="dia-nav"><button type="button" class="circ sm" id="dia-prev" aria-label="Día anterior">'+ICON.izq+'</button>'+
+        '<p class="lab ink" id="dia-fecha" aria-live="polite"></p>'+
+        '<button type="button" class="hoy" id="dia-hoy">Hoy</button>'+
+        '<button type="button" class="circ sm" id="dia-next" aria-label="Día siguiente">'+ICON.der+'</button></div>'+
+      '<div class="dia-bar" role="toolbar" aria-label="Formato">'+
+        fmt("bold","Negrita","<b>B</b>")+fmt("italic","Cursiva","<i>I</i>")+fmt("insertUnorderedList","Lista",ICON.lista)+fmt("insertOrderedList","Lista numerada",ICON.listan)+
+        '<span class="sp"></span>'+
+        '<button type="button" class="dia-b" id="dia-dibujar" aria-label="Dibujar a mano">'+ICON.lapiz+'</button>'+
+        '<label class="dia-b file-btn" aria-label="Añadir imagen">'+ICON.imagen+'<input type="file" id="dia-img" accept="image/*"></label>'+
+      '</div>'+
+      '<div class="dia-txt" id="dia-txt" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="dia-fecha" data-ph="¿Qué te ronda hoy por la cabeza?"></div>'+
+      '<div class="dia-quitar" id="dia-quitar" hidden><button type="button" class="mini del" id="dia-quitar-b">'+ICON.trash+'Quitar imagen</button></div>'+
+      '<p class="err" id="dia-err" role="alert" hidden></p>'+
+      '<p class="note" id="dia-estado" role="status"></p>'+
+      '<div id="dia-lista"></div>'+
+    '</div>'+
+    '<div class="dia" id="dia-dib" hidden>'+
+      '<p class="lab ink" style="margin:0">Dibujo · con el dedo o el ratón</p>'+
+      '<canvas class="dia-lienzo" id="dib-lienzo" aria-label="Lienzo para dibujar"></canvas>'+
+      '<div class="tones" role="radiogroup" aria-label="Color">'+TINTAS.map((t,i)=>'<button type="button" class="tn" role="radio" data-tinta="'+t[1]+'" style="--c:'+t[1]+'" aria-label="'+t[0]+'" aria-pressed="'+(i===0)+'" aria-checked="'+(i===0)+'"></button>').join("")+'</div>'+
+      '<div class="opts"><button type="button" class="mini" id="dib-atras" disabled>'+ICON.atras+'Deshacer trazo</button><button type="button" class="mini" id="dib-borrar" disabled>'+ICON.trash+'Borrar todo</button></div>'+
+      '<div class="dlg-b"><button type="button" class="btn btn-line" id="dib-no">Cancelar</button><button type="button" class="btn btn-dark" id="dib-ok" disabled>Añadir dibujo</button></div>'+
+    '</div>'+
+  '</div></div>';
+}
+function openDiario(trigger){
+  if(!S.ready||SH)return;
+  DI={dia:S.today,t:null,rango:null,img:null,trazos:[],trazo:null,tinta:TINTAS[0][1]};
+  if(espacioLocal())medirEspacio();
+  openSheet("diario",diarioHTML(),trigger);
+  const ed=$("#dia-txt"),dlg=$("#dlg");
+  ed.addEventListener("input",()=>{if(ed.innerHTML&&!ed.querySelector("img")&&!ed.textContent.trim())ed.innerHTML="";programarDia()});
+  ed.addEventListener("paste",pegarDia);
+  ed.addEventListener("drop",e=>{const f=imagenDe(e.dataTransfer);e.preventDefault();if(f)ponerImagen(f)});
+  /* los botones de formato no quitan el cursor del texto */
+  dlg.addEventListener("mousedown",e=>{if(e.target.closest&&e.target.closest("[data-fmt],#dia-quitar-b"))e.preventDefault()});
+  $("#dia-img").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(f)ponerImagen(f)});
+  const lz=$("#dib-lienzo");
+  lz.addEventListener("pointerdown",trazoEmpieza);
+  lz.addEventListener("pointermove",trazoSigue);
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>lz.addEventListener(ev,trazoTermina));
+  pintarDia();
+}
+function cerrarDiario(){if(DI){guardarDia();DI=null}}
+function pintarDia(){
+  const ed=$("#dia-txt");if(!ed||!DI)return;
+  ed.innerHTML=limpiarHTML(S.diario[keyOf(DI.dia)]||"");
+  DI.rango=null;elegirImagen(null);
+  $("#dia-fecha").textContent=fechaDia(DI.dia);
+  $("#dia-next").disabled=DI.dia>=S.today;
+  $("#dia-hoy").setAttribute("aria-current",String(DI.dia===S.today));
+  mostrarErrDia("");pintarEstadoDiario();pintarListaDiario();estadoBarra();
+}
+function pintarListaDiario(){
+  const el=$("#dia-lista");if(!el||!DI)return;
+  const ks=Object.keys(S.diario).sort().reverse();
+  if(!ks.length){el.innerHTML="";return}
+  el.innerHTML='<div class="fld"><span class="lbl">Tus entradas · '+ks.length+'</span><div class="dl">'+ks.map(k=>{
+    const h=S.diario[k],n=parseKey(k),txt=diaTexto(h),im=diaImagenes(h);
+    const res=txt?(txt.length>70?txt.slice(0,70)+"…":txt):im===1?"Una imagen":im+" imágenes";
+    return'<button type="button" class="dr'+(n===DI.dia?" cur":"")+'" data-dia="'+k+'"><span>'+esc(res)+'</span><small>'+esc(fmtDay(n)+(txt&&im?" · "+im+" img":""))+'</small></button>';
+  }).join("")+'</div></div>';
+}
+function pintarEstadoDiario(){
+  const el=$("#dia-estado");if(!el)return;
+  let t;
+  if(!espacioLocal())t="Se guarda en tu cuenta de claude.ai";
+  else t=(WV?"Se guarda en este móvil":"Se guarda en este navegador")+(syncCfg()?" y en tu GitHub":"")+" · ocupa "+fmtMB(DIARIO.uso)+" de unos 5 MB";
+  el.textContent=t;
+  el.classList.toggle("aviso",pocoEspacio());
+  if(pocoEspacio())el.textContent="Queda poco espacio: "+fmtMB(DIA_ESPACIO-DIARIO.uso)+" libres de unos 5 MB. Las imágenes ocupan mucho: haz una copia y quita las que no necesites.";
+  if(DIARIO.err==="lleno")mostrarErrDia("No queda espacio: lo último que has escrito no se ha guardado. Quita alguna imagen o borra entradas antiguas (antes, haz una copia).");
+  else if(DIARIO.err==="grande")mostrarErrDia("Esta entrada es demasiado grande para guardarla en tu cuenta. Quita alguna imagen.");
+}
+function mostrarErrDia(m){const e=$("#dia-err");if(e){e.textContent=m;e.hidden=!m}}
+function programarDia(){if(!DI)return;clearTimeout(DI.t);DI.t=setTimeout(guardarDia,600)}
+function guardarDia(){
+  if(!DI)return;
+  clearTimeout(DI.t);DI.t=null;
+  const ed=$("#dia-txt");if(!ed)return;
+  const k=keyOf(DI.dia),html=limpiarHTML(ed.innerHTML),antes=S.diario[k]||"";
+  if(diaVacio(html)){if(!antes)return;delete S.diario[k]}
+  else{
+    if(html===antes)return;
+    if(html.length>DIA_ENTRADA_MAX){mostrarErrDia("Esta entrada es demasiado grande. Quita alguna imagen.");return}
+    S.diario[k]=html;
+  }
+  touch("diario-"+k);
+  if(!antes||!S.diario[k]){pintarListaDiario();renderDates()}
+}
+function irDia(n){
+  if(!DI)return;
+  n=Math.min(S.today,n);
+  guardarDia();DI.dia=n;pintarDia();
+}
+
+/* ---- formato ---- */
+function selEnTexto(){
+  const ed=$("#dia-txt"),s=window.getSelection&&getSelection();
+  return ed&&s&&s.rangeCount&&ed.contains(s.getRangeAt(0).commonAncestorContainer)?s.getRangeAt(0):null;
+}
+document.addEventListener("selectionchange",()=>{if(!DI)return;const r=selEnTexto();if(r){DI.rango=r.cloneRange();estadoBarra()}});
+function estadoBarra(){
+  $$("[data-fmt]").forEach(b=>{let on=false;try{on=!!DI&&!!DI.rango&&document.queryCommandState(b.dataset.fmt)}catch(e){}b.setAttribute("aria-pressed",String(on))});
+}
+function volverAlTexto(){
+  const ed=$("#dia-txt");
+  try{ed.focus({preventScroll:true})}catch(e){}
+  if(DI.rango&&!selEnTexto()){const s=getSelection();s.removeAllRanges();s.addRange(DI.rango)}
+}
+function formato(cmd){
+  volverAlTexto();
+  try{document.execCommand(cmd,false,null)}catch(e){}
+  const r=selEnTexto();if(r)DI.rango=r.cloneRange();
+  estadoBarra();programarDia();
+}
+function pegarDia(e){
+  const cd=e.clipboardData;if(!cd)return;
+  e.preventDefault();
+  const f=imagenDe(cd);
+  if(f){ponerImagen(f);return}
+  const txt=cd.getData("text/plain");
+  if(txt)try{document.execCommand("insertText",false,txt)}catch(x){}
+}
+function imagenDe(dt){
+  if(!dt)return null;
+  const fs=Array.from(dt.files||[]);
+  return fs.find(f=>/^image\//.test(f.type))||null;
+}
+
+/* ---- imágenes: se reducen a JPEG de 1000 px como mucho antes de guardarse ---- */
+function aJPEG(src,w,h,pintar){
+  const k=Math.min(1,DIA_MAX/Math.max(w,h)),W=Math.max(1,Math.round(w*k)),H=Math.max(1,Math.round(h*k));
+  const c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d");
+  x.fillStyle="#ffffff";x.fillRect(0,0,W,H);
+  if(pintar)pintar(x,W,H);else x.drawImage(src,0,0,W,H);
+  let q=.82,u=c.toDataURL("image/jpeg",q);
+  while(u.length>DIA_IMG_OBJ&&q>.4){q-=.12;u=c.toDataURL("image/jpeg",q)}
+  c.width=c.height=0;
+  return u;
+}
+function reducirImagen(f){
+  return new Promise((ok,mal)=>{
+    const url=URL.createObjectURL(f),im=new Image();
+    im.onload=()=>{try{ok(aJPEG(im,im.naturalWidth,im.naturalHeight))}catch(e){mal(e)}finally{URL.revokeObjectURL(url)}};
+    im.onerror=()=>{URL.revokeObjectURL(url);mal(new Error("imagen"))};
+    im.src=url;
+  });
+}
+function ponerImagen(f){
+  if(!DI)return Promise.resolve(false);
+  if(!/^image\//.test(f.type||"image/")){mostrarErrDia("Ese archivo no es una imagen.");return Promise.resolve(false)}
+  mostrarErrDia("");
+  const dia=DI.dia;
+  return reducirImagen(f).then(u=>DI&&DI.dia===dia&&insertarImagen(u,"Imagen"),()=>{mostrarErrDia("No se pudo abrir esa imagen. Prueba con una foto en JPEG o PNG.");return false});
+}
+function insertarImagen(src,alt){
+  const ed=$("#dia-txt");if(!ed||!DI)return false;
+  if(espacioLocal()){
+    medirEspacio();
+    if(DIARIO.uso+src.length>DIA_ESPACIO-DIA_RESERVA){
+      mostrarErrDia("No cabe: en este dispositivo quedan "+fmtMB(DIA_ESPACIO-DIARIO.uso)+" libres. Haz una copia y quita alguna imagen antigua.");
+      pintarEstadoDiario();return false;
+    }
+  }
+  const im=document.createElement("img");im.src=src;im.alt=alt;
+  /* va donde está el cursor; si hay texto seleccionado, justo detrás (nunca lo sustituye) */
+  let r=DI.rango&&ed.contains(DI.rango.commonAncestorContainer)?DI.rango.cloneRange():null;
+  if(!r){r=document.createRange();r.selectNodeContents(ed)}
+  r.collapse(false);r.insertNode(im);
+  const r2=document.createRange();r2.setStartAfter(im);r2.collapse(true);
+  DI.rango=r2;
+  try{const s=getSelection();s.removeAllRanges();s.addRange(r2)}catch(e){}
+  guardarDia();
+  return true;
+}
+function elegirImagen(im){
+  if(DI){if(DI.img)DI.img.classList.remove("sel");DI.img=im||null}
+  if(im)im.classList.add("sel");
+  const q=$("#dia-quitar");if(q)q.hidden=!im;
+}
+
+/* ---- dibujo a mano: los trazos se guardan como puntos (de 0 a 1) y se pintan otra vez al exportar ---- */
+function abrirDibujo(){
+  guardarDia();
+  $("#dia-main").hidden=true;$("#dia-dib").hidden=false;
+  DI.trazos=[];DI.trazo=null;
+  const lz=$("#dib-lienzo"),w=lz.clientWidth||320,h=Math.round(w*.75),dpr=Math.min(3,window.devicePixelRatio||1);
+  lz.style.height=h+"px";lz.width=Math.round(w*dpr);lz.height=Math.round(h*dpr);
+  pintarTrazos();estadoDibujo();
+}
+function cerrarDibujo(){
+  $("#dia-dib").hidden=true;$("#dia-main").hidden=false;
+  DI.trazos=[];DI.trazo=null;
+}
+const grosor=w=>Math.max(1.5,w*.009);
+function dibujaTrazo(x,t,W,H){
+  const p=t.p;
+  x.strokeStyle=x.fillStyle=t.c;x.lineWidth=grosor(W);x.lineCap="round";x.lineJoin="round";
+  if(p.length===1){x.beginPath();x.arc(p[0][0]*W,p[0][1]*H,grosor(W)/2,0,Math.PI*2);x.fill();return}
+  x.beginPath();x.moveTo(p[0][0]*W,p[0][1]*H);
+  for(let i=1;i<p.length;i++)x.lineTo(p[i][0]*W,p[i][1]*H);
+  x.stroke();
+}
+function pintarTrazos(){
+  const lz=$("#dib-lienzo");if(!lz)return;
+  const x=lz.getContext("2d");
+  x.fillStyle="#ffffff";x.fillRect(0,0,lz.width,lz.height);
+  DI.trazos.forEach(t=>dibujaTrazo(x,t,lz.width,lz.height));
+}
+function puntoDe(e){const r=e.currentTarget.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]}
+function trazoEmpieza(e){
+  if(!DI)return;
+  e.preventDefault();
+  try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}
+  DI.trazo={c:DI.tinta,p:[puntoDe(e)]};DI.trazos.push(DI.trazo);
+  pintarTrazos();estadoDibujo();
+}
+function trazoSigue(e){
+  if(!DI||!DI.trazo)return;
+  e.preventDefault();
+  const lz=e.currentTarget,x=lz.getContext("2d"),p=DI.trazo.p,a=p[p.length-1],b=puntoDe(e);
+  p.push(b);
+  x.strokeStyle=DI.trazo.c;x.lineWidth=grosor(lz.width);x.lineCap="round";x.lineJoin="round";
+  x.beginPath();x.moveTo(a[0]*lz.width,a[1]*lz.height);x.lineTo(b[0]*lz.width,b[1]*lz.height);x.stroke();
+}
+function trazoTermina(){if(DI)DI.trazo=null}
+function estadoDibujo(){
+  const hay=!!(DI&&DI.trazos.length);
+  ["#dib-ok","#dib-atras","#dib-borrar"].forEach(s=>{const b=$(s);if(b)b.disabled=!hay});
+}
+function exportarDibujo(){
+  if(!DI||!DI.trazos.length)return;
+  const lz=$("#dib-lienzo"),W=Math.min(DIA_MAX,Math.round((lz.clientWidth||320)*2)),H=Math.round(W*.75),tr=DI.trazos;
+  const u=aJPEG(null,W,H,(x,w,h)=>tr.forEach(t=>dibujaTrazo(x,t,w,h)));
+  cerrarDibujo();
+  insertarImagen(u,"Dibujo");
+}
+
+function diarioClick(t){
+  let el;
+  if((el=t.closest("[data-fmt]"))){formato(el.dataset.fmt);return}
+  if(t.closest("#dia-prev")){irDia(DI.dia-1);return}
+  if(t.closest("#dia-next")){irDia(DI.dia+1);return}
+  if(t.closest("#dia-hoy")){irDia(S.today);return}
+  if((el=t.closest("[data-dia]"))){irDia(parseKey(el.dataset.dia));return}
+  if(t.closest("#dia-dibujar")){abrirDibujo();return}
+  if(t.closest("#dia-quitar-b")){if(DI.img){DI.img.remove();elegirImagen(null);guardarDia()}return}
+  if(t.closest("#dia-txt")){elegirImagen(t.tagName==="IMG"?t:null);return}
+  if((el=t.closest("[data-tinta]"))){DI.tinta=el.dataset.tinta;$$("[data-tinta]").forEach(b=>{const on=b===el;b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-checked",String(on))});return}
+  if(t.closest("#dib-atras")){DI.trazos.pop();pintarTrazos();estadoDibujo();return}
+  if(t.closest("#dib-borrar")){DI.trazos=[];pintarTrazos();estadoDibujo();return}
+  if(t.closest("#dib-no")){cerrarDibujo();return}
+  if(t.closest("#dib-ok")){exportarDibujo();return}
 }
 
 /* ===== hábitos archivados: salen de la lista pero conservan su historial ===== */
@@ -2880,14 +3282,27 @@ function statsClick(t){
    este dispositivo y GitHub: lo que solo cambió en un lado se aplica en los dos (también los borrados);
    si lo mismo cambió en los dos, gana este dispositivo. El archivo del Gist es una copia de seguridad normal. */
 const LS_SYNC="tracker-habitos:sync";
-const SYNC_FILE="habitos-sync.json",SYNC_DESC="Hábitos · sincronización entre dispositivos (no lo borres)";
+const SYNC_FILE="habitos-sync.json",SYNC_DIARIO="habitos-diario.json",SYNC_DESC="Hábitos · sincronización entre dispositivos (no lo borres)";
 const SYNC_API=(location.hash==="#test"&&lsGet("__api"))||"https://api.github.com";
 const PUEDE_SYNC=!EN_CLAUDE;
 const SY={busy:false,again:false,t:null,eleccion:null,off:false};
 const syncCfg=()=>{const c=readJSON(LS_SYNC);return c&&c.token&&c.gist?c:null};
 const syncGuarda=c=>lsSet(LS_SYNC,JSON.stringify(c));
 const firma=m=>JSON.stringify(Object.keys(m).sort().map(k=>[k,m[k]]));
-const estadoActual=()=>({habits:S.habits,logs:S.logs,mins:S.mins,dates:S.dates});
+const estadoActual=()=>({habits:S.habits,logs:S.logs,mins:S.mins,dates:S.dates,diario:S.diario});
+const esDiario=k=>k.charCodeAt(0)===106&&k.charCodeAt(1)===58;   /* "j:" */
+const soloDiario=(m,si)=>{const o={};Object.keys(m).forEach(k=>{if(esDiario(k)===si)o[k]=m[k]});return o};
+const firmaDiario=d=>JSON.stringify(Object.keys(d||{}).sort().map(k=>[k,d[k]]));
+/* huella corta de un texto: la base guardada lleva la huella de cada entrada del diario, no la entrada
+   entera, para no ocupar dos veces el espacio de las imágenes en este dispositivo */
+function huella(s){
+  let a=0xdeadbeef,b=0x41c6ce57;
+  for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);
+  b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
+  return"#"+(b>>>0).toString(16)+(a>>>0).toString(16)+":"+s.length;
+}
+function compactar(m){const o={};Object.keys(m).forEach(k=>{o[k]=esDiario(k)?huella(m[k]):m[k]});return o}
 
 /* los datos como pares clave → valor, para poder comparar cambio a cambio */
 function aplanar(d){
@@ -2896,15 +3311,17 @@ function aplanar(d){
   Object.keys(d.logs||{}).forEach(hid=>{const o=d.logs[hid];Object.keys(o).forEach(y=>{const s=o[y];for(let i=0;i<s.length;i++)if(s.charCodeAt(i)===49)m["l:"+hid+":"+y+":"+i]="1"})});
   Object.keys(d.mins||{}).forEach(hid=>{const o=d.mins[hid];Object.keys(o).forEach(y=>{const r=o[y];Object.keys(r).forEach(i=>{if(+r[i]>0)m["m:"+hid+":"+y+":"+i]=String(+r[i])})})});
   (d.dates||[]).forEach(x=>{m["d:"+x.id]=JSON.stringify({id:x.id,name:x.name,date:x.date,rep:!!x.rep})});
+  Object.keys(d.diario||{}).forEach(k=>{if(d.diario[k])m["j:"+k]=d.diario[k]});
   return m;
 }
 function desaplanar(m){
-  const hs={},logs={},mins={},dates=[];
+  const hs={},logs={},mins={},dates=[],diario={};
   const parte=k=>{const a=k.lastIndexOf(":"),b=k.lastIndexOf(":",a-1);return{hid:k.slice(2,b),y:+k.slice(b+1,a),i:+k.slice(a+1)}};
   Object.keys(m).forEach(k=>{
     const t=k.slice(0,2);
     if(t==="h:"){try{const h=cleanHabit(JSON.parse(m[k]));if(h)hs[h.id]=h}catch(e){}}
     else if(t==="d:"){try{const d=cleanDate(JSON.parse(m[k]));if(d)dates.push(d)}catch(e){}}
+    else if(t==="j:"){const dia=k.slice(2);if(claveDia(dia)&&typeof m[k]==="string"&&m[k])diario[dia]=m[k]}
   });
   Object.keys(m).forEach(k=>{
     const t=k.slice(0,2);if(t!=="l:"&&t!=="m:")return;
@@ -2922,21 +3339,24 @@ function desaplanar(m){
   (Array.isArray(orden)?orden:[]).forEach(id=>{if(hs[id]&&habits.indexOf(hs[id])<0)habits.push(hs[id])});
   Object.keys(hs).forEach(id=>{if(habits.indexOf(hs[id])<0)habits.push(hs[id])});
   dates.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
-  return{habits:habits,logs:logs,mins:mins,dates:dates};
+  return{habits:habits,logs:logs,mins:mins,dates:dates,diario:diario};
 }
-/* fusión a tres bandas: base (última sincronizada), local y remoto */
+/* fusión a tres bandas: base (última sincronizada), local y remoto.
+   En la base, las entradas del diario pueden ser solo su huella (ver compactar) */
+const igualBase=(b,x)=>b===x||(b!==undefined&&x!==undefined&&b.charCodeAt(0)===35&&b===huella(x));
 function fusionar(B,L,R){
   const out={},ks=new Set(Object.keys(B).concat(Object.keys(L),Object.keys(R)));
   ks.forEach(k=>{
     const b=B[k],l=L[k],r=R[k];
-    const v=l===r?l:l===b?r:r===b?l:l;   /* en conflicto, gana este dispositivo */
+    const v=l===r?l:igualBase(b,l)?r:igualBase(b,r)?l:l;   /* en conflicto, gana este dispositivo */
     if(v!==undefined)out[k]=v;
   });
   return out;
 }
 function aplicarDatos(d){
   S.habits=d.habits;S.logs=d.logs;S.mins=d.mins;S.dates=d.dates;
-  migrateTones();saveLocal();render();renderNext();
+  if(d.diario){S.diario=d.diario;DIARIO.sucio=true}
+  migrateTones();saveLocal();guardarDiarioLocal();render();renderNext();
 }
 
 /* --- GitHub: solo se usan los endpoints de Gists --- */
@@ -2953,18 +3373,38 @@ async function gh(token,ruta,metodo,cuerpo){
   if(!r.ok)throw ErrSync("red");
   return r.status===204?null:r.json();
 }
+/* GitHub recorta los archivos de más de 1 MB en la respuesta: entonces se descargan enteros de raw_url */
+async function gistContenido(f){
+  if(!f)return"";
+  if(!f.truncated)return f.content||"";
+  if(!/^https:\/\/[a-z0-9.-]*githubusercontent\.com\//.test(f.raw_url||""))throw ErrSync("grande");
+  let r;
+  try{r=await fetch(f.raw_url,{cache:"no-store"})}catch(e){throw ErrSync("red")}
+  if(!r.ok)throw ErrSync("red");
+  return r.text();
+}
+/* los datos van en habitos-sync.json (una copia normal, sin diario) y el diario en habitos-diario.json:
+   así una versión antigua de la app, que solo escribe el primero, no borra el diario */
 async function gistLeer(c){
   const g=await gh(c.token,"/gists/"+encodeURIComponent(c.gist));
-  const f=g&&g.files&&g.files[SYNC_FILE];
-  if(!f||!f.content)return null;
-  if(f.truncated)throw ErrSync("grande");
-  const r=leerCopia(f.content);
-  return r.copia||null;
+  const fs=(g&&g.files)||{};
+  const txt=await gistContenido(fs[SYNC_FILE]),txtD=await gistContenido(fs[SYNC_DIARIO]);
+  let diario={};
+  if(txtD){
+    let o=null;try{o=JSON.parse(txtD)}catch(e){}
+    if(!o||o.app!=="habitos-diario"||!o.diario)throw ErrSync("diario");   /* mejor no sincronizar que borrar el diario */
+    diario=leerDiario(o.diario,true)||{};
+  }
+  const r=txt?leerCopia(txt):null,copia=r&&r.copia;
+  if(!copia&&!txtD)return null;
+  return Object.assign({},copia||{habits:[],logs:{},mins:{},dates:[]},{diario:diario,sinDatos:!copia});
 }
-async function gistEscribir(c,d){
-  const txt=JSON.stringify({app:"habitos",formato:1,exportado:new Date().toISOString(),
-    habits:serializeDoc("habits",d).habits,logs:d.logs,mins:d.mins,dates:d.dates});
-  await gh(c.token,"/gists/"+encodeURIComponent(c.gist),"PATCH",{files:{[SYNC_FILE]:{content:txt}}});
+async function gistEscribir(c,d,datos,diario){
+  const files={},ahora=new Date().toISOString();
+  if(datos)files[SYNC_FILE]={content:JSON.stringify({app:"habitos",formato:1,exportado:ahora,
+    habits:serializeDoc("habits",d).habits,logs:d.logs,mins:d.mins,dates:d.dates})};
+  if(diario)files[SYNC_DIARIO]={content:JSON.stringify({app:"habitos-diario",formato:1,exportado:ahora,diario:d.diario||{}})};
+  await gh(c.token,"/gists/"+encodeURIComponent(c.gist),"PATCH",{files:files});
 }
 async function gistBuscar(token){
   for(let p=1;p<=5;p++){
@@ -2988,11 +3428,13 @@ async function sincronizar(){
   try{
     const R=await gistLeer(c);
     const B=c.base?JSON.parse(c.base):{},L=aplanar(estadoActual()),RM=R?aplanar(R):{};
+    if(R&&R.sinDatos)Object.keys(RM).forEach(k=>{if(!esDiario(k))delete RM[k]});
     const M=fusionar(B,L,RM),fm=firma(M);
     if(fm!==firma(L))aplicarDatos(desaplanar(M));
-    if(fm!==firma(RM))await gistEscribir(c,desaplanar(M));
+    const datos=firma(soloDiario(M,false))!==firma(soloDiario(RM,false)),diario=firma(soloDiario(M,true))!==firma(soloDiario(RM,true));
+    if(datos||diario)await gistEscribir(c,desaplanar(M),datos,diario);
     const c2=syncCfg();
-    if(c2&&c2.gist===c.gist){c2.base=JSON.stringify(M);c2.last=Date.now();c2.err="";syncGuarda(c2)}
+    if(c2&&c2.gist===c.gist){c2.base=JSON.stringify(compactar(M));c2.last=Date.now();c2.err="";syncGuarda(c2)}
     setStatus("synced");
   }catch(e){
     const c2=syncCfg();if(c2){c2.err=e.tipo||"red";syncGuarda(c2)}
@@ -3011,6 +3453,7 @@ function textoErrSync(t){
     permiso:"El token no tiene permiso para Gists.",
     nogist:"Ya no encuentro tus datos en GitHub. Desconecta y vuelve a conectar.",
     grande:"Tus datos son demasiado grandes para sincronizarlos.",
+    diario:"El diario guardado en GitHub está dañado: no sincronizo para no perder nada.",
     red:"No hay conexión con GitHub. Se intentará de nuevo solo."}[t]||"No se pudo sincronizar.";
 }
 async function conectarSync(token){
@@ -3024,10 +3467,10 @@ async function conectarSync(token){
     const gist=await gistBuscar(token);
     const c={token:token,gist:gist,base:"",last:0,err:""};
     const R=await gistLeer(c);
-    const enNube=!!(R&&R.habits.length),propios=S.habits.some(h=>!h.sample);
+    const enNube=!!(R&&(R.habits.length||Object.keys(R.diario).length)),propios=S.habits.some(h=>!h.sample)||Object.keys(S.diario).length>0;
     if(enNube&&propios){SY.eleccion={c:c,R:R};renderSync();return}
     syncGuarda(c);
-    if(enNube){aplicarDatos(R);c.base=JSON.stringify(aplanar(R));c.last=Date.now();syncGuarda(c);setStatus("synced");renderSync();renderNotice();return}
+    if(enNube){aplicarDatos(R);c.base=JSON.stringify(compactar(aplanar(R)));c.last=Date.now();syncGuarda(c);setStatus("synced");renderSync();renderNotice();return}
     await sincronizar();
     renderNotice();
   }catch(e){fallo(textoErrSync(e.tipo))}
@@ -3036,9 +3479,9 @@ async function elegirSync(modo){
   const e=SY.eleccion;if(!e)return;
   SY.eleccion=null;
   const c=e.c,R=e.R;
-  if(modo==="nube"){aplicarDatos(R);c.base=JSON.stringify(aplanar(R));c.last=Date.now();syncGuarda(c);setStatus("synced");renderSync();renderNotice();return}
+  if(modo==="nube"){aplicarDatos(R);c.base=JSON.stringify(compactar(aplanar(R)));c.last=Date.now();syncGuarda(c);setStatus("synced");renderSync();renderNotice();return}
   /* «este dispositivo»: con la nube como base, lo que no está aquí se borra allí; «combinar»: sin base, se juntan */
-  c.base=modo==="local"?JSON.stringify(aplanar(R)):"";
+  c.base=modo==="local"?JSON.stringify(compactar(aplanar(R))):"";
   syncGuarda(c);
   await sincronizar();
   renderNotice();
@@ -3131,6 +3574,7 @@ document.addEventListener("click",e=>{
   if((el=t.closest("[data-foco]"))){if(F){expandFocus();return}if(foDone)hideFocus();openFocusSetup(el.dataset.foco,el);return}
   if((el=t.closest("[data-date]"))){openDates(el.dataset.date,el);return}
   if((el=t.closest("[data-date-add]"))){openDates(null,el);return}
+  if((el=t.closest("[data-diario]"))){openDiario(el);return}
   if((el=t.closest("[data-edit]"))){openHabit(el.dataset.edit,el);return}
   if((el=t.closest(".yr-grid"))){yearClick(e,el);return}
   if((el=t.closest("#add,[data-add]"))){openHabit(null,el);return}
@@ -3167,7 +3611,7 @@ window.__appEnSegundoPlano=function(si){BG.android=!!si;segundoPlano()};
 segundoPlano();
 document.addEventListener("visibilitychange",()=>{
   BG.doc=!!document.hidden;segundoPlano();
-  if(document.hidden){if(dirty.size){clearTimeout(timer);flush()}if(SY.t){clearTimeout(SY.t);sincronizar()}return}
+  if(document.hidden){if(DI)guardarDia();if(dirty.size||DIARIO.sucio){clearTimeout(timer);flush()}if(SY.t){clearTimeout(SY.t);sincronizar()}return}
   syncToday();refetch();if(F)tick();programarSync(0);
 });
 window.addEventListener("pageshow",()=>{BG.doc=!!document.hidden;segundoPlano()});
@@ -3176,16 +3620,17 @@ window.addEventListener("resize",()=>{
   clearTimeout(rzT);
   rzT=setTimeout(()=>{if(S.ready&&V.view==="year"&&!SH)renderList()},160);
 });
-window.addEventListener("pagehide",()=>{BG.doc=true;segundoPlano();if(dirty.size){clearTimeout(timer);flush()}});
+window.addEventListener("pagehide",()=>{BG.doc=true;segundoPlano();if(DI)guardarDia();if(dirty.size||DIARIO.sucio){clearTimeout(timer);flush()}});
 
 /* ===== arranque ===== */
 (async function boot(){
   const v=lsGet(LS_VIEW);if(v==="week"||v==="month"||v==="year")V.view=v;
   $("#add").setAttribute("inert","");
   applyTheme();renderIntro();renderHello();setStatus("load");render();syncSoundUI();
-  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,STORE:STORE,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia},sync:{aplanar:aplanar,desaplanar:desaplanar,fusionar:fusionar,firma:firma,cfg:syncCfg,sincronizar:sincronizar}};
+  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,STORE:STORE,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia},sync:{aplanar:aplanar,desaplanar:desaplanar,fusionar:fusionar,firma:firma,cfg:syncCfg,sincronizar:sincronizar,compactar:compactar,huella:huella},diario:{limpiar:limpiarHTML,vacio:diaVacio,leer:leerDiario,reducir:reducirImagen,uso:()=>DIARIO,medir:medirEspacio,LS:LS_DIARIO}};
   await initStore();
   S.ready=true;
+  if(STORE.mode!=="db")medirEspacio();
   const mig=migrateTones();
   setStatus(STORE.mode==="db"?"saved":"local");
   render();
