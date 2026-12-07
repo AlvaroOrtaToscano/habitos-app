@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Archivo generado desde src/ con scripts/construir.mjs: no lo edites a mano (lo explica CLAUDE.md) -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -1436,7 +1437,6 @@ const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>(n<10?"0":"")+n;
-const withTimeout=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error("timeout")),ms);Promise.resolve(p).then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)})});
 const reduceMotion=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -1464,9 +1464,8 @@ const todayN=()=>{const t=new Date();return dn(t.getFullYear(),t.getMonth(),t.ge
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ===== estado ===== */
-const S={habits:[],logs:{},mins:{},ses:{},dates:[],diario:{},ready:false,today:todayN(),needsFull:false};
+const S={habits:[],logs:{},mins:{},ses:{},dates:[],diario:{},ready:false,today:todayN()};
 const V={view:"week",cur:S.today};
-const STORE={mode:"local",col:null};
 const LS_KEY="tracker-habitos:v1",LS_VIEW="tracker-habitos:vista",LS_PREFS="tracker-habitos:sonido",LS_FOCUS="tracker-habitos:foco",LS_FDUR="tracker-habitos:foco-dur";
 const TAP_MIN=12;
 let G=null,D=null,SH=null;
@@ -2166,7 +2165,7 @@ function makeSample(){
       if(prev)setMark(id,n,true);
     }
   });
-  seedDates();S.needsFull=true;
+  seedDates();
 }
 function migrateTones(){
   let ch=false;
@@ -2174,7 +2173,7 @@ function migrateTones(){
   return ch;
 }
 
-/* ===== guardado: cuenta del usuario (db) o, si no hay, este dispositivo ===== */
+/* ===== guardado: los datos se guardan en este dispositivo (localStorage) y, si está conectada, se sincronizan con GitHub ===== */
 function cleanHabit(h){
   if(!h||typeof h.id!=="string"||!h.id)return null;
   const c=parseKey(h.created),tg=Math.round(+h.target||7),mn=Math.round(+h.mins||0);
@@ -2194,52 +2193,9 @@ function cleanMins(r){
   return c;
 }
 function seedDates(){S.dates=DEF_DATES.map((d,i)=>({id:"f"+(i+1),name:d[0],date:d[1],rep:d[2]}));S.datesSeeded=true}
-function serializeDoc(id,D){
-  if(id==="habits")return{v:1,habits:D.habits.map(h=>{const o={id:h.id,name:h.name,goal:h.goal||"",color:h.color,created:h.created,target:h.target||7,mins:h.mins||0};if(h.sample)o.sample=true;if(h.archived)o.archived=h.archived;return o})};
-  if(id==="dates")return{v:1,items:(D.dates||[]).map(d=>({id:d.id,name:d.name,date:d.date,rep:!!d.rep}))};
-  if(id.indexOf("diario-")===0){const h=(D.diario||{})[id.slice(7)];return h?{v:1,html:h}:{}}
-  if(id.indexOf("ses-")===0){
-    const ys=id.slice(4),r={};
-    D.habits.forEach(h=>{const x=(D.ses||{})[h.id];if(x)Object.keys(x).forEach(sid=>{if(x[sid].dia.slice(0,4)===ys)(r[h.id]||(r[h.id]={}))[sid]=x[sid]})});
-    return r;
-  }
-  const y=id.slice(5),o={};
-  if(id.indexOf("mins-")===0){D.habits.forEach(h=>{const c=cleanMins(((D.mins||{})[h.id]||{})[y]);if(Object.keys(c).length)o[h.id]=c});return o}
-  D.habits.forEach(h=>{const s=((D.logs[h.id]||{})[y]||"").replace(/0+$/,"");if(s)o[h.id]=s});
-  return o;
-}
-function canon(D){
-  const ys={},ms={},ss={};
-  Object.keys(D.logs).forEach(hid=>Object.keys(D.logs[hid]).forEach(y=>{ys[y]=1}));
-  Object.keys(D.mins||{}).forEach(hid=>Object.keys(D.mins[hid]).forEach(y=>{ms[y]=1}));
-  Object.keys(D.ses||{}).forEach(hid=>Object.keys(D.ses[hid]).forEach(id=>{ss[D.ses[hid][id].dia.slice(0,4)]=1}));
-  const ids=["habits","dates"].concat(Object.keys(ys).sort().map(y=>"logs-"+y),Object.keys(ms).sort().map(y=>"mins-"+y),Object.keys(ss).sort().map(y=>"ses-"+y));
-  return JSON.stringify(ids.map(id=>serializeDoc(id,D)));
-}
-function parseSnap(snap){
-  let hab=null,dates=null;const ylogs={},ymins={},diario={},yses={};
-  snap.docs.forEach(d=>{
-    if(!d.exists)return;
-    const data=d.data()||{};
-    if(d.id==="habits")hab=data;
-    else if(d.id.indexOf("diario-")===0){const k=d.id.slice(7);if(claveDia(k)&&typeof data.html==="string"&&data.html&&data.html.length<=DIA_ENTRADA_MAX)diario[k]=data.html}
-    else if(d.id==="dates")dates=data;
-    else if(d.id.indexOf("ses-")===0)Object.keys(data).forEach(hid=>{if(data[hid]&&typeof data[hid]==="object")Object.assign(yses[hid]||(yses[hid]={}),data[hid])});
-    else if(d.id.indexOf("logs-")===0){const y=parseInt(d.id.slice(5),10);if(y>1900&&y<2200)ylogs[y]=data}
-    else if(d.id.indexOf("mins-")===0){const y=parseInt(d.id.slice(5),10);if(y>1900&&y<2200)ymins[y]=data}
-  });
-  if(!hab||!Array.isArray(hab.habits))return null;
-  const habits=hab.habits.map(cleanHabit).filter(Boolean),logs={},mins={};
-  Object.keys(ylogs).forEach(y=>Object.keys(ylogs[y]).forEach(hid=>{
-    const s=ylogs[y][hid];
-    if(typeof s==="string"&&/^[01]*$/.test(s)){(logs[hid]||(logs[hid]={}))[y]=s}
-  }));
-  Object.keys(ymins).forEach(y=>Object.keys(ymins[y]).forEach(hid=>{
-    const c=cleanMins(ymins[y][hid]);
-    if(Object.keys(c).length)(mins[hid]||(mins[hid]={}))[y]=c;
-  }));
-  const ids={};habits.forEach(h=>{ids[h.id]=1});
-  return{habits:habits,logs:logs,mins:mins,ses:leerSesiones(yses,ids)||{},dates:dates?cleanDates(dates.items):null,diario:diario};
+/* los hábitos tal como se guardan (en la copia de seguridad y en GitHub) */
+function habitosParaGuardar(habits){
+  return habits.map(h=>{const o={id:h.id,name:h.name,goal:h.goal||"",color:h.color,created:h.created,target:h.target||7,mins:h.mins||0};if(h.sample)o.sample=true;if(h.archived)o.archived=h.archived;return o});
 }
 function saveLocal(){return lsSet(LS_KEY,JSON.stringify({v:1,habits:S.habits,logs:S.logs,mins:S.mins,ses:S.ses,dates:S.dates}))}
 function loadLocal(){
@@ -2257,94 +2213,35 @@ function loadLocal(){
         });
         S.ses=leerSesiones(o.ses)||{};
         const cd=cleanDates(o.dates);if(cd)S.dates=cd;else seedDates();
-        S.needsFull=false;return;
+        return;
       }
     }
   }catch(e){}
   makeSample();
 }
-const STATUS={saved:"Guardado",saving:"Guardando…",error:"Reintentando…",local:WV?"Guardado en el móvil":"Solo en este navegador",nolocal:"No se puede guardar aquí",load:"Cargando…",
+const STATUS={saving:"Guardando…",local:WV?"Guardado en el móvil":"Solo en este navegador",nolocal:"No se puede guardar aquí",load:"Cargando…",
   pend:"Cambios sin sincronizar",sync:"Sincronizando…",synced:"Sincronizado",syncoff:"Sin conexión · se sincroniza luego",
   synctoken:"Revisa el token en Ajustes",syncnogist:"Revisa la sincronización en Ajustes",syncwait:"GitHub no responde · se sincroniza luego",diarionook:"Diario sin guardar · ábrelo para ver por qué"};
 function setStatus(k){
   const el=$("#status");el.dataset.k=k;el.textContent=STATUS[k]||"";
-  $("#sdot").classList.toggle("busy",k==="saving"||k==="error"||k==="load"||k==="sync");
+  $("#sdot").classList.toggle("busy",k==="saving"||k==="load"||k==="sync");
 }
-const dirty=new Set(),W={busy:false,again:false,fail:0};let timer=null;
-const FATAL=["invalid_argument","revoked","not_granted","quota_exceeded","capability_disabled","capability_removed"];
-function allYears(){const ys={};Object.keys(S.logs).forEach(hid=>Object.keys(S.logs[hid]).forEach(y=>{ys[y]=1}));return Object.keys(ys)}
-function minYears(){const ys={};Object.keys(S.mins).forEach(hid=>Object.keys(S.mins[hid]).forEach(y=>{ys[y]=1}));return Object.keys(ys)}
+/* cada cambio se guarda a los 200 ms; «pendiente» dice si hay uno sin guardar (para guardarlo ya si se cierra la app) */
+let timer=null,pendiente=false;
 function touch(id){
   if(id.indexOf("diario-")===0)DIARIO.sucio=true;
-  SY.cambios=true;
-  if(STORE.mode==="db"){
-    if(S.needsFull){S.needsFull=false;dirty.add("habits");dirty.add("dates");allYears().forEach(y=>dirty.add("logs-"+y));minYears().forEach(y=>dirty.add("mins-"+y));sesYears().forEach(y=>dirty.add("ses-"+y));Object.keys(S.diario).forEach(k=>dirty.add("diario-"+k))}
-    dirty.add(id);
-  }
+  SY.cambios=true;pendiente=true;
   setStatus("saving");
   clearTimeout(timer);
-  timer=setTimeout(flush,STORE.mode==="db"?350:200);
+  timer=setTimeout(flush,200);
 }
-async function flush(){
-  clearTimeout(timer);
-  if(STORE.mode!=="db"){const ok=saveLocal(),okD=guardarDiarioLocal();setStatus(!ok?"nolocal":!okD?"diarionook":syncCfg()?"pend":"local");programarSync();return}
-  if(W.busy){W.again=true;return}
-  W.busy=true;
-  try{
-    while(dirty.size){
-      const id=dirty.values().next().value;
-      dirty.delete(id);
-      try{await STORE.col.doc(id).set(serializeDoc(id,S));if(id.indexOf("diario-")===0&&DIARIO.err){DIARIO.err="";pintarEstadoDiario()}}
-      catch(err){
-        /* una entrada del diario que la cuenta no acepta (p. ej., demasiado grande) no estropea el resto del guardado */
-        if(id.indexOf("diario-")===0&&FATAL.indexOf(err&&err.code)>=0){DIARIO.err="grande";pintarEstadoDiario();continue}
-        dirty.add(id);throw err;
-      }
-    }
-    W.fail=0;DIARIO.sucio=false;setStatus(DIARIO.err?"diarionook":"saved");
-  }catch(err){
-    W.fail++;
-    const code=err&&err.code;
-    const fatal=FATAL.indexOf(code)>=0;
-    if(fatal||W.fail>=4){STORE.mode="local";dirty.clear();setStatus(saveLocal()?"local":"nolocal")}
-    else{setStatus("error");setTimeout(flush,Math.min(15000,1500*Math.pow(2,W.fail)))}
-  }finally{
-    W.busy=false;
-    if(W.again){W.again=false;if(dirty.size)flush()}
-  }
+function flush(){
+  clearTimeout(timer);pendiente=false;
+  const ok=saveLocal(),okD=guardarDiarioLocal();
+  setStatus(!ok?"nolocal":!okD?"diarionook":syncCfg()?"pend":"local");
+  programarSync();
 }
-async function initStore(){
-  const c=window.claude;
-  if(c&&typeof c.use==="function"){
-    try{
-      const pair=await withTimeout(Promise.all([c.use("db"),c.use("user")]),6000);
-      const user=pair[1],uid=user?await withTimeout(user.id(),4000):null;
-      if(pair[0]&&uid){
-        STORE.col=pair[0].collection("data/users/"+uid);
-        const snap=await withTimeout(STORE.col.get(),9000);
-        STORE.mode="db";
-        const data=parseSnap(snap);
-        if(data){S.habits=data.habits;S.logs=data.logs;S.mins=data.mins;S.ses=data.ses;S.diario=data.diario;if(data.dates)S.dates=data.dates;else seedDates();S.needsFull=false}
-        else makeSample();
-        return;
-      }
-    }catch(e){STORE.mode="local";STORE.col=null}
-  }
-  STORE.mode="local";
-  loadLocal();
-  cargarDiario();
-}
-async function refetch(){
-  if(STORE.mode!=="db"||dirty.size||W.busy||!S.ready||SH)return;
-  try{
-    const snap=await withTimeout(STORE.col.get(),8000);
-    if(dirty.size||W.busy||SH)return;
-    const data=parseSnap(snap);
-    const cmp=data&&Object.assign({},data,{dates:data.dates||S.dates});
-    if(cmp&&(canon(cmp)!==canon(S)||firmaDiario(cmp.diario)!==firmaDiario(S.diario))){S.habits=cmp.habits;S.logs=cmp.logs;S.mins=cmp.mins;S.ses=cmp.ses;S.dates=cmp.dates;S.diario=cmp.diario;migrateTones();render();renderNext()}
-  }catch(e){}
-}
-
+function cargarDatos(){loadLocal();cargarDiario()}
 /* ===== fechas: cuenta atrás ===== */
 const DEF_DATES=[];
 let DD=null;
@@ -2760,12 +2657,11 @@ function sesionesClick(t){
 
 /* ===== copia de seguridad: exportar e importar todos los datos ===== */
 const LS_COPIA="tracker-habitos:copia",LS_ANTES="tracker-habitos:antes-de-importar";
-const EN_CLAUDE=!!(window.claude&&typeof window.claude.use==="function");
 const ANDROID=!!(window.Android&&typeof window.Android.guardarCopia==="function");
 let CP=null;
 function datosCopia(){
   return{app:"habitos",formato:1,exportado:new Date().toISOString(),
-    habits:serializeDoc("habits",S).habits,logs:S.logs,mins:S.mins,sesiones:S.ses,dates:S.dates,diario:S.diario};
+    habits:habitosParaGuardar(S.habits),logs:S.logs,mins:S.mins,sesiones:S.ses,dates:S.dates,diario:S.diario};
 }
 function cuenta(d){
   let dias=0,min=0;const ids={};
@@ -2802,14 +2698,12 @@ function leerCopia(txt){
   /* tampoco traen sesiones (sesiones: null): las de ahora se quedan como están */
   return{copia:{habits:habits,logs:logs,mins:mins,sesiones:leerSesiones(o.sesiones,ids),dates:cleanDates(o.dates)||[],diario:leerDiario(o.diario,true)},fecha:isNaN(f)?null:f};
 }
-/* sustituye todos los datos por los de la copia (y en la cuenta, borra los años que ya no existan) */
+/* sustituye todos los datos por los de la copia (una copia sin diario o sin sesiones no toca los de ahora) */
 function aplicarCopia(c){
-  const viejos=allYears().map(y=>"logs-"+y).concat(minYears().map(y=>"mins-"+y));
-  if(c.diario){Object.keys(S.diario).forEach(k=>viejos.push("diario-"+k));S.diario=c.diario;DIARIO.sucio=true}
-  if(c.sesiones){sesYears().forEach(y=>viejos.push("ses-"+y));S.ses=c.sesiones}
+  if(c.diario){S.diario=c.diario;DIARIO.sucio=true}
+  if(c.sesiones)S.ses=c.sesiones;
   S.habits=c.habits;S.logs=c.logs;S.mins=c.mins;S.dates=c.dates;
   migrateTones();
-  if(STORE.mode==="db"){viejos.forEach(id=>dirty.add(id));S.needsFull=true}
   touch("habits");
   render();renderNext();
 }
@@ -2823,28 +2717,26 @@ function haceCuanto(t){
   return d<=0?"hoy":d===1?"ayer":"hace "+d+" días";
 }
 function dondeDatos(){
-  return STORE.mode==="db"?"Se guardan en tu cuenta de claude.ai":syncCfg()?"Se guardan aquí y se sincronizan con tu GitHub":
+  return syncCfg()?"Se guardan aquí y se sincronizan con tu GitHub":
     WV?"Se guardan solo en este móvil":"Se guardan solo en este navegador";
 }
 /* aviso si los datos solo están en este dispositivo y no hay copia reciente */
 function avisoCopia(){
-  if(!S.ready||STORE.mode==="db"||syncCfg()||!S.habits.some(h=>!h.sample))return"";
+  if(!S.ready||syncCfg()||!S.habits.some(h=>!h.sample))return"";
   const t=+lsGet(LS_COPIA)||0;
   if(t&&Date.now()-t<14*864e5)return"";
   return'<div class="notice"><p>'+esc(dondeDatos())+'. '+(t?"Última copia "+haceCuanto(t):"Aún no has hecho ninguna copia")+'.</p>'+
     '<button type="button" class="btn-sm" id="exp-aviso">Hacer copia</button></div>';
 }
 function exportHTML(){
-  const nota=EN_CLAUDE?"Aquí no se pueden descargar archivos: copia el texto y guárdalo en una nota, un correo o un archivo .json.":
-    ANDROID?"Elige dónde guardar el archivo, por ejemplo en Drive o en Descargas.":
+  const nota=ANDROID?"Elige dónde guardar el archivo, por ejemplo en Drive o en Descargas.":
     "Se descarga un archivo .json. Guárdalo en un sitio seguro, como Drive o un USB.";
   return'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
     '<div class="dlg-h"><h2 id="dlg-t">Exportar copia</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
     '<div style="display:grid;gap:16px">'+
       '<p class="resumen">'+esc(textoCuenta(cuenta(datosCopia())))+'<small>Hábitos, días marcados, sesiones de foco, fechas y diario</small></p>'+
       '<p class="note">'+esc(nota)+'</p>'+
-      '<div class="dlg-b">'+(EN_CLAUDE?'<button type="button" class="btn btn-line" data-close>Cerrar</button><button type="button" class="btn btn-dark" id="exp-copy">Copiar texto</button>':
-        '<button type="button" class="btn btn-line" id="exp-copy">Copiar texto</button><button type="button" class="btn btn-dark" id="exp-file">Descargar archivo</button>')+'</div>'+
+      '<div class="dlg-b"><button type="button" class="btn btn-line" id="exp-copy">Copiar texto</button><button type="button" class="btn btn-dark" id="exp-file">Descargar archivo</button></div>'+
       '<p class="ok" id="exp-ok" role="status"></p>'+
       '<textarea id="exp-txt" readonly hidden aria-label="Texto de la copia"></textarea>'+
     '</div></div></div>';
@@ -2949,7 +2841,7 @@ function copiaClick(t){
 /* ===== diario: una entrada por día, con negrita, cursiva, listas, dibujos e imágenes =====
    Cada entrada es HTML sencillo, siempre pasado por limpiarHTML. Las imágenes y los dibujos se reducen a
    JPEG de 1000 px como mucho, porque en el iPhone solo caben unos 5 MB en total. En este dispositivo se
-   guarda en su propia clave (tracker-habitos:diario); en claude.ai, un documento por día (diario-AAAA-MM-DD). */
+   guarda en su propia clave (tracker-habitos:diario). */
 const LS_DIARIO="tracker-habitos:diario";
 const DIA_MAX=1000,DIA_IMG_OBJ=260000,DIA_IMG_MAX=2e6,DIA_ENTRADA_MAX=4e6;
 const DIA_ESPACIO=5e6,DIA_RESERVA=3e5,DIA_AVISO=.8;
@@ -3011,15 +2903,13 @@ function medirEspacio(){
   DIARIO.uso=n;return n;
 }
 const fmtMB=n=>n<1e5?"menos de 0,1 MB":(n/1e6).toFixed(1).replace(".",",")+" MB";
-const espacioLocal=()=>STORE.mode!=="db";
-const pocoEspacio=()=>espacioLocal()&&DIARIO.uso>DIA_ESPACIO*DIA_AVISO;
+const pocoEspacio=()=>DIARIO.uso>DIA_ESPACIO*DIA_AVISO;
 /* en Safari del iPhone, una web que no se abre en 7 días puede perder sus datos; añadida a la pantalla
-   de inicio, no. Se avisa una vez, hasta que se toca «Entendido», y solo si los datos están en el dispositivo
-   (en claude.ai están en la cuenta y Safari no los puede borrar) */
+   de inicio, no. Se avisa una vez, hasta que se toca «Entendido» */
 const LS_AVISO_IOS="tracker-habitos:aviso-ios";
 const SAFARI_WEB=("standalone" in navigator)&&navigator.standalone===false&&location.protocol==="https:";
 function avisoSafari(){
-  if(!S.ready||!SAFARI_WEB||!espacioLocal()||lsGet(LS_AVISO_IOS))return"";
+  if(!S.ready||!SAFARI_WEB||lsGet(LS_AVISO_IOS))return"";
   return'<div class="notice"><p>Safari puede borrar los datos de una web si pasas 7 días sin abrirla. Añade Hábitos a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y no pasará.</p><button type="button" class="btn-sm" data-aviso-ios>Entendido</button></div>';
 }
 function avisoEspacio(){
@@ -3028,7 +2918,6 @@ function avisoEspacio(){
 }
 /* guarda el diario en este dispositivo; si no cabe, antes que el diario se pierde poder deshacer la última importación */
 function guardarDiarioLocal(){
-  if(STORE.mode==="db")return true;
   if(!DIARIO.sucio)return DIARIO.err!=="lleno";
   const txt=JSON.stringify({v:1,dias:S.diario});
   let ok=lsSet(LS_DIARIO,txt);
@@ -3076,7 +2965,7 @@ function diarioHTML(){
 function openDiario(trigger){
   if(!S.ready||SH)return;
   DI={dia:S.today,t:null,rango:null,img:null,trazos:[],trazo:null,tinta:TINTAS[0][1]};
-  if(espacioLocal())medirEspacio();
+  medirEspacio();
   openSheet("diario",diarioHTML(),trigger);
   const ed=$("#dia-txt"),dlg=$("#dlg");
   ed.addEventListener("input",()=>{if(ed.innerHTML&&!ed.querySelector("img")&&!ed.textContent.trim())ed.innerHTML="";programarDia()});
@@ -3122,14 +3011,11 @@ function pintarListaDiario(){
 }
 function pintarEstadoDiario(){
   const el=$("#dia-estado");if(!el)return;
-  let t;
-  if(!espacioLocal())t="Se guarda en tu cuenta de claude.ai";
-  else t=(WV?"Se guarda en este móvil":"Se guarda en este navegador")+(syncCfg()?" y en tu GitHub":"")+" · ocupa "+fmtMB(DIARIO.uso)+" de unos 5 MB";
+  const t=(WV?"Se guarda en este móvil":"Se guarda en este navegador")+(syncCfg()?" y en tu GitHub":"")+" · ocupa "+fmtMB(DIARIO.uso)+" de unos 5 MB";
   el.textContent=t;
   el.classList.toggle("aviso",pocoEspacio());
   if(pocoEspacio())el.textContent="Queda poco espacio: "+fmtMB(DIA_ESPACIO-DIARIO.uso)+" libres de unos 5 MB. Las imágenes ocupan mucho: haz una copia y quita las que no necesites.";
   if(DIARIO.err==="lleno")mostrarErrDia("No queda espacio: lo último que has escrito no se ha guardado. Quita alguna imagen o borra entradas antiguas (antes, haz una copia).");
-  else if(DIARIO.err==="grande")mostrarErrDia("Esta entrada es demasiado grande para guardarla en tu cuenta. Quita alguna imagen.");
 }
 function mostrarErrDia(m){const e=$("#dia-err");if(e){e.textContent=m;e.hidden=!m}}
 function programarDia(){if(!DI)return;clearTimeout(DI.t);DI.t=setTimeout(guardarDia,600)}
@@ -3247,12 +3133,10 @@ function ponerImagen(f){
 }
 function insertarImagen(src,alt){
   const ed=$("#dia-txt");if(!ed||!DI)return false;
-  if(espacioLocal()){
-    medirEspacio();
-    if(DIARIO.uso+src.length>DIA_ESPACIO-DIA_RESERVA){
-      mostrarErrDia("No cabe: en este dispositivo quedan "+fmtMB(DIA_ESPACIO-DIARIO.uso)+" libres. Haz una copia y quita alguna imagen antigua.");
-      pintarEstadoDiario();return false;
-    }
+  medirEspacio();
+  if(DIARIO.uso+src.length>DIA_ESPACIO-DIA_RESERVA){
+    mostrarErrDia("No cabe: en este dispositivo quedan "+fmtMB(DIA_ESPACIO-DIARIO.uso)+" libres. Haz una copia y quita alguna imagen antigua.");
+    pintarEstadoDiario();return false;
   }
   const im=document.createElement("img");im.src=src;im.alt=alt;
   /* va donde está el cursor; si hay texto seleccionado, justo detrás (nunca lo sustituye) */
@@ -3406,7 +3290,7 @@ function ajustesBody(){
       '<div class="pr-list" role="radiogroup" aria-labelledby="aj-pal">'+PALETAS.map(p=>
         '<button type="button" class="pr" role="radio" data-pal="'+p.id+'" aria-checked="'+(p.id===PALETA)+'"><i></i><span><b>'+p.nombre+'</b><small>'+p.desc+'</small></span>'+
         '<span class="pal-m" aria-hidden="true">'+[0,2,3,4].map(i=>{const t=tonoEn(p,TONES[i][1]);return'<span style="background:'+(LD?"light-dark("+t[1]+","+t[2]+")":t[1])+'"></span>'}).join("")+'</span></button>').join("")+'</div></section>'+
-    (PUEDE_SYNC?'<section class="aj-s" id="aj-sync" aria-labelledby="aj-sy">'+syncHTML()+'</section>':'')+
+    '<section class="aj-s" id="aj-sync" aria-labelledby="aj-sy">'+syncHTML()+'</section>'+
     '<section class="aj-s" id="aj-datos" aria-labelledby="datos-t">'+datosHTML()+'</section>'+
     '<section class="aj-s" aria-labelledby="aj-ar"><p class="lab ink" id="aj-ar">Hábitos archivados'+(n?" · "+n:"")+'</p>'+archivadosHTML()+'</section>';
 }
@@ -3425,7 +3309,7 @@ function cambiarHoja(kind,html){
   const ov=$("#ov");if(ov)ov.style.animation="none";
 }
 function ajustesClick(t){
-  if(PUEDE_SYNC&&syncClick(t))return;
+  if(syncClick(t))return;
   if(t.closest("[data-thm]")){themeClick(t);return}
   if(t.closest("[data-pal]")){paletaClick(t);return}
   if(t.closest("#exp")){openCopia("exportar");return}
@@ -3517,7 +3401,6 @@ function statsClick(t){
 const LS_SYNC="tracker-habitos:sync";
 const SYNC_FILE="habitos-sync.json",SYNC_DIARIO="habitos-diario.json",SYNC_SES="habitos-sesiones.json",SYNC_DESC="Hábitos · sincronización entre dispositivos (no lo borres)";
 const SYNC_API=(location.hash==="#test"&&lsGet("__api"))||"https://api.github.com";
-const PUEDE_SYNC=!EN_CLAUDE;
 const SY={busy:false,again:false,t:null,eleccion:null,off:false,cambios:true};
 const syncCfg=()=>{const c=readJSON(LS_SYNC);return c&&c.token&&c.gist?c:null};
 const syncGuarda=c=>lsSet(LS_SYNC,JSON.stringify(c));
@@ -3526,7 +3409,6 @@ const esDiario=k=>k.charCodeAt(0)===106&&k.charCodeAt(1)===58;   /* "j:" */
 /* cada clave va en un archivo del Gist: «j» el diario, «s» las sesiones, «d» todo lo demás (habitos-sync.json) */
 const grupoDe=k=>esDiario(k)?"j":k.charCodeAt(0)===115&&k.charCodeAt(1)===58?"s":"d";   /* "s:" */
 const soloGrupo=(m,g)=>{const o={};Object.keys(m).forEach(k=>{if(grupoDe(k)===g)o[k]=m[k]});return o};
-const firmaDiario=d=>JSON.stringify(Object.keys(d||{}).sort().map(k=>[k,d[k]]));
 /* huella corta de un texto: la base guardada lleva la huella de cada entrada del diario, no la entrada
    entera, para no ocupar dos veces el espacio de las imágenes en este dispositivo */
 function huella(s){
@@ -3541,7 +3423,7 @@ function compactar(m){const o={};Object.keys(m).forEach(k=>{o[k]=esDiario(k)?hue
 /* los datos como pares clave → valor, para poder comparar cambio a cambio */
 function aplanar(d){
   const m={orden:JSON.stringify(d.habits.map(h=>h.id))};
-  serializeDoc("habits",{habits:d.habits}).habits.forEach(h=>{m["h:"+h.id]=JSON.stringify(h)});
+  habitosParaGuardar(d.habits).forEach(h=>{m["h:"+h.id]=JSON.stringify(h)});
   Object.keys(d.logs||{}).forEach(hid=>{const o=d.logs[hid];Object.keys(o).forEach(y=>{const s=o[y];for(let i=0;i<s.length;i++)if(s.charCodeAt(i)===49)m["l:"+hid+":"+y+":"+i]="1"})});
   Object.keys(d.mins||{}).forEach(hid=>{const o=d.mins[hid];Object.keys(o).forEach(y=>{const r=o[y];Object.keys(r).forEach(i=>{if(+r[i]>0)m["m:"+hid+":"+y+":"+i]=String(+r[i])})})});
   (d.dates||[]).forEach(x=>{m["d:"+x.id]=JSON.stringify({id:x.id,name:x.name,date:x.date,rep:!!x.rep})});
@@ -3716,7 +3598,7 @@ function remotoPlano(R,L){
 async function gistEscribir(c,d,datos,diario,sesiones){
   const files={},ahora=new Date().toISOString();
   if(datos)files[SYNC_FILE]={content:JSON.stringify({app:"habitos",formato:1,exportado:ahora,
-    habits:serializeDoc("habits",d).habits,logs:d.logs,mins:d.mins,dates:d.dates})};
+    habits:habitosParaGuardar(d.habits),logs:d.logs,mins:d.mins,dates:d.dates})};
   if(diario)files[SYNC_DIARIO]={content:JSON.stringify({app:"habitos-diario",formato:1,exportado:ahora,diario:d.diario||{}})};
   /* las sesiones van en su propio archivo: una versión antigua de la app, que no las conoce, no puede borrarlas */
   if(sesiones)files[SYNC_SES]={content:JSON.stringify({app:"habitos-sesiones",formato:1,exportado:ahora,sesiones:d.ses||{}})};
@@ -3740,7 +3622,7 @@ async function gistBuscar(token){
 /* --- sincronizar --- */
 async function sincronizar(){
   const c=syncCfg();
-  if(!c||!PUEDE_SYNC||STORE.mode==="db"||!S.ready)return;
+  if(!c||!S.ready)return;
   if(SY.busy){SY.again=true;return}
   SY.busy=true;clearTimeout(SY.t);SY.t=null;
   if(DI)guardarDia();   /* lo que estés escribiendo en el diario entra en esta sincronización */
@@ -3777,7 +3659,7 @@ async function sincronizar(){
 /* tras un cambio, se sincroniza a los pocos segundos; con el diario abierto se espera más, para no subirlo
    entero en cada pausa al escribir (al cerrarlo o salir de la app se sube enseguida) */
 function programarSync(ms){
-  if(!PUEDE_SYNC||!syncCfg()||STORE.mode==="db")return;
+  if(!syncCfg())return;
   clearTimeout(SY.t);SY.t=setTimeout(sincronizar,ms==null?(DI?8000:2500):ms);
 }
 function textoErrSync(t){
@@ -3963,8 +3845,8 @@ window.__appEnSegundoPlano=function(si){BG.android=!!si;segundoPlano()};
 segundoPlano();
 document.addEventListener("visibilitychange",()=>{
   BG.doc=!!document.hidden;segundoPlano();
-  if(document.hidden){if(DI)guardarDia();if(dirty.size||DIARIO.sucio){clearTimeout(timer);flush()}if(SY.t){clearTimeout(SY.t);sincronizar()}return}
-  syncToday();refetch();if(F)tick();programarSync(0);
+  if(document.hidden){if(DI)guardarDia();if(pendiente||DIARIO.sucio)flush();if(SY.t){clearTimeout(SY.t);sincronizar()}return}
+  syncToday();if(F)tick();programarSync(0);
 });
 window.addEventListener("pageshow",()=>{BG.doc=!!document.hidden;segundoPlano()});
 let rzT=null;
@@ -3972,19 +3854,19 @@ window.addEventListener("resize",()=>{
   clearTimeout(rzT);
   rzT=setTimeout(()=>{if(S.ready&&V.view==="year"&&!SH)renderList()},160);
 });
-window.addEventListener("pagehide",()=>{BG.doc=true;segundoPlano();if(DI)guardarDia();if(dirty.size||DIARIO.sucio){clearTimeout(timer);flush()}});
+window.addEventListener("pagehide",()=>{BG.doc=true;segundoPlano();if(DI)guardarDia();if(pendiente||DIARIO.sucio)flush()});
 
 /* ===== arranque ===== */
-(async function boot(){
+(function boot(){
   const v=lsGet(LS_VIEW);if(v==="week"||v==="month"||v==="year")V.view=v;
   $("#add").setAttribute("inert","");
   applyTheme();applyPaleta();renderIntro();renderHello();setStatus("load");render();syncSoundUI();
-  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,STORE:STORE,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,PALETAS:PALETAS,paleta:()=>PALETA,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia},sync:{aplanar:aplanar,desaplanar:desaplanar,fusionar:fusionar,firma:firma,cfg:syncCfg,sincronizar:sincronizar,compactar:compactar,huella:huella,sinEjemplos:sinEjemplos,olvidar:olvidarGist,estado:()=>({cambios:SY.cambios,etag:GC.etag})},sesiones:{de:sesionesDe,abrir:abrirSesiones,leer:leerSesiones,nueva:nuevaSesion},diario:{limpiar:limpiarHTML,vacio:diaVacio,leer:leerDiario,reducir:reducirImagen,uso:()=>DIARIO,medir:medirEspacio,LS:LS_DIARIO}};
-  await initStore();
+  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,PALETAS:PALETAS,paleta:()=>PALETA,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia},sync:{aplanar:aplanar,desaplanar:desaplanar,fusionar:fusionar,firma:firma,cfg:syncCfg,sincronizar:sincronizar,compactar:compactar,huella:huella,sinEjemplos:sinEjemplos,olvidar:olvidarGist,estado:()=>({cambios:SY.cambios,etag:GC.etag})},sesiones:{de:sesionesDe,abrir:abrirSesiones,leer:leerSesiones,nueva:nuevaSesion},diario:{limpiar:limpiarHTML,vacio:diaVacio,leer:leerDiario,reducir:reducirImagen,uso:()=>DIARIO,medir:medirEspacio,LS:LS_DIARIO}};
+  cargarDatos();
   S.ready=true;
-  if(STORE.mode!=="db")medirEspacio();
+  medirEspacio();
   const mig=migrateTones();
-  setStatus(STORE.mode==="db"?"saved":PUEDE_SYNC&&syncCfg()?"sync":"local");
+  setStatus(syncCfg()?"sync":"local");
   render();
   if(mig)touch("habits");
   if(S.datesSeeded){S.datesSeeded=false;touch("dates")}
