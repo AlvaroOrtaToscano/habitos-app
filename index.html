@@ -252,6 +252,9 @@ body[data-modal] .fab{opacity:0;pointer-events:none}
 .dr span{min-width:0;font:700 14px/1.2 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dr small{flex:none;font:700 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
 .dr.cur{border-color:var(--ink)}
+/* sesiones: el título entero arriba y el día, la hora y los minutos debajo */
+.dr.ses{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left}
+.dr.ses span{max-width:100%}
 
 /* ===== pie de tarjeta, objetivo y foco ===== */
 .ft{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font:700 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
@@ -1207,7 +1210,7 @@ var Binaural=(function(){
   ];
   var MAXGAIN=.9,AHEAD=6;
   var ctx=null,out=null,lp=null,dry=null,wet=null,bus=null,layer=null,droneG=null,drones=[];
-  var cur=PRESETS[0],vol=.5,on=false,bg=false,stopT=null,timer=null,voices=[],pending=[];
+  var cur=PRESETS[0],vol=.5,on=false,bg=false,stopT=null,bgT=null,timer=null,voices=[],pending=[];
 
   function pick(id){for(var i=0;i<PRESETS.length;i++)if(PRESETS[i].id===id)return PRESETS[i];return PRESETS[0]}
   function now(){return ctx.currentTime}
@@ -1401,11 +1404,20 @@ var Binaural=(function(){
     if(hidden===bg)return;
     bg=hidden;
     if(!ctx)return;
+    clearTimeout(bgT);
+    var t=ctx.currentTime;
     if(bg){
       clearInterval(timer);timer=null;clearTimeout(stopT);
-      try{var r=ctx.suspend&&ctx.suspend();if(r&&r.catch)r.catch(function(){})}catch(e){}
+      /* primero se baja el volumen a cero (en unos 60 ms) y luego se duerme el audio. Cortarlo en seco, o que
+         el sistema congele la app con el sonido aún saliendo, hace un chasquido o repite un trocito («se peta»).
+         El fundido lo hace el propio audio, así que se completa aunque la página ya esté congelada */
+      if(out){out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.setTargetAtTime(0,t,.015)}
+      bgT=setTimeout(function(){if(bg&&ctx&&ctx.suspend)try{var r=ctx.suspend();if(r&&r.catch)r.catch(function(){})}catch(e){}},150);
     }else if(on){
-      wake();clearInterval(timer);timer=setInterval(sched,400);sched();
+      wake();
+      /* al volver, el sonido entra suave desde cero, sin golpe */
+      if(out){out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(0,t);out.gain.setTargetAtTime(level(),t,.25)}
+      clearInterval(timer);timer=setInterval(sched,400);sched();
     }
   }
   return {PRESETS:PRESETS,pick:pick,start:start,stop:stop,setPreset:setPreset,setVolume:setVolume,chime:chime,unlock:unlock,
@@ -1452,7 +1464,7 @@ const todayN=()=>{const t=new Date();return dn(t.getFullYear(),t.getMonth(),t.ge
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ===== estado ===== */
-const S={habits:[],logs:{},mins:{},dates:[],diario:{},ready:false,today:todayN(),needsFull:false};
+const S={habits:[],logs:{},mins:{},ses:{},dates:[],diario:{},ready:false,today:todayN(),needsFull:false};
 const V={view:"week",cur:S.today};
 const STORE={mode:"local",col:null};
 const LS_KEY="tracker-habitos:v1",LS_VIEW="tracker-habitos:vista",LS_PREFS="tracker-habitos:sonido",LS_FOCUS="tracker-habitos:foco",LS_FDUR="tracker-habitos:foco-dur";
@@ -1529,7 +1541,8 @@ function streak(h,st){
   return{cur:run,best:best};
 }
 /* minutos de foco: por hábito y año, {día del año: minutos} */
-function getMin(hid,n){const t=dt(n),o=(S.mins[hid]||{})[t.y];return(o&&+o[n-yStart(t.y)])||0}
+/* minutos de un día: los «sueltos» de antes de que se guardaran las sesiones (S.mins) más los de sus sesiones */
+function getMin(hid,n){const t=dt(n),o=(S.mins[hid]||{})[t.y];return((o&&+o[n-yStart(t.y)])||0)+minSes(hid,n,n)}
 function addMin(hid,n,m){
   const y=dt(n).y,i=String(n-yStart(y));
   if(!S.mins[hid])S.mins[hid]={};
@@ -1537,10 +1550,46 @@ function addMin(hid,n,m){
   o[i]=Math.min(1440,(+o[i]||0)+m);
   return y;
 }
-function sumMin(hid,a,b){
+function sumMin(hid,a,b){return minSueltos(hid,a,b)+minSes(hid,a,b)}
+function minSueltos(hid,a,b){
   const o=S.mins[hid];let s=0;if(!o)return 0;
   for(const y in o){const base=yStart(+y),r=o[y];for(const i in r){const n=base+(+i);if(n>=a&&n<=b)s+=+r[i]||0}}
   return s;
+}
+/* ===== sesiones guardadas: cada sesión de foco queda apuntada con su día, hora de inicio, minutos, título y
+   descripción, en S.ses = {hábito: {id: sesión}}. De una sesión solo se pueden cambiar el título y la
+   descripción, o borrarla (y entonces sus minutos dejan de contar). Los minutos siguen acumulándose por día ===== */
+const SES_TIT=60,SES_DESC=300;
+function limpiarSesion(o){
+  if(!o||typeof o!=="object")return null;
+  const n=parseKey(o.dia),m=Math.round(+o.min);
+  /* la fecha tiene que existir tal cual (2026-13-40 no es «otro día»: no vale) */
+  if(isNaN(n)||keyOf(n)!==o.dia||!(m>=1&&m<=1440))return null;
+  const hora=typeof o.hora==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(o.hora)?o.hora:"";
+  return{dia:keyOf(n),hora:hora,min:m,titulo:String(o.titulo||"").slice(0,SES_TIT),desc:String(o.desc||"").slice(0,SES_DESC)};
+}
+/* valida unas sesiones que vienen de fuera (copia, GitHub, este dispositivo); null si no hay. Con ids, solo las
+   de esos hábitos */
+function leerSesiones(o,ids){
+  if(!o||typeof o!=="object"||Array.isArray(o))return null;
+  const r={};
+  Object.keys(o).forEach(hid=>{
+    const x=o[hid];if((ids&&!ids[hid])||!x||typeof x!=="object")return;
+    Object.keys(x).forEach(sid=>{if(!/^[A-Za-z0-9_-]{1,40}$/.test(sid))return;const c=limpiarSesion(x[sid]);if(c)(r[hid]||(r[hid]={}))[sid]=c});
+  });
+  return r;
+}
+function minSes(hid,a,b){const o=S.ses[hid];if(!o)return 0;let s=0;for(const id in o){const n=parseKey(o[id].dia);if(n>=a&&n<=b)s+=o[id].min}return s}
+function sesionesDe(hid){
+  const o=S.ses[hid]||{};
+  return Object.keys(o).map(id=>Object.assign({id:id},o[id])).sort((a,b)=>a.dia!==b.dia?(a.dia<b.dia?1:-1):a.hora!==b.hora?(a.hora<b.hora?1:-1):(a.id<b.id?1:-1));
+}
+function sesYears(hid){const ys={};Object.keys(S.ses).forEach(h=>{if(hid&&h!==hid)return;Object.keys(S.ses[h]).forEach(id=>{ys[S.ses[h][id].dia.slice(0,4)]=1})});return Object.keys(ys)}
+function nuevaSesion(hid,n,t0,m,titulo,desc){
+  const d=new Date(t0),id="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  (S.ses[hid]||(S.ses[hid]={}))[id]={dia:keyOf(n),hora:pad(d.getHours())+":"+pad(d.getMinutes()),min:Math.min(1440,m),titulo:(titulo||"").slice(0,SES_TIT),desc:(desc||"").slice(0,SES_DESC)};
+  touch("ses-"+dt(n).y);
+  return id;
 }
 const fmtMin=m=>{m=Math.round(m);if(m<60)return m+" min";const h=Math.floor(m/60),r=m%60;return h+" h"+(r?" "+r+" min":"")};
 const tgLabel=n=>n>=7?"todos los días":n+(n===1?" día":" días");
@@ -1874,11 +1923,12 @@ function newId(){return"h"+Date.now().toString(36)+Math.random().toString(36).sl
 function deleteHabit(id){
   const years=S.logs[id]?Object.keys(S.logs[id]):[];
   S.habits=S.habits.filter(h=>h.id!==id);
-  const my=S.mins[id]?Object.keys(S.mins[id]):[];
-  delete S.logs[id];delete S.mins[id];
+  const my=S.mins[id]?Object.keys(S.mins[id]):[],sy=sesYears(id);
+  delete S.logs[id];delete S.mins[id];delete S.ses[id];
   touch("habits");
   years.forEach(y=>touch("logs-"+y));
   my.forEach(y=>touch("mins-"+y));
+  sy.forEach(y=>touch("ses-"+y));
 }
 function moveHabit(id,dir){
   /* sube o baja entre los hábitos activos (los archivados no cuentan) */
@@ -1936,7 +1986,7 @@ function closeSheet(viaPop){
   root.innerHTML="";root.onclick=null;root.onkeydown=null;
   document.documentElement.style.overflow="";
   document.body.removeAttribute("data-modal");
-  SH=null;D=null;
+  SH=null;D=null;SE=null;
   if(!viaPop)hsClose();
   if(t&&document.contains(t)){try{t.focus({preventScroll:true})}catch(e){}}
 }
@@ -1961,14 +2011,17 @@ function onSheetClick(e){
   else if(SH.kind==="exportar"||SH.kind==="importar")copiaClick(t);
   else if(SH.kind==="fsetup")fsetupClick(t);
   else if(SH.kind==="diario")diarioClick(t);
+  else if(SH.kind==="sesiones")sesionesClick(t);
 }
 
 /* ===== hoja de hábito ===== */
 function habitHTML(ed){
   const isNew=!ed,c=D.color;
   const tones=TONES.map(t=>'<button type="button" class="tn" data-tone="'+t[1]+'" style="--c:'+shade(t[1])+'" aria-label="'+esc(nombreTono(t[1]))+'" aria-pressed="'+(t[1]===c)+'"></button>').join("");
+  const nSes=ed?Object.keys(S.ses[ed.id]||{}).length:0;
   const manage=isNew?"":
-    '<div class="dlg-m"><button type="button" class="mini" id="f-up">'+ICON.up+'Subir</button><button type="button" class="mini" id="f-down">'+ICON.down+'Bajar</button><span class="sp"></span>'+
+    '<div class="dlg-m"><button type="button" class="mini" id="f-ses">'+ICON.timer+'Sesiones de foco'+(nSes?' · '+nSes:'')+'</button></div>'+
+    '<div class="dlg-m" style="margin-top:0;border-top:0"><button type="button" class="mini" id="f-up">'+ICON.up+'Subir</button><button type="button" class="mini" id="f-down">'+ICON.down+'Bajar</button><span class="sp"></span>'+
     '<button type="button" class="mini" id="f-arc">'+ICON.box+'Archivar</button><button type="button" class="mini del" id="f-del">'+ICON.trash+'Eliminar</button></div>';
   return'<div class="ov" id="ov"><form class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" novalidate>'+
     '<div class="dlg-h"><h2 id="dlg-t">'+(isNew?"Nuevo hábito":"Editar hábito")+'</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
@@ -2014,6 +2067,7 @@ function habitClick(t){
   const tg=t.closest("[data-tg]");
   if(tg){D.target=+tg.dataset.tg;$$("[data-tg]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.tg===D.target)));$("#tg-v").textContent=tgLabel(D.target);return}
   if(t.closest("#f-arc")){const id=D.id;closeSheet();archivar(id);return}
+  if(t.closest("#f-ses")){abrirSesiones(D.id);return}
   if(t.closest("#f-del")){$("#dlg-main").hidden=true;$("#dlg-confirm").hidden=false;$("#del-no").focus();return}
   if(t.closest("#del-no")){$("#dlg-confirm").hidden=true;$("#dlg-main").hidden=false;$("#f-del").focus();return}
   if(t.closest("#del-yes")){const id=D.id;closeSheet();deleteHabit(id);render();return}
@@ -2101,7 +2155,7 @@ function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 function makeSample(){
   const T=S.today,A=yStart(dt(T).y-1);
   const defs=[["Beber agua","8 vasos al día",TONES[0][1],.88],["Leer","20 páginas",TONES[2][1],.8],["Entrenar","4 días por semana",TONES[4][1],.7,4],["Estudiar","1 hora al día",TONES[6][1],.62,7,60]];
-  S.habits=[];S.logs={};S.mins={};
+  S.habits=[];S.logs={};S.mins={};S.ses={};
   defs.forEach((d,i)=>{
     const id="ej"+(i+1),r=rng(7000+i*131),rate=d[3];
     S.habits.push({id:id,name:d[0],goal:d[1],color:d[2],created:keyOf(A),target:d[4]||7,mins:d[5]||0,sample:true});
@@ -2144,26 +2198,33 @@ function serializeDoc(id,D){
   if(id==="habits")return{v:1,habits:D.habits.map(h=>{const o={id:h.id,name:h.name,goal:h.goal||"",color:h.color,created:h.created,target:h.target||7,mins:h.mins||0};if(h.sample)o.sample=true;if(h.archived)o.archived=h.archived;return o})};
   if(id==="dates")return{v:1,items:(D.dates||[]).map(d=>({id:d.id,name:d.name,date:d.date,rep:!!d.rep}))};
   if(id.indexOf("diario-")===0){const h=(D.diario||{})[id.slice(7)];return h?{v:1,html:h}:{}}
+  if(id.indexOf("ses-")===0){
+    const ys=id.slice(4),r={};
+    D.habits.forEach(h=>{const x=(D.ses||{})[h.id];if(x)Object.keys(x).forEach(sid=>{if(x[sid].dia.slice(0,4)===ys)(r[h.id]||(r[h.id]={}))[sid]=x[sid]})});
+    return r;
+  }
   const y=id.slice(5),o={};
   if(id.indexOf("mins-")===0){D.habits.forEach(h=>{const c=cleanMins(((D.mins||{})[h.id]||{})[y]);if(Object.keys(c).length)o[h.id]=c});return o}
   D.habits.forEach(h=>{const s=((D.logs[h.id]||{})[y]||"").replace(/0+$/,"");if(s)o[h.id]=s});
   return o;
 }
 function canon(D){
-  const ys={},ms={};
+  const ys={},ms={},ss={};
   Object.keys(D.logs).forEach(hid=>Object.keys(D.logs[hid]).forEach(y=>{ys[y]=1}));
   Object.keys(D.mins||{}).forEach(hid=>Object.keys(D.mins[hid]).forEach(y=>{ms[y]=1}));
-  const ids=["habits","dates"].concat(Object.keys(ys).sort().map(y=>"logs-"+y),Object.keys(ms).sort().map(y=>"mins-"+y));
+  Object.keys(D.ses||{}).forEach(hid=>Object.keys(D.ses[hid]).forEach(id=>{ss[D.ses[hid][id].dia.slice(0,4)]=1}));
+  const ids=["habits","dates"].concat(Object.keys(ys).sort().map(y=>"logs-"+y),Object.keys(ms).sort().map(y=>"mins-"+y),Object.keys(ss).sort().map(y=>"ses-"+y));
   return JSON.stringify(ids.map(id=>serializeDoc(id,D)));
 }
 function parseSnap(snap){
-  let hab=null,dates=null;const ylogs={},ymins={},diario={};
+  let hab=null,dates=null;const ylogs={},ymins={},diario={},yses={};
   snap.docs.forEach(d=>{
     if(!d.exists)return;
     const data=d.data()||{};
     if(d.id==="habits")hab=data;
     else if(d.id.indexOf("diario-")===0){const k=d.id.slice(7);if(claveDia(k)&&typeof data.html==="string"&&data.html&&data.html.length<=DIA_ENTRADA_MAX)diario[k]=data.html}
     else if(d.id==="dates")dates=data;
+    else if(d.id.indexOf("ses-")===0)Object.keys(data).forEach(hid=>{if(data[hid]&&typeof data[hid]==="object")Object.assign(yses[hid]||(yses[hid]={}),data[hid])});
     else if(d.id.indexOf("logs-")===0){const y=parseInt(d.id.slice(5),10);if(y>1900&&y<2200)ylogs[y]=data}
     else if(d.id.indexOf("mins-")===0){const y=parseInt(d.id.slice(5),10);if(y>1900&&y<2200)ymins[y]=data}
   });
@@ -2177,9 +2238,10 @@ function parseSnap(snap){
     const c=cleanMins(ymins[y][hid]);
     if(Object.keys(c).length)(mins[hid]||(mins[hid]={}))[y]=c;
   }));
-  return{habits:habits,logs:logs,mins:mins,dates:dates?cleanDates(dates.items):null,diario:diario};
+  const ids={};habits.forEach(h=>{ids[h.id]=1});
+  return{habits:habits,logs:logs,mins:mins,ses:leerSesiones(yses,ids)||{},dates:dates?cleanDates(dates.items):null,diario:diario};
 }
-function saveLocal(){return lsSet(LS_KEY,JSON.stringify({v:1,habits:S.habits,logs:S.logs,mins:S.mins,dates:S.dates}))}
+function saveLocal(){return lsSet(LS_KEY,JSON.stringify({v:1,habits:S.habits,logs:S.logs,mins:S.mins,ses:S.ses,dates:S.dates}))}
 function loadLocal(){
   try{
     const raw=lsGet(LS_KEY);
@@ -2193,6 +2255,7 @@ function loadLocal(){
           const r=o.mins[hid];
           if(r&&typeof r==="object")Object.keys(r).forEach(y=>{const c=cleanMins(r[y]);if(Object.keys(c).length)(S.mins[hid]||(S.mins[hid]={}))[y]=c});
         });
+        S.ses=leerSesiones(o.ses)||{};
         const cd=cleanDates(o.dates);if(cd)S.dates=cd;else seedDates();
         S.needsFull=false;return;
       }
@@ -2215,7 +2278,7 @@ function touch(id){
   if(id.indexOf("diario-")===0)DIARIO.sucio=true;
   SY.cambios=true;
   if(STORE.mode==="db"){
-    if(S.needsFull){S.needsFull=false;dirty.add("habits");dirty.add("dates");allYears().forEach(y=>dirty.add("logs-"+y));minYears().forEach(y=>dirty.add("mins-"+y));Object.keys(S.diario).forEach(k=>dirty.add("diario-"+k))}
+    if(S.needsFull){S.needsFull=false;dirty.add("habits");dirty.add("dates");allYears().forEach(y=>dirty.add("logs-"+y));minYears().forEach(y=>dirty.add("mins-"+y));sesYears().forEach(y=>dirty.add("ses-"+y));Object.keys(S.diario).forEach(k=>dirty.add("diario-"+k))}
     dirty.add(id);
   }
   setStatus("saving");
@@ -2261,7 +2324,7 @@ async function initStore(){
         const snap=await withTimeout(STORE.col.get(),9000);
         STORE.mode="db";
         const data=parseSnap(snap);
-        if(data){S.habits=data.habits;S.logs=data.logs;S.mins=data.mins;S.diario=data.diario;if(data.dates)S.dates=data.dates;else seedDates();S.needsFull=false}
+        if(data){S.habits=data.habits;S.logs=data.logs;S.mins=data.mins;S.ses=data.ses;S.diario=data.diario;if(data.dates)S.dates=data.dates;else seedDates();S.needsFull=false}
         else makeSample();
         return;
       }
@@ -2278,7 +2341,7 @@ async function refetch(){
     if(dirty.size||W.busy||SH)return;
     const data=parseSnap(snap);
     const cmp=data&&Object.assign({},data,{dates:data.dates||S.dates});
-    if(cmp&&(canon(cmp)!==canon(S)||firmaDiario(cmp.diario)!==firmaDiario(S.diario))){S.habits=cmp.habits;S.logs=cmp.logs;S.mins=cmp.mins;S.dates=cmp.dates;S.diario=cmp.diario;migrateTones();render();renderNext()}
+    if(cmp&&(canon(cmp)!==canon(S)||firmaDiario(cmp.diario)!==firmaDiario(S.diario))){S.habits=cmp.habits;S.logs=cmp.logs;S.mins=cmp.mins;S.ses=cmp.ses;S.dates=cmp.dates;S.diario=cmp.diario;migrateTones();render();renderNext()}
   }catch(e){}
 }
 
@@ -2370,11 +2433,12 @@ function saveDate(){
 }
 
 /* ===== sesiones de foco ===== */
-const DURS=[15,25,50,60,90];
+const DURS=[15,25,45,60,90],DUR_MAX=300;
+const durOk=v=>Number.isInteger(v)&&v>=1&&v<=DUR_MAX;
 let F=null,FD=null,foT=null,foKey="",foDrop=false,foView=null,foDone=null,foHist=false,foMiniKey="";
 const foTitle=document.title;
 function readJSON(k){try{return JSON.parse(lsGet(k)||"null")}catch(e){return null}}
-function lastDur(h){const o=readJSON(LS_FDUR)||{},v=+o[h.id];return DURS.indexOf(v)>=0?v:(DURS.indexOf(h.mins)>=0?h.mins:25)}
+function lastDur(h){const o=readJSON(LS_FDUR)||{},v=+o[h.id];return durOk(v)?v:(DURS.indexOf(h.mins)>=0?h.mins:25)}
 function saveDur(hid,v){const o=readJSON(LS_FDUR)||{};o[hid]=v;lsSet(LS_FDUR,JSON.stringify(o))}
 function saveF(){lsSet(LS_FOCUS,F?JSON.stringify(F):"")}
 function fElapsed(){return Math.max(0,(F.pAt||Date.now())-F.t0-F.pMs)}
@@ -2387,10 +2451,15 @@ function fsetupHTML(h){
     '<div style="display:grid;gap:18px">'+
       '<p class="lab" style="margin:-8px 0 0">Sesión de foco'+(info?" · "+esc(info):"")+'</p>'+
       '<div class="fld" role="group" aria-labelledby="lbl-dur"><span class="lbl" id="lbl-dur">Duración</span><div class="opts">'+
-        DURS.map(v=>'<button type="button" class="opt" data-dur="'+v+'" aria-pressed="'+(v===FD.dur)+'">'+v+' min</button>').join("")+'</div></div>'+
+        DURS.map(v=>'<button type="button" class="opt" data-dur="'+v+'" aria-pressed="'+(!FD.otro&&v===FD.dur)+'">'+v+' min</button>').join("")+
+        '<button type="button" class="opt" data-dur="otro" aria-pressed="'+FD.otro+'">Otro</button></div></div>'+
+      '<div class="fld" id="fs-otro-c"'+(FD.otro?'':' hidden')+'><label for="fs-otro">Minutos <em>(de 1 a '+DUR_MAX+')</em></label><input type="number" id="fs-otro" inputmode="numeric" min="1" max="'+DUR_MAX+'" step="1" value="'+(FD.otro?FD.dur:"")+'"></div>'+
+      '<div class="fld"><label for="fs-tit">Título <em>(opcional)</em></label><input type="text" id="fs-tit" maxlength="'+SES_TIT+'" autocomplete="off" placeholder="Repaso del tema 3"></div>'+
+      '<div class="fld"><label for="fs-desc">Descripción <em>(opcional)</em></label><textarea id="fs-desc" maxlength="'+SES_DESC+'" placeholder="Qué vas a hacer en esta sesión"></textarea></div>'+
       (Binaural.supported()?'<div class="sw-row" style="margin:0"><div><b style="font:700 15px var(--sans)">Música Foco</b><div class="note" style="margin-top:4px">Piano eléctrico suave · pocas notas</div></div>'+
         '<button type="button" class="switch" id="fs-snd" role="switch" aria-checked="'+FD.snd+'" aria-label="Música durante la sesión"></button></div>':"")+
       '<p class="note">'+esc(rule)+'</p>'+
+      '<p class="err" id="fs-err" role="alert" hidden></p>'+
       '<div class="dlg-b"><button type="button" class="btn btn-line" data-close>Cancelar</button><button type="button" class="btn btn-dark" id="fs-go">Empezar</button></div>'+
     '</div></div></div>';
 }
@@ -2398,18 +2467,32 @@ function openFocusSetup(hid,trigger){
   if(!S.ready||SH||F)return;
   const h=habit(hid);if(!h)return;
   FD={hid:h.id,dur:lastDur(h),snd:PREFS.sound!==false&&Binaural.supported()};
+  FD.otro=DURS.indexOf(FD.dur)<0;
   openSheet("fsetup",fsetupHTML(h),trigger);
 }
 function fsetupClick(t){
   const d=t.closest("[data-dur]");
-  if(d){FD.dur=+d.dataset.dur;$$("[data-dur]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.dur===FD.dur)));return}
+  if(d){
+    FD.otro=d.dataset.dur==="otro";
+    if(!FD.otro)FD.dur=+d.dataset.dur;
+    $$("[data-dur]").forEach(b=>b.setAttribute("aria-pressed",String(b===d)));
+    $("#fs-otro-c").hidden=!FD.otro;$("#fs-err").hidden=true;
+    if(FD.otro){const i=$("#fs-otro");if(!i.value)i.value=FD.dur;try{i.focus()}catch(e){}}
+    return;
+  }
   if(t.closest("#fs-snd")){FD.snd=!FD.snd;$("#fs-snd").setAttribute("aria-checked",String(FD.snd));return}
   if(t.closest("#fs-go"))startFocus();
 }
 function startFocus(){
   const h=habit(FD.hid);if(!h)return;
+  if(FD.otro){
+    const v=Math.round(+$("#fs-otro").value);
+    if(!durOk(v)){const e=$("#fs-err");e.textContent="Pon una duración de 1 a "+DUR_MAX+" minutos.";e.hidden=false;$("#fs-otro").focus();return}
+    FD.dur=v;
+  }
+  const titulo=$("#fs-tit").value.trim().slice(0,SES_TIT),desc=$("#fs-desc").value.trim().slice(0,SES_DESC);
   saveDur(h.id,FD.dur);
-  F={hid:h.id,day:S.today,dur:FD.dur,t0:Date.now(),pAt:0,pMs:0,snd:!!FD.snd,prevOn:Binaural.isOn()};
+  F={hid:h.id,day:S.today,dur:FD.dur,t0:Date.now(),pAt:0,pMs:0,snd:!!FD.snd,prevOn:Binaural.isOn(),titulo:titulo,desc:desc};
   if(SH)SH.trigger=null;
   closeSheet();
   foDone=null;
@@ -2510,7 +2593,7 @@ function showFocus(){
   const h=habit(F.hid);
   openOverlay('<div class="in-top"><button type="button" class="chip" id="fo-min" aria-label="Minimizar y seguir usando la app">'+ICON.down+'<span>Minimizar</span></button>'+
       (Binaural.supported()?'<button type="button" class="chip" id="fo-snd" aria-pressed="false">'+ICON.bars+'<span id="fo-snd-t">Sonido off</span></button>':"")+'</div>'+
-    '<div class="fo-mid"><p class="lab" style="margin:0"><i class="dot busy" id="fo-dot"></i>Sesión de foco</p><h2>'+esc(h?h.name:"Sesión")+'</h2>'+
+    '<div class="fo-mid"><p class="lab" style="margin:0"><i class="dot busy" id="fo-dot"></i>Sesión de foco</p><h2>'+esc(h?h.name:"Sesión")+'</h2>'+(F.titulo?'<p class="lab ink" style="margin:-4px 0 0">'+esc(F.titulo)+'</p>':'')+
       '<div class="clock" id="fo-clock" role="timer"></div><div class="bar"><i id="fo-bar"></i></div><p class="lab" id="fo-sub"></p></div>'+
     '<div class="fo-bot"><div class="fo-row"><button type="button" class="btn btn-line" id="fo-end">Terminar</button><button type="button" class="btn btn-dark" id="fo-pause">'+(F.pAt?"Seguir":"Pausa")+'</button></div>'+
       '<button type="button" class="mini" id="fo-drop">Descartar</button></div>');
@@ -2571,7 +2654,7 @@ function finishFocus(complete){
   if(!F)return;
   clearInterval(foT);foT=null;
   const e=Math.min(F.dur*60000,fElapsed()),m=complete?F.dur:Math.floor(e/60000),h=habit(F.hid),day=F.day,lines=[];
-  if(h&&m>0){const y=addMin(h.id,day,m);touch("mins-"+y)}
+  if(h&&m>0)nuevaSesion(h.id,day,F.t0,m,F.titulo,F.desc);
   if(h){
     const tot=getMin(h.id,day),was=isDone(h.id,day),ok=h.mins>0?tot>=h.mins:complete;
     let marked=false;
@@ -2580,6 +2663,7 @@ function finishFocus(complete){
     if(h.mins>0)lines.push(tot>=h.mins?"Objetivo del día cumplido · "+tot+"/"+h.mins+" min":"Hoy llevas "+tot+" de "+h.mins+" min · faltan "+(h.mins-tot));
     else if(m>0)lines.push("Hoy llevas "+fmtMin(tot));
     lines.push(marked?"Día marcado":was?"El día ya estaba marcado":"Día sin marcar");
+    if(m>0)lines.push(F.titulo?"Guardada como «"+F.titulo+"»":"Guardada en las sesiones del hábito");
   }
   if(complete)Binaural.chime();
   endSound();
@@ -2618,9 +2702,60 @@ function restoreFocus(){
   const f=readJSON(LS_FOCUS);
   if(!f||typeof f!=="object")return;
   if(!habit(f.hid)||!(+f.dur>0)||!(+f.t0>0)){lsSet(LS_FOCUS,"");return}
-  F={hid:String(f.hid),day:+f.day||S.today,dur:+f.dur,t0:+f.t0,pAt:+f.pAt||0,pMs:+f.pMs||0,snd:false,prevOn:false};
+  F={hid:String(f.hid),day:+f.day||S.today,dur:+f.dur,t0:+f.t0,pAt:+f.pAt||0,pMs:+f.pMs||0,snd:false,prevOn:false,
+    titulo:String(f.titulo||"").slice(0,SES_TIT),desc:String(f.desc||"").slice(0,SES_DESC)};
   foView="mini";
   if(fElapsed()>=F.dur*60000)finishFocus(true);else{paintMini();startTicker()}
+}
+
+/* ===== hoja de sesiones de un hábito: la lista, y en cada una cambiar el título y la descripción o borrarla ===== */
+let SE=null;
+function sesionesBody(){
+  const h=habit(SE.hid);if(!h)return"";
+  const L=sesionesDe(SE.hid),tot=L.reduce((a,x)=>a+x.min,0),sueltos=minSueltos(SE.hid,-1e9,1e9);
+  const cab='<div class="dlg-h"><h2 id="dlg-t">Sesiones · '+esc(h.name)+'</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>';
+  const x=SE.ed&&L.find(y=>y.id===SE.ed);
+  if(x){
+    return cab+'<div style="display:grid;gap:16px">'+
+      '<p class="resumen">'+esc(fmtDay(parseKey(x.dia))+(x.hora?" · "+x.hora:"")+" · "+fmtMin(x.min))+'<small>Del día, la hora y los minutos no se pueden cambiar</small></p>'+
+      '<div class="fld"><label for="se-tit">Título</label><input type="text" id="se-tit" maxlength="'+SES_TIT+'" autocomplete="off" placeholder="Sin título" value="'+esc(x.titulo)+'"></div>'+
+      '<div class="fld"><label for="se-desc">Descripción</label><textarea id="se-desc" maxlength="'+SES_DESC+'" placeholder="Sin descripción">'+esc(x.desc)+'</textarea></div>'+
+      '<div class="dlg-b"><button type="button" class="btn btn-line" id="se-volver">Volver</button><button type="button" class="btn btn-dark" id="se-ok">Guardar</button></div>'+
+      '<div class="dlg-m"><span class="sp"></span><button type="button" class="mini del'+(SE.borrar?' sure':'')+'" id="se-del">'+ICON.trash+(SE.borrar?'¿Seguro? Toca otra vez':'Borrar sesión')+'</button></div>'+
+    '</div>';
+  }
+  const lista=L.length?'<div class="dl">'+L.map(y=>'<button type="button" class="dr ses" data-ses="'+esc(y.id)+'"><span>'+esc(y.titulo||"Sin título")+'</span><small>'+
+      esc(fmtDay(parseKey(y.dia))+(y.hora?" · "+y.hora:"")+" · "+fmtMin(y.min))+'</small></button>').join("")+'</div>':
+    '<p class="note">Aún no hay sesiones guardadas. Empieza una con el reloj ⏱ de la tarjeta del hábito.</p>';
+  return cab+'<div style="display:grid;gap:16px">'+
+    (L.length?'<p class="note">'+esc(L.length+(L.length===1?" sesión":" sesiones")+" · "+fmtMin(tot)+" en total. Toca una para ponerle título o descripción, o borrarla.")+'</p>':'')+
+    lista+
+    (sueltos?'<p class="note">'+esc("Además, "+fmtMin(sueltos)+" de foco de antes de que se guardaran las sesiones una a una.")+'</p>':'')+
+  '</div>';
+}
+function pintarSesiones(){const d=$("#dlg");if(d&&SE)d.innerHTML=sesionesBody()}
+function abrirSesiones(hid,trigger){
+  if(!habit(hid))return;
+  SE={hid:hid,ed:null,borrar:false};
+  const html='<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+sesionesBody()+'</div></div>';
+  if(SH)cambiarHoja("sesiones",html);else openSheet("sesiones",html,trigger);
+}
+function sesionesClick(t){
+  if(!SE)return;
+  let el;
+  if((el=t.closest("[data-ses]"))){SE.ed=el.dataset.ses;SE.borrar=false;pintarSesiones();const i=$("#se-tit");if(i)try{i.focus({preventScroll:true})}catch(e){}return}
+  if(t.closest("#se-volver")){SE.ed=null;SE.borrar=false;pintarSesiones();return}
+  const x=SE.ed&&(S.ses[SE.hid]||{})[SE.ed];
+  if(!x)return;
+  if(t.closest("#se-ok")){
+    x.titulo=$("#se-tit").value.trim().slice(0,SES_TIT);x.desc=$("#se-desc").value.trim().slice(0,SES_DESC);
+    touch("ses-"+x.dia.slice(0,4));SE.ed=null;pintarSesiones();return;
+  }
+  if(t.closest("#se-del")){
+    if(!SE.borrar){SE.borrar=true;pintarSesiones();return}
+    delete S.ses[SE.hid][SE.ed];if(!Object.keys(S.ses[SE.hid]).length)delete S.ses[SE.hid];
+    touch("ses-"+x.dia.slice(0,4));SE.ed=null;SE.borrar=false;render();pintarSesiones();return;
+  }
 }
 
 /* ===== copia de seguridad: exportar e importar todos los datos ===== */
@@ -2630,13 +2765,14 @@ const ANDROID=!!(window.Android&&typeof window.Android.guardarCopia==="function"
 let CP=null;
 function datosCopia(){
   return{app:"habitos",formato:1,exportado:new Date().toISOString(),
-    habits:serializeDoc("habits",S).habits,logs:S.logs,mins:S.mins,dates:S.dates,diario:S.diario};
+    habits:serializeDoc("habits",S).habits,logs:S.logs,mins:S.mins,sesiones:S.ses,dates:S.dates,diario:S.diario};
 }
 function cuenta(d){
   let dias=0,min=0;const ids={};
   d.habits.forEach(h=>{ids[h.id]=1});
   Object.keys(d.logs||{}).forEach(hid=>{if(!ids[hid])return;const o=d.logs[hid];Object.keys(o).forEach(y=>{const s=o[y];for(let i=0;i<s.length;i++)if(s.charCodeAt(i)===49)dias++})});
   Object.keys(d.mins||{}).forEach(hid=>{if(!ids[hid])return;const o=d.mins[hid];Object.keys(o).forEach(y=>{const r=o[y];Object.keys(r).forEach(i=>{min+=+r[i]||0})})});
+  Object.keys(d.sesiones||{}).forEach(hid=>{if(!ids[hid])return;const o=d.sesiones[hid];Object.keys(o).forEach(id=>{min+=+o[id].min||0})});
   return{habitos:d.habits.length,dias:dias,min:min,fechas:(d.dates||[]).length,diario:Object.keys(d.diario||{}).length};
 }
 function textoCuenta(c){
@@ -2663,12 +2799,14 @@ function leerCopia(txt){
   });
   const f=new Date(o.exportado);
   /* las copias antiguas no traen diario (diario: null): al importarlas, el diario de ahora se queda como está */
-  return{copia:{habits:habits,logs:logs,mins:mins,dates:cleanDates(o.dates)||[],diario:leerDiario(o.diario,true)},fecha:isNaN(f)?null:f};
+  /* tampoco traen sesiones (sesiones: null): las de ahora se quedan como están */
+  return{copia:{habits:habits,logs:logs,mins:mins,sesiones:leerSesiones(o.sesiones,ids),dates:cleanDates(o.dates)||[],diario:leerDiario(o.diario,true)},fecha:isNaN(f)?null:f};
 }
 /* sustituye todos los datos por los de la copia (y en la cuenta, borra los años que ya no existan) */
 function aplicarCopia(c){
   const viejos=allYears().map(y=>"logs-"+y).concat(minYears().map(y=>"mins-"+y));
   if(c.diario){Object.keys(S.diario).forEach(k=>viejos.push("diario-"+k));S.diario=c.diario;DIARIO.sucio=true}
+  if(c.sesiones){sesYears().forEach(y=>viejos.push("ses-"+y));S.ses=c.sesiones}
   S.habits=c.habits;S.logs=c.logs;S.mins=c.mins;S.dates=c.dates;
   migrateTones();
   if(STORE.mode==="db"){viejos.forEach(id=>dirty.add(id));S.needsFull=true}
@@ -2703,7 +2841,7 @@ function exportHTML(){
   return'<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">'+
     '<div class="dlg-h"><h2 id="dlg-t">Exportar copia</h2><button type="button" class="circ sm" data-close aria-label="Cerrar">'+ICON.x+'</button></div>'+
     '<div style="display:grid;gap:16px">'+
-      '<p class="resumen">'+esc(textoCuenta(cuenta(datosCopia())))+'<small>Hábitos, días marcados, minutos de foco, fechas y diario</small></p>'+
+      '<p class="resumen">'+esc(textoCuenta(cuenta(datosCopia())))+'<small>Hábitos, días marcados, sesiones de foco, fechas y diario</small></p>'+
       '<p class="note">'+esc(nota)+'</p>'+
       '<div class="dlg-b">'+(EN_CLAUDE?'<button type="button" class="btn btn-line" data-close>Cerrar</button><button type="button" class="btn btn-dark" id="exp-copy">Copiar texto</button>':
         '<button type="button" class="btn btn-line" id="exp-copy">Copiar texto</button><button type="button" class="btn btn-dark" id="exp-file">Descargar archivo</button>')+'</div>'+
@@ -3307,8 +3445,10 @@ let STV="semanas";
 function focoDias(){
   const out=[];
   S.habits.forEach(h=>{
-    const o=S.mins[h.id];if(!o)return;
-    Object.keys(o).forEach(y=>{const base=yStart(+y),r=o[y];Object.keys(r).forEach(i=>{const m=+r[i]||0;if(m>0)out.push({h:h,n:base+(+i),m:m})})});
+    const o=S.mins[h.id];
+    if(o)Object.keys(o).forEach(y=>{const base=yStart(+y),r=o[y];Object.keys(r).forEach(i=>{const m=+r[i]||0;if(m>0)out.push({h:h,n:base+(+i),m:m})})});
+    const x=S.ses[h.id];
+    if(x)Object.keys(x).forEach(id=>out.push({h:h,n:parseKey(x[id].dia),m:x[id].min}));
   });
   return out;
 }
@@ -3375,7 +3515,7 @@ function statsClick(t){
    este dispositivo y GitHub: lo que solo cambió en un lado se aplica en los dos (también los borrados);
    si lo mismo cambió en los dos, gana este dispositivo. El archivo del Gist es una copia de seguridad normal. */
 const LS_SYNC="tracker-habitos:sync";
-const SYNC_FILE="habitos-sync.json",SYNC_DIARIO="habitos-diario.json",SYNC_DESC="Hábitos · sincronización entre dispositivos (no lo borres)";
+const SYNC_FILE="habitos-sync.json",SYNC_DIARIO="habitos-diario.json",SYNC_SES="habitos-sesiones.json",SYNC_DESC="Hábitos · sincronización entre dispositivos (no lo borres)";
 const SYNC_API=(location.hash==="#test"&&lsGet("__api"))||"https://api.github.com";
 const PUEDE_SYNC=!EN_CLAUDE;
 const SY={busy:false,again:false,t:null,eleccion:null,off:false,cambios:true};
@@ -3383,7 +3523,9 @@ const syncCfg=()=>{const c=readJSON(LS_SYNC);return c&&c.token&&c.gist?c:null};
 const syncGuarda=c=>lsSet(LS_SYNC,JSON.stringify(c));
 const firma=m=>JSON.stringify(Object.keys(m).sort().map(k=>[k,m[k]]));
 const esDiario=k=>k.charCodeAt(0)===106&&k.charCodeAt(1)===58;   /* "j:" */
-const soloDiario=(m,si)=>{const o={};Object.keys(m).forEach(k=>{if(esDiario(k)===si)o[k]=m[k]});return o};
+/* cada clave va en un archivo del Gist: «j» el diario, «s» las sesiones, «d» todo lo demás (habitos-sync.json) */
+const grupoDe=k=>esDiario(k)?"j":k.charCodeAt(0)===115&&k.charCodeAt(1)===58?"s":"d";   /* "s:" */
+const soloGrupo=(m,g)=>{const o={};Object.keys(m).forEach(k=>{if(grupoDe(k)===g)o[k]=m[k]});return o};
 const firmaDiario=d=>JSON.stringify(Object.keys(d||{}).sort().map(k=>[k,d[k]]));
 /* huella corta de un texto: la base guardada lleva la huella de cada entrada del diario, no la entrada
    entera, para no ocupar dos veces el espacio de las imágenes en este dispositivo */
@@ -3404,16 +3546,25 @@ function aplanar(d){
   Object.keys(d.mins||{}).forEach(hid=>{const o=d.mins[hid];Object.keys(o).forEach(y=>{const r=o[y];Object.keys(r).forEach(i=>{if(+r[i]>0)m["m:"+hid+":"+y+":"+i]=String(+r[i])})})});
   (d.dates||[]).forEach(x=>{m["d:"+x.id]=JSON.stringify({id:x.id,name:x.name,date:x.date,rep:!!x.rep})});
   Object.keys(d.diario||{}).forEach(k=>{if(d.diario[k])m["j:"+k]=d.diario[k]});
+  Object.keys(d.ses||{}).forEach(hid=>{const o=d.ses[hid];Object.keys(o).forEach(id=>{const x=o[id];m["s:"+hid+":"+id]=JSON.stringify({dia:x.dia,hora:x.hora,min:x.min,titulo:x.titulo,desc:x.desc})})});
   return m;
 }
 function desaplanar(m){
-  const hs={},logs={},mins={},dates=[],diario={};
+  const hs={},logs={},mins={},dates=[],diario={},ses={};
   const parte=k=>{const a=k.lastIndexOf(":"),b=k.lastIndexOf(":",a-1);return{hid:k.slice(2,b),y:+k.slice(b+1,a),i:+k.slice(a+1)}};
   Object.keys(m).forEach(k=>{
     const t=k.slice(0,2);
     if(t==="h:"){try{const h=cleanHabit(JSON.parse(m[k]));if(h)hs[h.id]=h}catch(e){}}
     else if(t==="d:"){try{const d=cleanDate(JSON.parse(m[k]));if(d)dates.push(d)}catch(e){}}
     else if(t==="j:"){const dia=k.slice(2);if(claveDia(dia)&&typeof m[k]==="string"&&m[k])diario[dia]=m[k]}
+  });
+  /* sesiones: solo las de hábitos que existen */
+  Object.keys(m).forEach(k=>{
+    if(k.slice(0,2)!=="s:")return;
+    const a=k.indexOf(":",2),hid=k.slice(2,a),id=k.slice(a+1);
+    if(a<0||!hs[hid]||!/^[A-Za-z0-9_-]{1,40}$/.test(id))return;
+    let x=null;try{x=limpiarSesion(JSON.parse(m[k]))}catch(e){}
+    if(x)(ses[hid]||(ses[hid]={}))[id]=x;
   });
   Object.keys(m).forEach(k=>{
     const t=k.slice(0,2);if(t!=="l:"&&t!=="m:")return;
@@ -3431,7 +3582,7 @@ function desaplanar(m){
   (Array.isArray(orden)?orden:[]).forEach(id=>{if(hs[id]&&habits.indexOf(hs[id])<0)habits.push(hs[id])});
   Object.keys(hs).forEach(id=>{if(habits.indexOf(hs[id])<0)habits.push(hs[id])});
   dates.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
-  return{habits:habits,logs:logs,mins:mins,dates:dates,diario:diario};
+  return{habits:habits,logs:logs,mins:mins,ses:ses,dates:dates,diario:diario};
 }
 /* fusión a tres bandas: base (última sincronizada), local y remoto.
    En la base, las entradas del diario pueden ser solo su huella (ver compactar) */
@@ -3452,13 +3603,14 @@ function aplicarDatos(d,conEjemplos){
     const ej=S.habits.filter(h=>h.sample&&!d.habits.some(x=>x.id===h.id));
     if(ej.length){
       d.habits=ej.concat(d.habits);
-      ej.forEach(h=>{if(S.logs[h.id])d.logs[h.id]=S.logs[h.id];if(S.mins[h.id])d.mins[h.id]=S.mins[h.id]});
+      ej.forEach(h=>{if(S.logs[h.id])d.logs[h.id]=S.logs[h.id];if(S.mins[h.id])d.mins[h.id]=S.mins[h.id];if(S.ses[h.id])d.ses[h.id]=S.ses[h.id]});
     }
   }
-  S.habits=d.habits;S.logs=d.logs;S.mins=d.mins;S.dates=d.dates;
+  S.habits=d.habits;S.logs=d.logs;S.mins=d.mins;S.ses=d.ses||{};S.dates=d.dates;
   if(d.diario){S.diario=d.diario;DIARIO.sucio=true}
   migrateTones();saveLocal();guardarDiarioLocal();render();renderNext();refrescarDiario();
   if(SH&&SH.kind==="ajustes"&&!SY.eleccion)repintarAjustes();
+  if(SH&&SH.kind==="sesiones")pintarSesiones();
 }
 
 /* --- GitHub: solo se usan los endpoints de Gists --- */
@@ -3515,9 +3667,9 @@ async function gistLeer(c){
   const sinCambios=res.status===304;
   if(!sinCambios){GC.gist=c.gist;GC.etag=res.etag;GC.g=res.datos}
   const fs=(GC.g&&GC.g.files)||{},usados={};
-  const txt=await gistContenido(fs[SYNC_FILE],usados),txtD=await gistContenido(fs[SYNC_DIARIO],usados);
+  const txt=await gistContenido(fs[SYNC_FILE],usados),txtD=await gistContenido(fs[SYNC_DIARIO],usados),txtS=await gistContenido(fs[SYNC_SES],usados);
   GC.raw=usados;
-  const R={datos:null,diario:null,estDatos:"falta",estDiario:"falta",sinCambios:sinCambios};
+  const R={datos:null,diario:null,ses:null,estDatos:"falta",estDiario:"falta",estSes:"falta",sinCambios:sinCambios};
   if(txt!=null){
     const r=leerCopia(txt);
     if(r.copia){R.datos=r.copia;R.estDatos="ok"}
@@ -3529,31 +3681,45 @@ async function gistLeer(c){
     else if(!o||o.app!=="habitos-diario"||!o.diario||typeof o.diario!=="object"||Array.isArray(o.diario))R.estDiario="dañado";
     else{R.diario=leerDiario(o.diario,true)||{};R.estDiario="ok"}
   }
+  if(txtS!=null){
+    let o=null;try{o=JSON.parse(txtS)}catch(e){}
+    if(o&&o.app==="habitos-sesiones"&&+o.formato>1)R.estSes="nueva";
+    else if(!o||o.app!=="habitos-sesiones"||!o.sesiones||typeof o.sesiones!=="object"||Array.isArray(o.sesiones))R.estSes="dañado";
+    else{R.ses=leerSesiones(o.sesiones)||{};R.estSes="ok"}
+  }
   return R;
 }
 /* lo que se sincroniza: todo menos los hábitos de ejemplo, que son de cada dispositivo */
 function sinEjemplos(d){
   const ej={};(d.habits||[]).forEach(h=>{if(h.sample)ej[h.id]=1});
   const quita=o=>{const r={};Object.keys(o||{}).forEach(k=>{if(!ej[k])r[k]=o[k]});return r};
-  return{habits:(d.habits||[]).filter(h=>!h.sample),logs:quita(d.logs),mins:quita(d.mins),dates:d.dates||[],diario:d.diario||{}};
+  return{habits:(d.habits||[]).filter(h=>!h.sample),logs:quita(d.logs),mins:quita(d.mins),ses:quita(d.ses),dates:d.dates||[],diario:d.diario||{}};
 }
 const estadoSync=()=>sinEjemplos(S);
 /* lo que hay en GitHub, como pares clave → valor. Si a GitHub le falta un archivo, se toma lo de este
    dispositivo (y luego se vuelve a crear con ello); si no se puede leer, no se sincroniza */
 function remotoPlano(R,L){
-  if(R.estDatos==="nueva"||R.estDiario==="nueva")throw ErrSync("nueva");
+  if(R.estDatos==="nueva"||R.estDiario==="nueva"||R.estSes==="nueva")throw ErrSync("nueva");
   if(R.estDatos==="dañado")throw ErrSync("datos");
   if(R.estDiario==="dañado")throw ErrSync("diario");
-  const m=R.datos?aplanar(Object.assign(sinEjemplos(R.datos),{diario:{}})):soloDiario(L,false);
-  if(R.diario){const d=aplanar({habits:[],diario:R.diario});Object.keys(d).forEach(k=>{if(esDiario(k))m[k]=d[k]})}
-  else Object.assign(m,soloDiario(L,true));
+  if(R.estSes==="dañado")throw ErrSync("sesiones");
+  const m=R.datos?soloGrupo(aplanar(Object.assign(sinEjemplos(R.datos),{diario:{},ses:{}})),"d"):soloGrupo(L,"d");
+  if(R.diario)Object.assign(m,soloGrupo(aplanar({habits:[],diario:R.diario}),"j"));else Object.assign(m,soloGrupo(L,"j"));
+  if(R.ses){
+    /* las sesiones de hábitos de ejemplo no cuentan (sinEjemplos las quita de lo de aquí) */
+    const ej={};((R.datos&&R.datos.habits)||[]).forEach(h=>{if(h.sample)ej[h.id]=1});
+    const q={};Object.keys(R.ses).forEach(hid=>{if(!ej[hid])q[hid]=R.ses[hid]});
+    Object.assign(m,soloGrupo(aplanar({habits:[],ses:q}),"s"));
+  }else Object.assign(m,soloGrupo(L,"s"));
   return m;
 }
-async function gistEscribir(c,d,datos,diario){
+async function gistEscribir(c,d,datos,diario,sesiones){
   const files={},ahora=new Date().toISOString();
   if(datos)files[SYNC_FILE]={content:JSON.stringify({app:"habitos",formato:1,exportado:ahora,
     habits:serializeDoc("habits",d).habits,logs:d.logs,mins:d.mins,dates:d.dates})};
   if(diario)files[SYNC_DIARIO]={content:JSON.stringify({app:"habitos-diario",formato:1,exportado:ahora,diario:d.diario||{}})};
+  /* las sesiones van en su propio archivo: una versión antigua de la app, que no las conoce, no puede borrarlas */
+  if(sesiones)files[SYNC_SES]={content:JSON.stringify({app:"habitos-sesiones",formato:1,exportado:ahora,sesiones:d.ses||{}})};
   const res=await ghResp(c.token,"/gists/"+encodeURIComponent(c.gist),"PATCH",{files:files});
   /* la respuesta ya es el Gist nuevo: así la siguiente lectura puede contestar «sin cambios» */
   if(res.datos&&res.datos.files&&res.etag){GC.gist=c.gist;GC.etag=res.etag;GC.g=res.datos}else olvidarGist();
@@ -3591,10 +3757,11 @@ async function sincronizar(){
     const B=c.base?JSON.parse(c.base):{};
     const M=fusionar(B,L,RM),fm=firma(M);
     if(fm!==firma(L))aplicarDatos(desaplanar(M));
-    const mD=soloDiario(M,true);
-    const datos=R.estDatos!=="ok"||firma(soloDiario(M,false))!==firma(soloDiario(RM,false));
-    const diario=firma(mD)!==firma(soloDiario(RM,true))||(R.estDiario!=="ok"&&Object.keys(mD).length>0);
-    if(datos||diario)await gistEscribir(c,desaplanar(M),datos,diario);
+    const mD=soloGrupo(M,"j"),mS=soloGrupo(M,"s");
+    const datos=R.estDatos!=="ok"||firma(soloGrupo(M,"d"))!==firma(soloGrupo(RM,"d"));
+    const diario=firma(mD)!==firma(soloGrupo(RM,"j"))||(R.estDiario!=="ok"&&Object.keys(mD).length>0);
+    const sesiones=firma(mS)!==firma(soloGrupo(RM,"s"))||(R.estSes!=="ok"&&Object.keys(mS).length>0);
+    if(datos||diario||sesiones)await gistEscribir(c,desaplanar(M),datos,diario,sesiones);
     const c2=syncCfg();
     if(c2&&c2.gist===c.gist){c2.base=JSON.stringify(compactar(M));c2.last=Date.now();c2.err="";syncGuarda(c2)}
     setStatus(SY.cambios?"pend":"synced");
@@ -3621,6 +3788,7 @@ function textoErrSync(t){
     nueva:"Tus datos de GitHub son de una versión más nueva de la app. Actualízala para seguir sincronizando (no se ha borrado nada).",
     datos:"El archivo de tus datos en GitHub está dañado: no sincronizo para no perder nada.",
     diario:"El diario guardado en GitHub está dañado: no sincronizo para no perder nada.",
+    sesiones:"Las sesiones de foco guardadas en GitHub están dañadas: no sincronizo para no perder nada.",
     limite:"GitHub pide esperar un poco. Se intentará de nuevo solo.",
     github:"GitHub no responde ahora mismo. Se intentará de nuevo solo.",
     red:"No hay conexión con GitHub. Se intentará de nuevo solo."}[t]||"No se pudo sincronizar.";
@@ -3811,7 +3979,7 @@ window.addEventListener("pagehide",()=>{BG.doc=true;segundoPlano();if(DI)guardar
   const v=lsGet(LS_VIEW);if(v==="week"||v==="month"||v==="year")V.view=v;
   $("#add").setAttribute("inert","");
   applyTheme();applyPaleta();renderIntro();renderHello();setStatus("load");render();syncSoundUI();
-  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,STORE:STORE,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,PALETAS:PALETAS,paleta:()=>PALETA,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia},sync:{aplanar:aplanar,desaplanar:desaplanar,fusionar:fusionar,firma:firma,cfg:syncCfg,sincronizar:sincronizar,compactar:compactar,huella:huella,sinEjemplos:sinEjemplos,olvidar:olvidarGist,estado:()=>({cambios:SY.cambios,etag:GC.etag})},diario:{limpiar:limpiarHTML,vacio:diaVacio,leer:leerDiario,reducir:reducirImagen,uso:()=>DIARIO,medir:medirEspacio,LS:LS_DIARIO}};
+  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,STORE:STORE,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,PALETAS:PALETAS,paleta:()=>PALETA,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia},sync:{aplanar:aplanar,desaplanar:desaplanar,fusionar:fusionar,firma:firma,cfg:syncCfg,sincronizar:sincronizar,compactar:compactar,huella:huella,sinEjemplos:sinEjemplos,olvidar:olvidarGist,estado:()=>({cambios:SY.cambios,etag:GC.etag})},sesiones:{de:sesionesDe,abrir:abrirSesiones,leer:leerSesiones,nueva:nuevaSesion},diario:{limpiar:limpiarHTML,vacio:diaVacio,leer:leerDiario,reducir:reducirImagen,uso:()=>DIARIO,medir:medirEspacio,LS:LS_DIARIO}};
   await initStore();
   S.ready=true;
   if(STORE.mode!=="db")medirEspacio();
