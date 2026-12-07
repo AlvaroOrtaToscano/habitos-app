@@ -1170,7 +1170,7 @@ var Binaural=(function(){
   ];
   var MAXGAIN=.9,AHEAD=6;
   var ctx=null,out=null,lp=null,dry=null,wet=null,bus=null,layer=null,droneG=null,drones=[];
-  var cur=PRESETS[0],vol=.5,on=false,stopT=null,timer=null,voices=[],pending=[];
+  var cur=PRESETS[0],vol=.5,on=false,bg=false,stopT=null,timer=null,voices=[],pending=[];
 
   function pick(id){for(var i=0;i<PRESETS.length;i++)if(PRESETS[i].id===id)return PRESETS[i];return PRESETS[0]}
   function now(){return ctx.currentTime}
@@ -1306,13 +1306,14 @@ var Binaural=(function(){
     var t=now();
     out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);
     out.gain.setTargetAtTime(level(),t,.8);
-    if(!on){on=true;newLayer();makeVoices(t+.15);clearInterval(timer);timer=setInterval(sched,400);sched()}
+    if(!on){on=true;newLayer();makeVoices(t+.15);if(!bg){clearInterval(timer);timer=setInterval(sched,400);sched()}}
     return true;
   }
   /* debe llamarse desde un gesto del usuario (toque) */
   function start(){
     if(!ensure())return Promise.resolve(false);
     clearTimeout(stopT);
+    if(bg)return Promise.resolve(begin());   /* en segundo plano queda encendida, pero no suena hasta volver */
     try{
       var r=ctx.resume&&ctx.resume();
       if(r&&r.then)return r.then(function(){return begin()},function(){return false});
@@ -1341,7 +1342,7 @@ var Binaural=(function(){
   }
   /* campanita al terminar una sesión de foco */
   function chime(){
-    if(!ctx)return;
+    if(!ctx||bg)return;
     try{if(ctx.state!=="running"&&ctx.resume)ctx.resume()}catch(e){}
     var t=ctx.currentTime+.05;
     [[659.25,0],[880,.22],[1318.5,.44]].forEach(function(n){
@@ -1351,9 +1352,24 @@ var Binaural=(function(){
     });
   }
   /* desbloquea el audio dentro de un toque para poder sonar después */
-  function unlock(){if(!ensure())return;try{var r=ctx.resume&&ctx.resume();if(r&&r.catch)r.catch(function(){})}catch(e){}}
+  function unlock(){if(!ensure()||bg)return;wake()}
+  function wake(){try{var r=ctx.resume&&ctx.resume();if(r&&r.catch)r.catch(function(){})}catch(e){}}
+  /* la app pasa a segundo plano (minimizada o en otra app) o vuelve: en segundo plano la música se para
+     del todo; al volver, solo vuelve a sonar si estaba encendida, y sigue por donde iba */
+  function background(hidden){
+    hidden=!!hidden;
+    if(hidden===bg)return;
+    bg=hidden;
+    if(!ctx)return;
+    if(bg){
+      clearInterval(timer);timer=null;clearTimeout(stopT);
+      try{var r=ctx.suspend&&ctx.suspend();if(r&&r.catch)r.catch(function(){})}catch(e){}
+    }else if(on){
+      wake();clearInterval(timer);timer=setInterval(sched,400);sched();
+    }
+  }
   return {PRESETS:PRESETS,pick:pick,start:start,stop:stop,setPreset:setPreset,setVolume:setVolume,chime:chime,unlock:unlock,
-    resume:function(){if(on&&ctx&&ctx.state!=="running"&&ctx.resume)try{var r=ctx.resume();if(r&&r.catch)r.catch(function(){})}catch(e){}},
+    background:background,enSegundoPlano:function(){return bg},
     state:function(){return ctx?ctx.state:"none"},
     isOn:function(){return on},preset:function(){return cur},volume:function(){return vol},supported:function(){return !!(window.AudioContext||window.webkitAudioContext)},
     debug:function(){return{pending:pending.length,voices:voices.map(function(v){return v.m}),ctx:ctx&&ctx.state,t:ctx&&ctx.currentTime}}};
@@ -3142,16 +3158,25 @@ setInterval(syncToday,60000);
   setTimeout(()=>{syncToday();arm()},Math.max(1000,nx-n));
 })();
 setInterval(()=>{if(document.body.dataset.stage==="intro")drawClock()},1000);
+/* ===== segundo plano: al minimizar la app o pasar a otra, la música se para; al volver, sigue si estaba encendida =====
+   El navegador lo avisa con visibilitychange; la app de Android, además, llama a window.__appEnSegundoPlano
+   desde onPause y onResume. Mientras cualquiera de los dos diga «en segundo plano», no suena. */
+const BG={doc:!!document.hidden,android:false};
+function segundoPlano(){Binaural.background(BG.doc||BG.android)}
+window.__appEnSegundoPlano=function(si){BG.android=!!si;segundoPlano()};
+segundoPlano();
 document.addEventListener("visibilitychange",()=>{
+  BG.doc=!!document.hidden;segundoPlano();
   if(document.hidden){if(dirty.size){clearTimeout(timer);flush()}if(SY.t){clearTimeout(SY.t);sincronizar()}return}
-  syncToday();refetch();Binaural.resume();if(F)tick();programarSync(0);
+  syncToday();refetch();if(F)tick();programarSync(0);
 });
+window.addEventListener("pageshow",()=>{BG.doc=!!document.hidden;segundoPlano()});
 let rzT=null;
 window.addEventListener("resize",()=>{
   clearTimeout(rzT);
   rzT=setTimeout(()=>{if(S.ready&&V.view==="year"&&!SH)renderList()},160);
 });
-window.addEventListener("pagehide",()=>{if(dirty.size){clearTimeout(timer);flush()}});
+window.addEventListener("pagehide",()=>{BG.doc=true;segundoPlano();if(dirty.size){clearTimeout(timer);flush()}});
 
 /* ===== arranque ===== */
 (async function boot(){
