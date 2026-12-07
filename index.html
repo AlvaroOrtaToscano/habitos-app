@@ -2936,7 +2936,7 @@ function openDiario(trigger){
 function cerrarDiario(){if(DI){guardarDia();DI=null}}
 function pintarDia(){
   const ed=$("#dia-txt");if(!ed||!DI)return;
-  ed.innerHTML=limpiarHTML(S.diario[keyOf(DI.dia)]||"");
+  ed.innerHTML=DI.base=limpiarHTML(S.diario[keyOf(DI.dia)]||"");
   DI.rango=null;elegirImagen(null);
   $("#dia-fecha").textContent=fechaDia(DI.dia);
   $("#dia-next").disabled=DI.dia>=S.today;
@@ -2971,14 +2971,25 @@ function guardarDia(){
   clearTimeout(DI.t);DI.t=null;
   const ed=$("#dia-txt");if(!ed)return;
   const k=keyOf(DI.dia),html=limpiarHTML(ed.innerHTML),antes=S.diario[k]||"";
-  if(diaVacio(html)){if(!antes)return;delete S.diario[k]}
+  /* si no has tocado el texto desde que se abrió o se guardó, no se guarda nada: así no se pisa
+     lo que haya llegado de otro dispositivo mientras el diario estaba abierto */
+  if(sinTocarDia(html))return;
+  if(diaVacio(html)){DI.base="";if(!antes)return;delete S.diario[k]}
   else{
-    if(html===antes)return;
+    if(html===antes){DI.base=html;return}
     if(html.length>DIA_ENTRADA_MAX){mostrarErrDia("Esta entrada es demasiado grande. Quita alguna imagen.");return}
-    S.diario[k]=html;
+    S.diario[k]=html;DI.base=html;
   }
   touch("diario-"+k);
   if(!antes||!S.diario[k]){pintarListaDiario();renderDates()}
+}
+const sinTocarDia=html=>html===DI.base||(diaVacio(html)&&diaVacio(DI.base));
+/* llegan cambios de otro dispositivo con el diario abierto: si no estabas escribiendo, se ve lo nuevo;
+   si estabas escribiendo, se conserva lo tuyo y se guarda al terminar (gana este dispositivo) */
+function refrescarDiario(){
+  const ed=$("#dia-txt");if(!DI||!ed)return;
+  if(sinTocarDia(limpiarHTML(ed.innerHTML))&&(S.diario[keyOf(DI.dia)]||"")!==DI.base)pintarDia();
+  else{pintarListaDiario();pintarEstadoDiario()}
 }
 function irDia(n){
   if(!DI)return;
@@ -3388,7 +3399,7 @@ function fusionar(B,L,R){
 function aplicarDatos(d){
   S.habits=d.habits;S.logs=d.logs;S.mins=d.mins;S.dates=d.dates;
   if(d.diario){S.diario=d.diario;DIARIO.sucio=true}
-  migrateTones();saveLocal();guardarDiarioLocal();render();renderNext();
+  migrateTones();saveLocal();guardarDiarioLocal();render();renderNext();refrescarDiario();
 }
 
 /* --- GitHub: solo se usan los endpoints de Gists --- */
@@ -3456,7 +3467,9 @@ async function sincronizar(){
   const c=syncCfg();
   if(!c||!PUEDE_SYNC||STORE.mode==="db")return;
   if(SY.busy){SY.again=true;return}
-  SY.busy=true;clearTimeout(SY.t);SY.t=null;setStatus("sync");
+  SY.busy=true;clearTimeout(SY.t);SY.t=null;
+  if(DI)guardarDia();   /* lo que estés escribiendo en el diario entra en esta sincronización */
+  setStatus("sync");
   try{
     const R=await gistLeer(c);
     const B=c.base?JSON.parse(c.base):{},L=aplanar(estadoActual()),RM=R?aplanar(R):{};
