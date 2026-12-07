@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
-<title>Tracker de hábitos</title>
+<title>Hábitos</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%230A0A0A'/%3E%3Cpath d='M43 30H65A13 13 0 0 1 78 43V65A13 13 0 0 1 65 78H43A13 13 0 0 1 30 65V43A13 13 0 0 1 43 30Z' fill='%23FFFFFF'/%3E%3Cpath d='M42 55L50 63L66 46' fill='none' stroke='%230A0A0A' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="apple-mobile-web-app-title" content="Hábitos">
@@ -14,6 +14,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- en la web publicada, el manifiesto deja instalar la app desde Chrome (pantalla de inicio, sin barras del navegador).
+     Solo ahí están manifest.webmanifest y los iconos (carpeta web/ del repo); en el APK y el HTML suelto no hace falta -->
+<script>try{if(location.protocol==="https:"&&/\.github\.io$/.test(location.hostname)){var mf=document.createElement("link");mf.rel="manifest";mf.href="manifest.webmanifest";document.head.appendChild(mf)}}catch(e){}</script>
 <script>try{var m=localStorage.getItem("tracker-habitos:tema");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-mode",m);var p=localStorage.getItem("tracker-habitos:paleta");if(p==="pastel"||p==="colorido"||p==="otonal")document.documentElement.setAttribute("data-paleta",p)}catch(e){}</script>
 <style>
 @font-face{font-family:"Tmono";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff;base64,d09GRgABAAAAAB98AA4AAAAAKjQAAl64AAAAAAAAAAAAAAAAAAAAAAAAAABHREVGAAAe9AAAACgAAAAoAWUBu0dQT1MAAB8cAAAAIAAAACBEdkx1R1NVQgAAHzwAAABAAAAAQlAzY/hPUy8yAAAc7AAAAFMAAABWKlwW52NtYXAAAB1AAAAAvQAAASSYZ7p7Z2FzcAAAHugAAAAMAAAADAAHAAdnbHlmAAABRAAAGTAAACLsJeiVsWhlYWQAABuwAAAANgAAADYicEtiaGhlYQAAHMwAAAAgAAAAJAi2AgRobXR4AAAb6AAAAOEAAAEcN9U0q2xvY2EAABqUAAABHAAAARyaLqNVbWF4cAAAGnQAAAAdAAAAIADEApRuYW1lAAAeAAAAAM4AAAF0HPQ2nnBvc3QAAB7QAAAAFwAAACD/2wBbeJyFWQ1cVNW232uffQZRRAZmQDPE4ThMREAwDiMiYmikJojoRULiEiKiiGJKhmhIPL5EREJRkAq5XrKJfF6uKaAXNCSFSYls8qoRecluminPFD+Y2bzfPjOD2Ou999PDnNmzP9Zee63/+q+1EcYEIdzFGxCPbBECtZQTOKlaLmCilx+Q6/W8wbSe7ocVpkaKEIYoTsdl8wbEIRuEQCqI/7jsw92HeYPJgL3YgxBGGCFynm9BE5EbQsCpndScWq4QH8FJ4AQnhUYhPiBwalyfcn9Vzap79N9LHtPelJpVA6s+TKEUPJfQAfBNgVH3lwzwLfQN+JC+UUUbKmkifMCeSoiogg9NZ2kD4lALvUhiJTIkQWORL5NtJmimeqik9iCXOTsJnA+oNJPAReoDmqkBWo3aZRK4yH1AJZ0EcpnEBh9duyX9+5SMtG+SILkjMUm//FznxdYkWFi75E8HIi/888ZJPIdGcBuTXl/ZDe+T9PjopMFT4M37eB6dGYqh0+1Yxfsn7H/5hZ/0zKdevoQucvu8quqCLUI8UiBEjvD70Bj0DJqEnkeBCIHMWe0foJnqIbhLbKYGqP2dXUQxBHcPUIGL8n//GTeuighPXbMgYlVBY/6sDT4+/s0FhcfoXIE4ehpdVi0MX7MmPDy1oLFgVoa3t19zfkEjhESsTg0PX7N6YUHTiz6+G0Pymo/DMwlQm3B94arU8PDU1REFTS96e2e8lN/UyM4ucKiPtPP96HmkRcgWmB59Qc2U5CKo7EFwR0yDoh6ZZHIfENwlcpmzjahqtX+AdiZosQA1Kg8ODs5/VWeIWNy8+p/0p+3F/i+e/fSl3LCgrS+/kT49IG7Zuf3Px70wUXDgik3dfhUpk8NsVAd+i7meFjYHxn5ZdDNp7vZXKg6PdzmuUi4LD8rpmveXuL1nx7uMcxmLEGAHTodbRFsULRG3WGwQIQAdvctlSBwR6yjBcpmji+CBNVMdtVxGXm5uXs3e3bv3Shx/pEE/XafTf7oNbT/0wplbbGQcvcupLCPVzo5yGbYRAhw1UzHEiaNq8nJzJY636Izea3TGrZ/hi74f4QsEqA7PJ158P5IiBGPBRikVpLzKG7S8VC1VEi9aBcmB9MgGeiQQkmlVIERugEjS+3lbop4WQKY+se3z5XrIpAV6BCgGrSeZpByNYTtTyBVSQarQKKT4JPyDzj5E58BJUk7n6NiLDk4yqcvpNXwXfBHPpJZzghMMGNurloNvF82BbNYjCXq5NJwrakshV0AStjU9wLkH2W83EMLXwU/8TS0V4IbRCH60CwFKHgolWouO1SBwmS3G26284VEa4lDeUB9ZwPejMcgFCQiBaA5mK3Vyx1IHR7W/o9QBq8S/gtgCfeEB0yIXBk57Na+kuLhkZ3Hxzjv379+5c+8evq2NjNROi1iAq+lXtIN20q/gRQgALbxYQ9+mOfRd+jYUwjuQDYUI0ABCJIw3oNEIKRVSXqNUMz2BPUynhyGyEwKM53QkY0Hj/McGHUKA9iFEBL4fPcv6yxWaAKQV8YE5mGYmqP0Js297gAx82JhxAsZrksLKty07l77y7BtXYcxrSdMMOp2uHXxmbt67cOvO0Nlf+vnf+EfCqY0v/YQAFQ31ES3fj55DCJijEsHdg6GN2Ym9QPPEm4cX40aVV9Nf7q/8dmXyF4l1DQ37qqqKq8vyX2tJyfzHvCvAF3FuqrN7LvziMaVDM7Wi5N3Kus1pG7Kee6558uSrn2UdRBglI0TW8QaEma3agoJTM+AWbQX3Uk+4pLh59myHqYB3Nf7CnTeqD9JqSGpl2igd6iPevAG5IuTEzIvJhOQy9JTYTNoufM90xmvpCz+DA+17sKk9Iq75jY8+O/HRoqow3qCjZQ7j6O2bt2j/5Mnn/f2O1NY0KJUMQayWMR5NQQhEgMDiIsydhMlY6oAU/s4gooZ5Ma43ZGf4qS9e1K3956/3eqjxLgggm7+b9uTs3p2TX1jIH21Wqmgv/XdSKn3w2106ABlQBpuhxM20pvngwea/fXr4CNtZMUKivUrEnYEAimKu3nTzIh5l0vCG6Mc5vBfiUO5QH4kQLVcQY8UIQZRWXGP2YDnLKZqpAU4jIBmnFJTvySss30M7c8ruftV9tyyn4kNKf/yRDn0Yvi1z87bsrMxtuH3v9u2Ve3cU7VuiOJrd0N3dkH1UoTj3YeePfR01HZD49jvvvL15Ww7CKHuoj4SJ0jBtWReRy5w58SwcpQxzGXipJzsyzbl74CU55eU5+YUF15jW2n2Z1n77Hshd2kN/mbcbV1hVYipqVqpAAROSUmH0vf8CW7qdrqMFdIMbwmavJypLLFdLBanF941GoqLdNJB2IWxGFqKy8gOGLRzrJ+LLWKPRAjHcWdotIlcJySSbmP5tsRw0QDKNh7mowV6i4E7TU7TtONTWQS3CKAYSSCZXa15dtEKFXBFDFKzrYC+2q8ehoueOmNFJA2xKsRMXxZ0+RuPraPxxCGY2dw8h4sD3o0nIHSEQNFMDQuBpF2dHOg7swRU4RnDqW4KXxM70zU2LaEiMb01p7pkdH/OyR7teD2VViUVRrwXF+L229uU5JwOnnTqwIDcuOnRJsC+9y1gQmkhPkyp+AxqDpjLcsxyX2j/ASdCww/KwhEZxdSRae4DWxR6EyeYvjnJivy01NScnNXXbjl3K3KgDFy8eiMyfcqRsgPbAfHAMWBP4YkjWdLqfvg5vw4zux1iRs39/zrv799Of14XMuXvy5N2w4JDqFppDm+hxulkmL5gwHr6GHZAPF+jADwgjJUKkXkSH0YyBKUT4VnACTjGAjv7tPnR0rzXdX9PNCybCHX7sBXk0CyEO1SFE1vMGNApJ0WQWfyxmz1lflIoRzuEJsP7OkYoPDt355b3cnN10PjRff5ibW/4RHaCPaBjuMPVklbxXhJPpzPSt65Pqvvis6AOZc1eNvkv01qE+4sf3owkIKZ9ox0IpzBEkQEv8wmuX0Wu0DULAdVlt+HxddPuZM+0xH8/TeHpCBaTDWqj09OwKnkW/oufpBfrVrGCEURFCJMqyD6ScHCB18FAIUidxDU+QwlE01NkxhBKSIBrm0JNUR7vrBmEuvDo4uIn3pbvpNvou3cMbmJztCJEI3sDisdVS2dPOvWVagnea3sStxk0MD8N0pj4dAnQDIRLDG5jHDPcXbnDrTHF4hWm/nnWdqzNpxfjaRyL5fobE/7sGpIJGQSIX6d+iP9IzMAtc4+sjF+n+3N7e+sXsFZ6XoSrr1XDYC+uYIjQBXeHzaBe9QDuowU0BZXUsPiFE5lrkV0sVzM+lCqlQpMeeer3pEiP51TjpsRc+a2LkFHUgRCRP71ejkCo6uGB6FgKNbRBIz/IG3WC2TkdyEKC0oT7uJG9gmtZa4odIWBwYF0hb9nlK6Xqai1+5+CChJfjWokV79NwcndGR/nTzBWSRrmNYOlDbggA2onSbfjWdwNH36IQqJmIK3mf6wFiCbx00NbJxlxAiG8TMRdyVXHFJj7uNSbzBEvOjESKZvAHZsV3YAmNRIIBUiAZ7wEBg3Ak6UEnvN/MG0yj88LEXrzL+yjk9vmyNI2HWEwSpWqoAqVAMCB62DSE6qo03DKrJ+cde5PygmiFCxlAfibNwIQRWuqP2d3Qa8c4VFVRVFhRUVhVcfGAyDTwwmh7gGzAPnqE/0eO0kf4EE2Ae3Uy3wTtQCAWwjW5jczPryxAt2WmEPyoVjEYQL5AKUHpzx/vVJXQBHH0MmA4N3uzkfU1du/Pyyuv6rvb8y3SISUjvihJKma3x7hJhBEWzcbEZKScutXlm1OMHTL6i4nN7HaxST8SwDfLNgtFMeoVWzm1J4h48vQMmcSlCpJs3ICfGt2ASuIj5FxNVKkotGd4FfhixNkp/uSE8a/lpPdQMgOSA6auesp17d+HTsnV1NAUyD7xuKuIN33+9+wR+zXT73fycIgtyzOf7kcrKLxgAu/0B+fIFFtCnqP2duXtxTfGldWl7Vn99ij40rvomdcP5lEpdRtmar07C2N7oFr72fNCMvPXLU4Txfl9/ZvjB2/vSvDlFWelvTZ7g21Jz7r9UCBhbILW8YThmCVKFL9lAvfXUizfoHht4ln2g8qE+EmzhV1K1VMbSN3NepGFfGdFkQvpAud5u3OTM6KVvK8bZdQaGhepWr9LNfnk6Dub2Ge3SXp8QNGNG0IS4NdyAMeX66ZCg6dODZrYjYBkk2WdmOUqG66DGKfDnbvrqffpqt473euxlxi1kOQc7hKTqicD+c8IYENpLdRfrS9t7W/WdrbxhcA7nbvyOtDz24jYZi9g4R4RIi9UjbUWPZE4ZfRnmQsRl+hL0Xqbv0YwrcI83mM5jtSnUeAPnmrZyzPiHI88oy2h27MpLsAZSL1MFc+Q0XG7sMCXiD1jvaoRI2TBWstREA4oGrsN4j3M3jsEPTG68oWpwna6KlCGALnqX2ySRiYxFIRekarkCuuBQfz+NkchKHxlLn85ZmNSg5BxbjL+ypEVSzrKdWHqXw5Y5pAqNWipoOExj+vslsoffl0oIm2Mud4gUmTVs2Tw+DecaaBl9rwHO8QbTRSimGdhb1DJ1Jd00TcyR5AoN6R70pWmRkQjAhdzGA5LkYUl6YEIVPSFJpoXwtpUnCyQLjUGejLNYWYRWwyDfSiSCQCMauIXEuEwC3BJ84C+b1+w7DE1NQX/f9smXg789gPzy+FPLkk/EFLcHe0zG6vXpK9IvNnsuMOXUJf35dO2Jz13zMwOmNqpUUVH+5Wzt00N9JEYiQ2NEHx3BYUAk6mLK5qFiKuYqCvPyt2/Pzys09b2wP7nz5xv6pEqfxkbs++2Vq4ZvvruC346KoR30Dv2Fti9dXCKRMa20DfURJcn649hu3ShRzn8/ihrpVVACWVQVMa/89U+bT9Qn7Hsp0MsLpoEMZDDt+RdOvzT9h6+6rgXNRBhlDfURR4kMOYhys1AmasoMXc4jCytcbGOjT2WS/sbNzhVVdFxhXl5xcV5eIdeNZz+6VbJ4KQSBHKSgXUrHfHvlu28MV68gy/wxJAvJxfnlCoukcuse1P6ONubzIDHGvtbDMafSVrUto4P0Ckzu//ZBIykrzKt3wPGxkuPnpgUe9/KCQHACO5hFv2+v/fhItagbhIhKIhPxXC64S1xhOMlnzJGoupeHQw7NbqQG8Pr47xJZ5aKVy0uNvlx3aUTjYVFKOpc4DlvOSAYqw0/wLxiPUI2LRs3FFuQU7CwtzC5ovP3vBXWLE2tm7yl8YV/amZs3z6yp8G3EgV2XLnV1Xb5Ce4zU+OzEYz4v1B4ZtTU+DqaDDYyC6dGxZVb5J1rklwpS8/Ji/iCaKJnYtHp9TnFjo9+hDZ98jI+Z5uNje3ce/8RUIJGZDiYsv8Z20IAQmSORIVux0jLMMUAtFwDBJUgzroU0eg3cGhtJgtG3tJQLxbNZyoKaaTTnIJGhsYxv8CLRkEnMSbZYuYyhbXD/73+lN2NjGxtl3PXSwR1tF6u3Sv56g8l+CyHSINr9U2zjVgv0/UBfAXqNJha1SGTGLOimsaYwHJpDQ9i4GoTIaImbKK3MOYidm4fIcnD2stcu3fjrZ/Qy9ELFlneqv/mce7SLsSKWn5MsMR8R9TIBRujqidLk4o/4oPuq+QXrDmnCIoMOBc6fF/jRR4rlIQtWcLfnvtxNe02bcM6vG7Kum7JxTn86+yQJCTNCwqynQbL+52nI/5/TIAmH2GFgsX4xV7Qml6ez4ZG1G5yyY9euHSW7dpXceDBw88bAANd75VvD1auGb69U06/pv+g1ehG8gQVhH4RRC40mS0iW2U+Vw+JYgOUpwNnU1MT89N8/dyZXQn+BGWwKSkwdktGli5fSL+hNeod2LIX7FrxhEtMo4kY2WdBrhNPD0xYvFWBBQV5eUVFeXgF+xrtyRceNnzuTKn2amrAXm81w9Ypp++LXQAtScIbpSxeXPhpgMWI1QiSXZInVPDNgPVGoC8kN2jyv/lhTk09r7py3ArhMn+f/+aXpIkm4uinbfQoCZBjqIxKS9UfsRDKSnfhia7WBO7+wZvHWrLjj84tKbn29+NjqlSeXbM6/P+rlD9+70hlbRwKP+vgsWvzqfMH+meqtdScEoUWjWf7aNj9s71aefeA/FcxCcxEio/gPzHbAAOUpM5XiZKil8fEZXde6dAxX+A/o56Wmmi2J5XV6nFAKM62oPZHEsznMzEXk8laQ9WhrTE1/d3tTk9/H6+sPwSFmTMyUcOZg7aE3kq6xGZIQImkkQczXxegvJLXCyxDWSt/8lSQYl3D1gzXD3IQkjOQmwLjJsbaa92vbjtHHR/7ecIQkGDfhUFMLVzRYg5NNVQjQAoRIHklg/muLBTE4q22BxNN10GigjbTJAI103ZfgCSqSYPrZ1AinaQiei8fTVNiDAKXQaJJDEhjHAYkNtrEHM3Ro2TRqLtbnleXuPtvjdqctinuFLmyDBfBKG6RktNKH0yMiquLPkAjjbm4N24GeVRxI4tPMpY/zNm3FucYTONe0hyQeMn5XoeOUCFAPbeDuSWSsxsOzQwkGa2UwGFiQN8cBMa92ZQbN3Zv16OPUHTNnlqz++NGssB1/WrZ2XeyfdrTs2t1zZ+/G0jcr+nvKS5fufPj+zgkTd1Y/LI1GgB2pK26RuD6piNdLXB8yHvb0+i6WRbU+MCyFs6sV1UQpvKBnTkl07Lq1y6JL5sx8dCi1ZNasktRDj2a2xJQ8rN45ccLO9x+WxJSW9/RXvFm6ce+dnt1irQZukUzODk1kds8MRsVI7gju4uzCDIpkvlq6MHa985jwleqFJfMi3lusSZpvJ9/4elgRZ3c4SKseTRTjg0IOzwhwduNHa4MRxoQW4y6SgDixCqVRyzmpk9pJiomeXVNxiZQOeuJSWEH3m9aze6oQPowrkzhYa1tyQcniSoheD4WdnRKHzs5OhDiwBwN3mu9Ho5FSjKNWRAqG3xGwkVUkdtC4fteWpXNX5ZaW+uVG5VScqD+2KUO9dfacgpDGelMqrjYlkcg5EbPCSze4BtNZ6S+FFm7M2UFi4wRF9rPP1pvsslgc24RKiCMRxBsrBHJbsbhl/sALGJZSL26/+ZMIrfQevdcKtVFQO/yKMHhxGVwd34/s0TOsdvjknkgzNcBlBJDjlJcyXvD2bc4vONqYt3Bd2sLI9el8v5+P95uh/3H8aEF+c866yMg1ayMWpjP0u0puc81m3sq8Et/7gp6oYrSV3RVgX3ydSxh5V8Al0C7EoXtg4HosOfDE38cR52GxOKa/lOQNG5JXZGxYqdN3fqLr1H+CD5ri+Kzq4uKq9wuLqzN+OHmit/fEyR+MCVmMq6ISEmfVlKggW1CaP3ABGKgXeNOLdLr1jQg0PorGt4Id2LU+eRVZL03nekgCUrAsRbzUYhXBERxPFNFcOdQEaJwEjRor/6BQONsDn+nsxF1/WCmctSQEiIsT2NOhIXM2ZJPq4MF4gIMNqyxAxtCQuaYktntY2h3FdrH2IrY//1R/sSJhk+jgwXJQBxu0AyHIHBoyVx7E/i8+6Y8AVaDDJIgsEXmOLWhtwcUWbGyhAuJp7UaIhz9vpLUQt5H+hR4EJcRBfAatFf/Qg5tYHzQ0ZM5jxbkDnpLF3B4x3L7d0i7mM5JkBw8UipCDBK1AbBaRUYutYeZWe9Zq5n+sNXNEXzOz1Dp4oIVi62axVeQnYt/IkX1ZrBJbo/9Hq8Nw6xsi+omrkQQRPZ5wzRE808oxEYAb78o1SLSiDVvgSxA9n0VwZidq0U5wUqBcYe8xBW+B5GWqWcpAuWKsagpsFb/xsVqZ0/xF+bufVVhfWMyDW6QbZzLfYTKwTBFnlqD/6xfo4s5y3hKZeLMnaJzUHNYbz1Qlcme74B367u97iPV57Gdsr0yUyC6Y7/4wusid5ajYY4x1Fl78y1WzuaiGnq20zthlmdc8yjg8SpxZaa7/IzY/1bCxllUuXLDeM4ZAN1dGFOKYETeCEFK/dcunh7du+QQ/3vJJfdaWTz9h1eZIhEi2ePNoY2HkAlieSKORUxuNNNl8GWl9mLZC0XVSym0VI68GXGwUcoWLTSgIsTVcunFXTSweFcW+HKyJZRI9ixD3GQlnvW3BRiUVpDYqwO+Bu9gDppBw2hNbY9zFpdfEgvC7+W1BpVVoFCotkNKR3fAo9u1gTSzt+d0aCtC6SNVSrQvgWfQ7c5/vn8gm9kcx2Jtk4kvsvJ2s9x74Eqsd1yIF8eV1rHYEahe5s4uzXGYjqAI0U1UeKqnMRnDXTNWq/V2kOCBq1IS/9G0gzwZeWuryjeb6Oedli3mdRKkOCs0tWjbJd2HobNUEo+Ou5z/YIp9Bdom3oKdIINkicmZ/Foq1jlrzEdkgkIjh2kMzVRsA490dhXF2dve/DnjrWSdXepj+IJsZYjfpOe9gJY6cttoRtv8WMnrUWIGupjMmS8Zm5rtPcXc2x117roy//Mdxl7+s1+ut8SWWHzDHEE7ANc3Xq/gB+hCJ3mfPNfA3xP2bvc8VBNGQLO4XDMP+N8HNTnhu68o/TQn2C3QWxrk9txUnL3GfwQcq7Mf4e0tWvOUwcdJYO7WnJGmTA/pvomDBo3icY2BkYGDoZVJh0GbIZmBjAPEQgJWBBQAgEAFbAAAAAAAAAAAAABcAKwBkALEBCQFdAWsBiAGkAcoB4wH0AgICDwIdAlsCcwKiAt0C+gMqA2cDegPBA/0EEAQnBDwEUARkBJoE7AUIBT4FbAWSBaoFvwXyBgoGIgZBBl0GbQaLBqMG0Qb0ByoHWweXB6oH2gfuCAoIKQhACFcIaQh5CIsIoQiuCL4I/AksCVgJiAm6CdsKGgo8ClkKeAqUCq0K4QsCCywLWwuLC6oL5QwHDCgMPAxYDHgMnQy0DOYM9A0mDVMNaw1+Db0N3w4KDhgOJQ5SDncOsA68DsgO1A7gDuwPDg8aDyYPMQ88D0cPUg9dD2gPcw+JD7YPww/QD+EP8hANECgQPxBaEHEQihCjELsQyBD2EScROhFIEXYAAQAAAAJeuDVKNnhfDzz1AB8IAAAAAADg+tE5AAAAAOD60Tn7iP0BBb4IOgAAAAgAAgAAAAAAAHicHc0hS0MBGIXh57ssi6wYFIZhyWBeGpgMBjHIEKOMISwOw4JhLFwWFi7IgkEMC8ZFw2BcFsQwZIhh7AcMjMMsuxzOSS/vKX1pkZTiSmLqWC3Zj7e4NdaILO5io6nvz0iqaahvoOcxNpFpFNk6VDU2kJrb8akPbakf1wY65jqGBk5laiireo6FZtw4Jw70zeS6usXmJt79etGWS02lce9bT+4OF1o+rZOytUZSinrseYiTWMXG1sxM1dxH8f0kk+nrmhSufGePCsQiFpaWUXfpLI6KNrwaRT1WUfkHppBGpwAAAHicY2BkYGDP/SfLwMBy8XfHfxHWfQyMDKiAEQCOFgXBeJxjYGS5yDiBgZWBgdWYdSYDA6MchGa+zpDGJMTAwMTNxsnMwcLExNLAwMDMwHAggQEKAtJcUxgcGBTUhdlE/okwzmLPZXzMwMDACJIDAOWGC3sAeJylz7GLwWEAxvEvzi4M1J1eBvdv+EOUQUq3u+lYKGWii64osSExKGLQjTfcIMNF0mu84QbZpJ6rX5kNnuW7feoB3IAHCOLB5fTB5QMSJPACBToMGDNlwZJPvvhmxZoftuw48MsfR06cuZigCZsnEzPx6HvMH395DkiAoUPfEeY3hYAJmUdHqF4FHbTUTBONNFRfPXXVVktNfaihumqqqKySisrrzWZtxqZtyib3p31uG9m8Op/u2j84vVzrAAAAeJxdz71OwmAUh/Efgp9X4ODwjpqYhsjgLLo4uGjCwFZKA1VoCQUTbo5LcfQyjOFNNej2nI//c3JwbKit1TnFloZbgm3DB058NNze63f2+NC5z4aPXPhyr7KwsVSYmFoJLmWuBDe6unqCkY2gr7BSW1nKpeauBY9KmURwZ2YmeP511bHK1XJL73JjiTMPcq9SA2tBZipVmsTNII3+oFAKFtZGZgqZYKwyl8bZf89LtOwMTyqlSl+l8mYQ79eK2N99lui5/ZP/STfZbxnbN68AAHicY2BmAIP/NxiiGBgYGBnQAAAzQAI2AAAAAAIACAAC//8AAwABAAAADAAAAAAAAAACAAQAAQBgAAEAYgBkAAEAZgB4AAEAewCJAAEAAQAAAAoAHAAeAAFERkxUAAgABAAAAAD//wAAAAAAAHicY2BkYGDgYrBjcGBgc3HzCWFQSyxKTGIwSK4symEwSC9KzWYwyEnMVwCRJXkMBgwsDAwMDP//M8ABAK87DNY=) format("woff")}
@@ -1384,6 +1387,9 @@ var Binaural=(function(){
       k.gain.setValueAtTime(0,t+n[1]);k.gain.linearRampToValueAtTime(.22,t+n[1]+.02);k.gain.exponentialRampToValueAtTime(.0001,t+n[1]+1.4);
       o.connect(k);k.connect(ctx.destination);o.start(t+n[1]);o.stop(t+n[1]+1.5);
     });
+    /* con la música apagada, el audio vuelve a dormirse al acabar la campanita (no gasta batería) */
+    clearTimeout(stopT);
+    if(!on)stopT=setTimeout(function(){if(!on&&ctx&&ctx.suspend)try{ctx.suspend()}catch(e){}},2500);
   }
   /* desbloquea el audio dentro de un toque para poder sonar después */
   function unlock(){if(!ensure()||bg)return;wake()}
@@ -1423,6 +1429,10 @@ const reduceMotion=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 const WV=/\bwv\b/.test(navigator.userAgent)&&location.protocol==="file:";
+/* abierta como app desde la pantalla de inicio (Chrome, Safari…), sin las barras del navegador */
+const INSTALADA=(()=>{try{return matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true}catch(e){return false}})();
+/* en la app de Android y en la app instalada, «Atrás» cierra la hoja abierta o minimiza el foco en vez de salir */
+const ATRAS=WV||INSTALADA;
 
 /* ===== fechas: cada día es un entero (sin horas ni husos) ===== */
 const MS=86400000;
@@ -1783,7 +1793,7 @@ function renderStrip(){
 }
 function renderNotice(){
   const has=S.ready&&S.habits.some(h=>h.sample);
-  $("#notice").innerHTML=(has?'<div class="notice"><p>Hábitos de ejemplo para que veas cómo funciona.</p><button type="button" class="btn-sm" id="clear-sample">Quitar</button></div>':"")+avisoArchivado()+avisoImportado()+avisoCopia()+avisoEspacio();
+  $("#notice").innerHTML=(has?'<div class="notice"><p>Hábitos de ejemplo para que veas cómo funciona.</p><button type="button" class="btn-sm" id="clear-sample">Quitar</button></div>':"")+avisoArchivado()+avisoImportado()+avisoSafari()+avisoCopia()+avisoEspacio();
 }
 function renderList(){
   const L=$("#list");
@@ -1903,9 +1913,9 @@ $("#list").addEventListener("pointermove",e=>{
 $("#list").addEventListener("pointerleave",hideTip);
 window.addEventListener("scroll",hideTip,{passive:true});
 
-/* ===== hojas: historial (solo en la app del móvil, para que "Atrás" cierre la hoja) ===== */
+/* ===== hojas: historial (en la app del móvil y en la instalada, para que "Atrás" cierre la hoja) ===== */
 let hs=false;
-function hsOpen(){if(WV){try{history.pushState({hoja:1},"");hs=true}catch(e){}}}
+function hsOpen(){if(ATRAS){try{history.pushState({hoja:1},"");hs=true}catch(e){}}}
 function hsClose(){if(hs){hs=false;try{history.back()}catch(e){}}}
 window.addEventListener("popstate",()=>{if(hs){hs=false;closeSheet(true)}});
 
@@ -2192,7 +2202,7 @@ function loadLocal(){
 }
 const STATUS={saved:"Guardado",saving:"Guardando…",error:"Reintentando…",local:WV?"Guardado en el móvil":"Solo en este navegador",nolocal:"No se puede guardar aquí",load:"Cargando…",
   pend:"Cambios sin sincronizar",sync:"Sincronizando…",synced:"Sincronizado",syncoff:"Sin conexión · se sincroniza luego",
-  synctoken:"Revisa el token en Ajustes",syncnogist:"Revisa la sincronización en Ajustes",diarionook:"Diario sin guardar · ábrelo para ver por qué"};
+  synctoken:"Revisa el token en Ajustes",syncnogist:"Revisa la sincronización en Ajustes",syncwait:"GitHub no responde · se sincroniza luego",diarionook:"Diario sin guardar · ábrelo para ver por qué"};
 function setStatus(k){
   const el=$("#status");el.dataset.k=k;el.textContent=STATUS[k]||"";
   $("#sdot").classList.toggle("busy",k==="saving"||k==="error"||k==="load"||k==="sync");
@@ -2203,6 +2213,7 @@ function allYears(){const ys={};Object.keys(S.logs).forEach(hid=>Object.keys(S.l
 function minYears(){const ys={};Object.keys(S.mins).forEach(hid=>Object.keys(S.mins[hid]).forEach(y=>{ys[y]=1}));return Object.keys(ys)}
 function touch(id){
   if(id.indexOf("diario-")===0)DIARIO.sucio=true;
+  SY.cambios=true;
   if(STORE.mode==="db"){
     if(S.needsFull){S.needsFull=false;dirty.add("habits");dirty.add("dates");allYears().forEach(y=>dirty.add("logs-"+y));minYears().forEach(y=>dirty.add("mins-"+y));Object.keys(S.diario).forEach(k=>dirty.add("diario-"+k))}
     dirty.add(id);
@@ -2432,8 +2443,8 @@ function openOverlay(html){
   hideMini();
   lockApp(true);
   foView="full";
-  /* en la app de Android, «Atrás» minimiza en vez de salir */
-  if(WV&&!foHist){try{history.pushState({foco:1},"");foHist=true}catch(e){}}
+  /* en la app de Android y en la instalada, «Atrás» minimiza en vez de salir */
+  if(ATRAS&&!foHist){try{history.pushState({foco:1},"");foHist=true}catch(e){}}
   const b=$("#fo-min")||$("#fo-close");if(b)try{b.focus({preventScroll:true})}catch(e){}
 }
 function hideMini(){
@@ -2864,6 +2875,15 @@ function medirEspacio(){
 const fmtMB=n=>n<1e5?"menos de 0,1 MB":(n/1e6).toFixed(1).replace(".",",")+" MB";
 const espacioLocal=()=>STORE.mode!=="db";
 const pocoEspacio=()=>espacioLocal()&&DIARIO.uso>DIA_ESPACIO*DIA_AVISO;
+/* en Safari del iPhone, una web que no se abre en 7 días puede perder sus datos; añadida a la pantalla
+   de inicio, no. Se avisa una vez, hasta que se toca «Entendido», y solo si los datos están en el dispositivo
+   (en claude.ai están en la cuenta y Safari no los puede borrar) */
+const LS_AVISO_IOS="tracker-habitos:aviso-ios";
+const SAFARI_WEB=("standalone" in navigator)&&navigator.standalone===false&&location.protocol==="https:";
+function avisoSafari(){
+  if(!S.ready||!SAFARI_WEB||!espacioLocal()||lsGet(LS_AVISO_IOS))return"";
+  return'<div class="notice"><p>Safari puede borrar los datos de una web si pasas 7 días sin abrirla. Añade Hábitos a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y no pasará.</p><button type="button" class="btn-sm" data-aviso-ios>Entendido</button></div>';
+}
 function avisoEspacio(){
   if(!S.ready||!pocoEspacio())return"";
   return'<div class="notice"><p>Queda poco espacio en este dispositivo: '+esc(fmtMB(DIA_ESPACIO-DIARIO.uso))+' libres. Las imágenes del diario ocupan mucho.</p><button type="button" class="btn-sm" data-diario>Diario</button></div>';
@@ -2923,7 +2943,10 @@ function openDiario(trigger){
   const ed=$("#dia-txt"),dlg=$("#dlg");
   ed.addEventListener("input",()=>{if(ed.innerHTML&&!ed.querySelector("img")&&!ed.textContent.trim())ed.innerHTML="";programarDia()});
   ed.addEventListener("paste",pegarDia);
-  ed.addEventListener("drop",e=>{const f=imagenDe(e.dataTransfer);e.preventDefault();if(f)ponerImagen(f)});
+  ed.addEventListener("drop",soltarDia);
+  /* un arrastre que empieza dentro del texto (mover una palabra o una foto) lo resuelve el navegador */
+  ed.addEventListener("dragstart",()=>{if(DI)DI.arrastre=true});
+  ed.addEventListener("dragend",()=>{if(DI)DI.arrastre=false});
   /* los botones de formato no quitan el cursor del texto */
   dlg.addEventListener("mousedown",e=>{if(e.target.closest&&e.target.closest("[data-fmt],#dia-quitar-b"))e.preventDefault()});
   $("#dia-img").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(f)ponerImagen(f)});
@@ -2943,12 +2966,18 @@ function pintarDia(){
   $("#dia-hoy").setAttribute("aria-current",String(DI.dia===S.today));
   mostrarErrDia("");pintarEstadoDiario();pintarListaDiario();estadoBarra();
 }
+const RESUMEN=new Map();
+function resumenDia(h){
+  let r=RESUMEN.get(h);
+  if(!r){if(RESUMEN.size>400)RESUMEN.clear();r={txt:diaTexto(h),im:diaImagenes(h)};RESUMEN.set(h,r)}
+  return r;
+}
 function pintarListaDiario(){
   const el=$("#dia-lista");if(!el||!DI)return;
   const ks=Object.keys(S.diario).sort().reverse();
   if(!ks.length){el.innerHTML="";return}
   el.innerHTML='<div class="fld"><span class="lbl">Tus entradas · '+ks.length+'</span><div class="dl">'+ks.map(k=>{
-    const h=S.diario[k],n=parseKey(k),txt=diaTexto(h),im=diaImagenes(h);
+    const n=parseKey(k),rs=resumenDia(S.diario[k]),txt=rs.txt,im=rs.im;
     const res=txt?(txt.length>70?txt.slice(0,70)+"…":txt):im===1?"Una imagen":im+" imágenes";
     return'<button type="button" class="dr'+(n===DI.dia?" cur":"")+'" data-dia="'+k+'"><span>'+esc(res)+'</span><small>'+esc(fmtDay(n)+(txt&&im?" · "+im+" img":""))+'</small></button>';
   }).join("")+'</div></div>';
@@ -3024,6 +3053,26 @@ function pegarDia(e){
   if(f){ponerImagen(f);return}
   const txt=cd.getData("text/plain");
   if(txt)try{document.execCommand("insertText",false,txt)}catch(x){}
+}
+/* lo que se suelta en el diario desde fuera: una imagen entra como imagen; el texto, como texto normal en
+   ese punto (nunca con el formato ni las imágenes de la página de donde viene). Si el arrastre empezó dentro
+   del propio texto, el navegador lo mueve tal cual (copiarlo dejaría el original, y una foto se pegaría
+   como texto); limpiarHTML lo limpia igualmente al guardar */
+function soltarDia(e){
+  if(DI&&DI.arrastre){DI.arrastre=false;setTimeout(programarDia,0);return}
+  const dt=e.dataTransfer,f=imagenDe(dt);
+  e.preventDefault();
+  if(f){ponerImagen(f);return}
+  const txt=dt&&dt.getData("text/plain");if(!txt)return;
+  let r=null;
+  try{
+    if(document.caretRangeFromPoint)r=document.caretRangeFromPoint(e.clientX,e.clientY);
+    else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(e.clientX,e.clientY);if(p){r=document.createRange();r.setStart(p.offsetNode,p.offset);r.collapse(true)}}
+  }catch(x){r=null}
+  const ed=$("#dia-txt");if(!ed)return;
+  try{ed.focus({preventScroll:true})}catch(x){}
+  if(r&&ed.contains(r.startContainer)){const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  try{document.execCommand("insertText",false,txt)}catch(x){}
 }
 function imagenDe(dt){
   if(!dt)return null;
@@ -3284,9 +3333,10 @@ function statsBody(){
   const L=focoDias();
   if(!L.length)return'<p class="note">Aún no hay minutos de foco. Empieza una sesión con el reloj ⏱ de cualquier hábito y aquí verás tus horas por semana y por hábito.</p>';
   const T=S.today,w0=T-wdOf(T),t=dt(T);
-  const sem=suma(L,w0,T),ant=suma(L,w0-7,w0-1),mes=suma(L,dn(t.y,t.m,1),T),tot=suma(L,-1e9,1e9);
-  const dif=sem-ant;
-  const cmp=!ant&&!sem?"":dif===0?"igual que la anterior":(dif>0?"+":"−")+fmtMin(Math.abs(dif))+" que la anterior";
+  /* la semana en curso se compara con los mismos días de la anterior (de lunes a hoy), no con la semana entera */
+  const sem=suma(L,w0,T),ant=suma(L,w0-7,T-7),mes=suma(L,dn(t.y,t.m,1),T),tot=suma(L,-1e9,1e9);
+  const dif=sem-ant,dd=T-w0,tramo=dd===6?"":" ("+(dd?DOW3[0]+"–"+DOW3[dd]:DOW3[0])+")";
+  const cmp=!ant&&!sem?"":(dif===0?"igual que la semana pasada":(dif>0?"+":"−")+fmtMin(Math.abs(dif))+" que la semana pasada")+tramo;
   const tile=(k,v,e)=>'<div class="st-t"><small>'+k+'</small><b>'+esc(v)+'</b>'+(e?'<em>'+esc(e)+'</em>':'')+'</div>';
   const tr=tramos(),max=Math.max(60,...tr.map(x=>suma(L,x.a,x.b)));
   const cols=tr.map(x=>{
@@ -3328,11 +3378,10 @@ const LS_SYNC="tracker-habitos:sync";
 const SYNC_FILE="habitos-sync.json",SYNC_DIARIO="habitos-diario.json",SYNC_DESC="Hábitos · sincronización entre dispositivos (no lo borres)";
 const SYNC_API=(location.hash==="#test"&&lsGet("__api"))||"https://api.github.com";
 const PUEDE_SYNC=!EN_CLAUDE;
-const SY={busy:false,again:false,t:null,eleccion:null,off:false};
+const SY={busy:false,again:false,t:null,eleccion:null,off:false,cambios:true};
 const syncCfg=()=>{const c=readJSON(LS_SYNC);return c&&c.token&&c.gist?c:null};
 const syncGuarda=c=>lsSet(LS_SYNC,JSON.stringify(c));
 const firma=m=>JSON.stringify(Object.keys(m).sort().map(k=>[k,m[k]]));
-const estadoActual=()=>({habits:S.habits,logs:S.logs,mins:S.mins,dates:S.dates,diario:S.diario});
 const esDiario=k=>k.charCodeAt(0)===106&&k.charCodeAt(1)===58;   /* "j:" */
 const soloDiario=(m,si)=>{const o={};Object.keys(m).forEach(k=>{if(esDiario(k)===si)o[k]=m[k]});return o};
 const firmaDiario=d=>JSON.stringify(Object.keys(d||{}).sort().map(k=>[k,d[k]]));
@@ -3396,58 +3445,118 @@ function fusionar(B,L,R){
   });
   return out;
 }
-function aplicarDatos(d){
+/* pone en este dispositivo lo que viene de GitHub. Los hábitos de ejemplo de aquí se conservan, salvo
+   al conectar y quedarte con lo de GitHub (entonces sobran) */
+function aplicarDatos(d,conEjemplos){
+  if(conEjemplos!==false){
+    const ej=S.habits.filter(h=>h.sample&&!d.habits.some(x=>x.id===h.id));
+    if(ej.length){
+      d.habits=ej.concat(d.habits);
+      ej.forEach(h=>{if(S.logs[h.id])d.logs[h.id]=S.logs[h.id];if(S.mins[h.id])d.mins[h.id]=S.mins[h.id]});
+    }
+  }
   S.habits=d.habits;S.logs=d.logs;S.mins=d.mins;S.dates=d.dates;
   if(d.diario){S.diario=d.diario;DIARIO.sucio=true}
   migrateTones();saveLocal();guardarDiarioLocal();render();renderNext();refrescarDiario();
+  if(SH&&SH.kind==="ajustes"&&!SY.eleccion)repintarAjustes();
 }
 
 /* --- GitHub: solo se usan los endpoints de Gists --- */
 function ErrSync(tipo){const e=new Error(tipo);e.tipo=tipo;return e}
-async function gh(token,ruta,metodo,cuerpo){
+/* lo último que se leyó de GitHub, solo en memoria. Con su ETag, GitHub contesta «sin cambios» (304)
+   sin volver a mandar nada; y un archivo grande no se descarga otra vez si su dirección (raw_url,
+   que cambia con cada versión del archivo) es la misma */
+const GC={gist:"",etag:"",g:null,raw:{}};
+function olvidarGist(){GC.gist="";GC.etag="";GC.g=null;GC.raw={}}
+async function ghResp(token,ruta,metodo,cuerpo,cab){
   let r;
-  const h={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+  const h=Object.assign({Authorization:"Bearer "+token,Accept:"application/vnd.github+json"},cab||{});
   if(cuerpo)h["Content-Type"]="application/json";
   try{r=await fetch(SYNC_API+ruta,{method:metodo||"GET",cache:"no-store",headers:h,body:cuerpo?JSON.stringify(cuerpo):undefined})}
   catch(e){throw ErrSync("red")}
+  if(r.status===304)return{status:304,etag:"",datos:null};
   if(r.status===401)throw ErrSync("token");
+  /* GitHub limita cuántas peticiones se pueden hacer: entonces contesta 429, o 403 con estas cabeceras */
+  if(r.status===429||(r.status===403&&(r.headers.get("x-ratelimit-remaining")==="0"||r.headers.get("retry-after"))))throw ErrSync("limite");
   if(r.status===403)throw ErrSync("permiso");
   if(r.status===404)throw ErrSync("nogist");
+  if(r.status===413||r.status===422)throw ErrSync("grande");
+  if(r.status>=500)throw ErrSync("github");
   if(!r.ok)throw ErrSync("red");
-  return r.status===204?null:r.json();
+  let datos=null;
+  if(r.status!==204){try{datos=await r.json()}catch(e){throw ErrSync("github")}}
+  return{status:r.status,etag:r.headers.get("ETag")||"",datos:datos};
 }
-/* GitHub recorta los archivos de más de 1 MB en la respuesta: entonces se descargan enteros de raw_url */
-async function gistContenido(f){
-  if(!f)return"";
-  if(!f.truncated)return f.content||"";
-  if(!/^https:\/\/[a-z0-9.-]*githubusercontent\.com\//.test(f.raw_url||""))throw ErrSync("grande");
+async function gh(token,ruta,metodo,cuerpo){return(await ghResp(token,ruta,metodo,cuerpo)).datos}
+/* el texto de un archivo del Gist (null si no existe). GitHub recorta los de más de 1 MB en la
+   respuesta: entonces se descargan enteros de raw_url */
+async function gistContenido(f,usados){
+  if(!f)return null;
+  if(!f.truncated)return typeof f.content==="string"?f.content:"";
+  const u=f.raw_url||"";
+  if(!/^https:\/\/[a-z0-9.-]*githubusercontent\.com\//.test(u))throw ErrSync("grande");
+  if(typeof GC.raw[u]==="string"){usados[u]=GC.raw[u];return GC.raw[u]}
   let r;
-  try{r=await fetch(f.raw_url,{cache:"no-store"})}catch(e){throw ErrSync("red")}
-  if(!r.ok)throw ErrSync("red");
-  return r.text();
+  try{r=await fetch(u,{cache:"no-store"})}catch(e){throw ErrSync("red")}
+  if(!r.ok)throw ErrSync(r.status>=500?"github":"red");
+  const t=await r.text();
+  usados[u]=t;
+  return t;
 }
-/* los datos van en habitos-sync.json (una copia normal, sin diario) y el diario en habitos-diario.json:
-   así una versión antigua de la app, que solo escribe el primero, no borra el diario */
+/* lee el Gist. Los datos van en habitos-sync.json (una copia normal, sin diario) y el diario en
+   habitos-diario.json: así una versión antigua de la app, que solo escribe el primero, no borra el diario.
+   De cada archivo se dice si está bien («ok»), si falta, si es de una versión más nueva de la app
+   («nueva») o si está dañado. Un archivo que no se puede leer nunca se toma como «sin datos»:
+   eso borraría en este dispositivo todo lo que hay en él */
 async function gistLeer(c){
-  const g=await gh(c.token,"/gists/"+encodeURIComponent(c.gist));
-  const fs=(g&&g.files)||{};
-  const txt=await gistContenido(fs[SYNC_FILE]),txtD=await gistContenido(fs[SYNC_DIARIO]);
-  let diario={};
-  if(txtD){
-    let o=null;try{o=JSON.parse(txtD)}catch(e){}
-    if(!o||o.app!=="habitos-diario"||!o.diario)throw ErrSync("diario");   /* mejor no sincronizar que borrar el diario */
-    diario=leerDiario(o.diario,true)||{};
+  const cab=GC.gist===c.gist&&GC.etag&&GC.g?{"If-None-Match":GC.etag}:null;
+  const res=await ghResp(c.token,"/gists/"+encodeURIComponent(c.gist),"GET",null,cab);
+  if(res.status===304&&!cab)throw ErrSync("github");
+  const sinCambios=res.status===304;
+  if(!sinCambios){GC.gist=c.gist;GC.etag=res.etag;GC.g=res.datos}
+  const fs=(GC.g&&GC.g.files)||{},usados={};
+  const txt=await gistContenido(fs[SYNC_FILE],usados),txtD=await gistContenido(fs[SYNC_DIARIO],usados);
+  GC.raw=usados;
+  const R={datos:null,diario:null,estDatos:"falta",estDiario:"falta",sinCambios:sinCambios};
+  if(txt!=null){
+    const r=leerCopia(txt);
+    if(r.copia){R.datos=r.copia;R.estDatos="ok"}
+    else{let o=null;try{o=JSON.parse(txt)}catch(e){}R.estDatos=o&&o.app==="habitos"&&+o.formato>1?"nueva":"dañado"}
   }
-  const r=txt?leerCopia(txt):null,copia=r&&r.copia;
-  if(!copia&&!txtD)return null;
-  return Object.assign({},copia||{habits:[],logs:{},mins:{},dates:[]},{diario:diario,sinDatos:!copia});
+  if(txtD!=null){
+    let o=null;try{o=JSON.parse(txtD)}catch(e){}
+    if(o&&o.app==="habitos-diario"&&+o.formato>1)R.estDiario="nueva";
+    else if(!o||o.app!=="habitos-diario"||!o.diario||typeof o.diario!=="object"||Array.isArray(o.diario))R.estDiario="dañado";
+    else{R.diario=leerDiario(o.diario,true)||{};R.estDiario="ok"}
+  }
+  return R;
+}
+/* lo que se sincroniza: todo menos los hábitos de ejemplo, que son de cada dispositivo */
+function sinEjemplos(d){
+  const ej={};(d.habits||[]).forEach(h=>{if(h.sample)ej[h.id]=1});
+  const quita=o=>{const r={};Object.keys(o||{}).forEach(k=>{if(!ej[k])r[k]=o[k]});return r};
+  return{habits:(d.habits||[]).filter(h=>!h.sample),logs:quita(d.logs),mins:quita(d.mins),dates:d.dates||[],diario:d.diario||{}};
+}
+const estadoSync=()=>sinEjemplos(S);
+/* lo que hay en GitHub, como pares clave → valor. Si a GitHub le falta un archivo, se toma lo de este
+   dispositivo (y luego se vuelve a crear con ello); si no se puede leer, no se sincroniza */
+function remotoPlano(R,L){
+  if(R.estDatos==="nueva"||R.estDiario==="nueva")throw ErrSync("nueva");
+  if(R.estDatos==="dañado")throw ErrSync("datos");
+  if(R.estDiario==="dañado")throw ErrSync("diario");
+  const m=R.datos?aplanar(Object.assign(sinEjemplos(R.datos),{diario:{}})):soloDiario(L,false);
+  if(R.diario){const d=aplanar({habits:[],diario:R.diario});Object.keys(d).forEach(k=>{if(esDiario(k))m[k]=d[k]})}
+  else Object.assign(m,soloDiario(L,true));
+  return m;
 }
 async function gistEscribir(c,d,datos,diario){
   const files={},ahora=new Date().toISOString();
   if(datos)files[SYNC_FILE]={content:JSON.stringify({app:"habitos",formato:1,exportado:ahora,
     habits:serializeDoc("habits",d).habits,logs:d.logs,mins:d.mins,dates:d.dates})};
   if(diario)files[SYNC_DIARIO]={content:JSON.stringify({app:"habitos-diario",formato:1,exportado:ahora,diario:d.diario||{}})};
-  await gh(c.token,"/gists/"+encodeURIComponent(c.gist),"PATCH",{files:files});
+  const res=await ghResp(c.token,"/gists/"+encodeURIComponent(c.gist),"PATCH",{files:files});
+  /* la respuesta ya es el Gist nuevo: así la siguiente lectura puede contestar «sin cambios» */
+  if(res.datos&&res.datos.files&&res.etag){GC.gist=c.gist;GC.etag=res.etag;GC.g=res.datos}else olvidarGist();
 }
 async function gistBuscar(token){
   for(let p=1;p<=5;p++){
@@ -3465,40 +3574,55 @@ async function gistBuscar(token){
 /* --- sincronizar --- */
 async function sincronizar(){
   const c=syncCfg();
-  if(!c||!PUEDE_SYNC||STORE.mode==="db")return;
+  if(!c||!PUEDE_SYNC||STORE.mode==="db"||!S.ready)return;
   if(SY.busy){SY.again=true;return}
   SY.busy=true;clearTimeout(SY.t);SY.t=null;
   if(DI)guardarDia();   /* lo que estés escribiendo en el diario entra en esta sincronización */
   setStatus("sync");
+  const habia=SY.cambios;SY.cambios=false;
   try{
     const R=await gistLeer(c);
-    const B=c.base?JSON.parse(c.base):{},L=aplanar(estadoActual()),RM=R?aplanar(R):{};
-    if(R&&R.sinDatos)Object.keys(RM).forEach(k=>{if(!esDiario(k))delete RM[k]});
+    /* nada ha cambiado aquí ni en GitHub desde la última vez: no hace falta comparar ni subir nada */
+    if(R.sinCambios&&!habia&&c.base&&!c.err&&!SY.cambios){
+      const c2=syncCfg();if(c2&&c2.gist===c.gist){c2.last=Date.now();syncGuarda(c2)}
+      setStatus("synced");return;
+    }
+    const L=aplanar(estadoSync()),RM=remotoPlano(R,L);
+    const B=c.base?JSON.parse(c.base):{};
     const M=fusionar(B,L,RM),fm=firma(M);
     if(fm!==firma(L))aplicarDatos(desaplanar(M));
-    const datos=firma(soloDiario(M,false))!==firma(soloDiario(RM,false)),diario=firma(soloDiario(M,true))!==firma(soloDiario(RM,true));
+    const mD=soloDiario(M,true);
+    const datos=R.estDatos!=="ok"||firma(soloDiario(M,false))!==firma(soloDiario(RM,false));
+    const diario=firma(mD)!==firma(soloDiario(RM,true))||(R.estDiario!=="ok"&&Object.keys(mD).length>0);
     if(datos||diario)await gistEscribir(c,desaplanar(M),datos,diario);
     const c2=syncCfg();
     if(c2&&c2.gist===c.gist){c2.base=JSON.stringify(compactar(M));c2.last=Date.now();c2.err="";syncGuarda(c2)}
-    setStatus("synced");
+    setStatus(SY.cambios?"pend":"synced");
   }catch(e){
-    const c2=syncCfg();if(c2){c2.err=e.tipo||"red";syncGuarda(c2)}
-    setStatus(e.tipo==="token"||e.tipo==="permiso"?"synctoken":e.tipo==="nogist"?"syncnogist":"syncoff");
+    SY.cambios=true;
+    const t=e.tipo||"red",c2=syncCfg();if(c2){c2.err=t;syncGuarda(c2)}
+    setStatus(t==="token"||t==="permiso"?"synctoken":t==="red"?"syncoff":t==="limite"||t==="github"?"syncwait":"syncnogist");
   }finally{
     SY.busy=false;renderSync();
     if(SY.again){SY.again=false;sincronizar()}
   }
 }
+/* tras un cambio, se sincroniza a los pocos segundos; con el diario abierto se espera más, para no subirlo
+   entero en cada pausa al escribir (al cerrarlo o salir de la app se sube enseguida) */
 function programarSync(ms){
   if(!PUEDE_SYNC||!syncCfg()||STORE.mode==="db")return;
-  clearTimeout(SY.t);SY.t=setTimeout(sincronizar,ms==null?2500:ms);
+  clearTimeout(SY.t);SY.t=setTimeout(sincronizar,ms==null?(DI?8000:2500):ms);
 }
 function textoErrSync(t){
   return{token:"GitHub no acepta ese token. Comprueba que lo copiaste entero y que no ha caducado.",
     permiso:"El token no tiene permiso para Gists.",
     nogist:"Ya no encuentro tus datos en GitHub. Desconecta y vuelve a conectar.",
-    grande:"Tus datos son demasiado grandes para sincronizarlos.",
+    grande:"GitHub no acepta tus datos porque son demasiado grandes. Quita alguna imagen del diario.",
+    nueva:"Tus datos de GitHub son de una versión más nueva de la app. Actualízala para seguir sincronizando (no se ha borrado nada).",
+    datos:"El archivo de tus datos en GitHub está dañado: no sincronizo para no perder nada.",
     diario:"El diario guardado en GitHub está dañado: no sincronizo para no perder nada.",
+    limite:"GitHub pide esperar un poco. Se intentará de nuevo solo.",
+    github:"GitHub no responde ahora mismo. Se intentará de nuevo solo.",
     red:"No hay conexión con GitHub. Se intentará de nuevo solo."}[t]||"No se pudo sincronizar.";
 }
 async function conectarSync(token){
@@ -3509,13 +3633,15 @@ async function conectarSync(token){
   if(btn){btn.disabled=true;btn.textContent="Conectando…"}
   if(err)err.hidden=true;
   try{
+    olvidarGist();
     const gist=await gistBuscar(token);
     const c={token:token,gist:gist,base:"",last:0,err:""};
-    const R=await gistLeer(c);
-    const enNube=!!(R&&(R.habits.length||Object.keys(R.diario).length)),propios=S.habits.some(h=>!h.sample)||Object.keys(S.diario).length>0;
-    if(enNube&&propios){SY.eleccion={c:c,R:R};renderSync();return}
+    const RM=remotoPlano(await gistLeer(c),{}),Rd=desaplanar(RM);
+    const enNube=Rd.habits.length>0||Object.keys(Rd.diario).length>0,propios=S.habits.some(h=>!h.sample)||Object.keys(S.diario).length>0;
+    if(enNube&&propios){SY.eleccion={c:c,RM:RM};renderSync();return}
     syncGuarda(c);
-    if(enNube){aplicarDatos(R);c.base=JSON.stringify(compactar(aplanar(R)));c.last=Date.now();syncGuarda(c);setStatus("synced");renderSync();renderNotice();return}
+    if(enNube){aplicarDatos(Rd,false);c.base=JSON.stringify(compactar(aplanar(Rd)));c.last=Date.now();syncGuarda(c);setStatus("synced");renderSync();renderNotice();return}
+    SY.cambios=true;
     await sincronizar();
     renderNotice();
   }catch(e){fallo(textoErrSync(e.tipo))}
@@ -3523,11 +3649,11 @@ async function conectarSync(token){
 async function elegirSync(modo){
   const e=SY.eleccion;if(!e)return;
   SY.eleccion=null;
-  const c=e.c,R=e.R;
-  if(modo==="nube"){aplicarDatos(R);c.base=JSON.stringify(compactar(aplanar(R)));c.last=Date.now();syncGuarda(c);setStatus("synced");renderSync();renderNotice();return}
+  const c=e.c,RM=e.RM;
+  if(modo==="nube"){const Rd=desaplanar(RM);aplicarDatos(Rd,false);c.base=JSON.stringify(compactar(aplanar(Rd)));c.last=Date.now();syncGuarda(c);setStatus("synced");renderSync();renderNotice();return}
   /* «este dispositivo»: con la nube como base, lo que no está aquí se borra allí; «combinar»: sin base, se juntan */
-  c.base=modo==="local"?JSON.stringify(compactar(aplanar(R))):"";
-  syncGuarda(c);
+  c.base=modo==="local"?JSON.stringify(compactar(RM)):"";
+  syncGuarda(c);SY.cambios=true;
   await sincronizar();
   renderNotice();
 }
@@ -3566,7 +3692,7 @@ function syncClick(t){
   if(el){elegirSync(el.dataset.syel);return true}
   if(t.closest("#sy-off")){
     if(!SY.off){SY.off=true;renderSync();return true}
-    SY.off=false;clearTimeout(SY.t);try{localStorage.removeItem(LS_SYNC)}catch(e){}
+    SY.off=false;clearTimeout(SY.t);olvidarGist();try{localStorage.removeItem(LS_SYNC)}catch(e){}
     setStatus("local");renderSync();renderDatos();renderNotice();return true;
   }
   return false;
@@ -3642,6 +3768,7 @@ document.addEventListener("click",e=>{
   if(t.closest("[data-undo-imp]")){deshacerImportacion();return}
   if(t.closest("[data-unarc-last]")){if(ARCH)desarchivar(ARCH.id);ARCH=null;render();return}
   if(t.closest("#clear-sample")){clearSample();return}
+  if(t.closest("[data-aviso-ios]")){lsSet(LS_AVISO_IOS,"1");renderNotice();return}
 });
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(SH)closeSheet();else if(foView==="full")minimizeFocus()});
 function syncToday(){
@@ -3684,17 +3811,20 @@ window.addEventListener("pagehide",()=>{BG.doc=true;segundoPlano();if(DI)guardar
   const v=lsGet(LS_VIEW);if(v==="week"||v==="month"||v==="year")V.view=v;
   $("#add").setAttribute("inert","");
   applyTheme();applyPaleta();renderIntro();renderHello();setStatus("load");render();syncSoundUI();
-  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,STORE:STORE,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,PALETAS:PALETAS,paleta:()=>PALETA,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia},sync:{aplanar:aplanar,desaplanar:desaplanar,fusionar:fusionar,firma:firma,cfg:syncCfg,sincronizar:sincronizar,compactar:compactar,huella:huella},diario:{limpiar:limpiarHTML,vacio:diaVacio,leer:leerDiario,reducir:reducirImagen,uso:()=>DIARIO,medir:medirEspacio,LS:LS_DIARIO}};
+  if(location.hash==="#test")window.__t={S:S,V:V,PREFS:PREFS,STORE:STORE,QUOTES:QUOTES,quoteIdx:quoteIdx,todayN:todayN,render:render,TONES:TONES,PALETAS:PALETAS,paleta:()=>PALETA,codeOf:codeOf,fgFor:fgFor,Binaural:Binaural,stats:stats,streak:streak,nextOcc:nextOcc,upcoming:upcoming,getMin:getMin,addMin:addMin,setMark:setMark,F:()=>F,copia:{datos:datosCopia,leer:leerCopia},sync:{aplanar:aplanar,desaplanar:desaplanar,fusionar:fusionar,firma:firma,cfg:syncCfg,sincronizar:sincronizar,compactar:compactar,huella:huella,sinEjemplos:sinEjemplos,olvidar:olvidarGist,estado:()=>({cambios:SY.cambios,etag:GC.etag})},diario:{limpiar:limpiarHTML,vacio:diaVacio,leer:leerDiario,reducir:reducirImagen,uso:()=>DIARIO,medir:medirEspacio,LS:LS_DIARIO}};
   await initStore();
   S.ready=true;
   if(STORE.mode!=="db")medirEspacio();
   const mig=migrateTones();
-  setStatus(STORE.mode==="db"?"saved":"local");
+  setStatus(STORE.mode==="db"?"saved":PUEDE_SYNC&&syncCfg()?"sync":"local");
   render();
   if(mig)touch("habits");
   if(S.datesSeeded){S.datesSeeded=false;touch("dates")}
   renderNext();restoreFocus();
   programarSync(0);
+  /* instalada en la pantalla de inicio, se pide al navegador que no borre sus datos aunque le falte espacio
+     (Chrome lo concede solo a las apps instaladas; Firefox lo preguntaría, así que ahí no se pide) */
+  try{if(INSTALADA&&navigator.storage&&navigator.storage.persist&&!/Firefox\//.test(navigator.userAgent))navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}catch(e){}
 })();
 
 })();
