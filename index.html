@@ -1263,149 +1263,439 @@ const QUOTES=[["Empieza el día diciéndote: hoy me encontraré con el entrometi
 
 </script>
 <script>
-/* Música ambient generativa. Cada voz repite una sola nota en su propio bucle, y los bucles tienen
-   duraciones que no encajan entre sí (como cintas de distinta longitud). Las notas se van juntando
-   en combinaciones siempre nuevas, así que la música nunca suena igual dos veces.
-   Cada modo tiene su instrumento y su tonalidad; al cambiar de modo, lo anterior se funde en segundos. */
+/* Música ambient generativa.
+   - Armonía: cada modo tiene unos acordes que van cambiando despacio (cada 20–60 s, según el modo).
+   - Voces en bucle (la idea de Brian Eno en «Music for Airports»): cada voz repite una nota en su propio
+     bucle, y los bucles tienen duraciones que no encajan entre sí, así que nunca se repite la misma
+     combinación. Cada vez que una voz suena busca la nota del acorde del momento más cercana a la suya,
+     sin chocar con las que ya suenan (nada de dos notas a un semitono, ni notas de adorno en los graves).
+   - Colchón y bajo: un fondo de cuerdas con chorus y un bajo que siguen los acordes. Las notas que
+     se repiten de un acorde al siguiente no se vuelven a tocar: siguen sonando.
+   - Melodía: de vez en cuando, una frase corta por encima. Las frases repiten un motivo con variaciones,
+     suben y bajan, y acaban en una nota larga del acorde.
+   - Respiración: a lo largo de unos minutos la música se va llenando y vaciando poco a poco.
+   - Espacio: reverberación larga y un eco estéreo suave, sin graves (para que no quede «barro»),
+     y una saturación muy ligera que da calidez.
+   Al cambiar de modo, lo anterior se funde en segundos. */
 var Binaural=(function(){
   "use strict";
   function hz(m){return 440*Math.pow(2,(m-69)/12)}
-  /* notas en MIDI; loops en segundos; voice: instrumento; att/dec: ataque y caída de cada nota */
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function entre(r){return rnd(r[0],r[1])}
+  function elige(a){return a[Math.floor(Math.random()*a.length)]}
+  function cents(c){return Math.pow(2,c/1200)}
+
+  /* notas en MIDI (60 = do central); los acordes son notas relativas a «root» (0–11, sin octava) y «b» es la del bajo.
+     notes/loops: las voces en bucle (nota de partida y cada cuántos segundos suena). voice: su instrumento (o una
+     lista: cada voz toma el suyo por turno). dur: cuánto dura cada acorde. pad/padC/padCut: volumen, altura y brillo
+     del colchón. bajo/bajoLvl: altura y volumen del bajo. dl: eco (segundos, realimentación y cantidad).
+     mel: la melodía (instrumento, probabilidad, escala, registro, ritmos…) */
   var PRESETS=[
-    {id:"calma",name:"Calma",tag:"campanas de cristal · luminoso · re mayor",voice:"bell",
-      notes:[62,66,69,71,74,76,78,81],loops:[19.7,23.3,26.9,29.3,31.7,37.1,41.3,44.9],att:.01,dec:6.5,drone:0,droneNote:50,lp:6000,wet:.5,lvl:.3},
-    {id:"foco",name:"Foco",tag:"piano eléctrico suave · pocas notas · la menor",voice:"epiano",
-      notes:[45,52,57,60,62,64,67],loops:[23.1,29.7,34.3,38.9,41.9,47.3,53.9],att:.006,dec:5,drone:.05,droneNote:45,lp:3400,wet:.4,lvl:.3},
-    {id:"meditacion",name:"Meditación",tag:"cuerdas lentas que respiran · fa mayor",voice:"pad",
-      notes:[53,57,60,64,65,67,69,72],loops:[17.9,21.1,24.7,27.3,30.7,34.3,39.1,43.7],att:3.5,dec:10,drone:.06,droneNote:41,lp:3000,wet:.7,lvl:.18},
-    {id:"sueno",name:"Sueño",tag:"graves profundos · muy lento · mi menor",voice:"deep",
-      notes:[40,47,52,54,59],loops:[29.3,35.7,41.1,47.9,55.3],att:2.8,dec:12,drone:.09,droneNote:40,lp:1100,wet:.75,lvl:.16}
+    {id:"calma",name:"Calma",tag:"campanas de cristal y cuerdas suaves · re mayor",voice:"bell",root:62,
+      chords:[{b:0,t:[0,4,7,11,2]},{b:9,t:[9,0,4,7,2]},{b:5,t:[5,9,0,4,7]},{b:2,t:[2,5,9,0,4]},{b:7,t:[7,11,2,9]}],dur:[20,32],
+      notes:[62,66,69,71,74,76,78,81],loops:[19.7,23.3,26.9,29.3,31.7,37.1,41.3,44.9],att:.006,dec:7,lvl:.24,
+      lp:7000,wet:.5,dl:{t:.72,fb:.38,mix:.2},pad:.05,padC:64,padCut:1700,bajo:38,bajoLvl:.1,
+      mel:{voz:"bell",p:.75,esc:[0,2,4,7,9],lo:74,hi:88,gap:[12,26],ritmo:[.45,.6,.9,1.2],len:[3,6],lvl:.14,dec:5}},
+    {id:"foco",name:"Foco",tag:"piano eléctrico cálido · sin prisa · la menor",voice:"epiano",root:57,
+      chords:[{b:0,t:[0,3,7,10,2]},{b:8,t:[8,0,3,7]},{b:5,t:[5,8,0,3,7]},{b:7,t:[7,10,2,5]},{b:3,t:[3,7,10,2]}],dur:[26,40],
+      notes:[45,52,57,60,62,64,67],loops:[23.1,29.7,34.3,38.9,41.9,47.3,53.9],att:.005,dec:5.5,lvl:.26,
+      lp:3800,wet:.4,dl:{t:.62,fb:.3,mix:.13},pad:.035,padC:60,padCut:1100,bajo:40,bajoLvl:.09,
+      mel:{voz:"epiano",p:.45,esc:[0,3,5,7,10],lo:64,hi:79,gap:[18,36],ritmo:[.6,.9,1.2],len:[3,5],lvl:.12,dec:4}},
+    {id:"meditacion",name:"Meditación",tag:"voces y cuerdas que respiran, flauta lejana · fa mayor",voice:["coro","pad"],root:53,
+      chords:[{b:0,t:[0,4,7,11,2]},{b:5,t:[5,9,0,4]},{b:9,t:[9,0,4,7,11]},{b:2,t:[2,5,9,0,4]},{b:7,t:[7,0,2,9]}],dur:[28,44],
+      notes:[53,57,60,64,65,67,69,72],loops:[17.9,21.1,24.7,27.3,30.7,34.3,39.1,43.7],att:3.5,dec:10,lvl:.15,
+      lp:3200,wet:.7,dl:{t:1.05,fb:.4,mix:.12},pad:.045,padC:60,padCut:1300,bajo:41,bajoLvl:.1,
+      mel:{voz:"flauta",p:.6,esc:[0,2,4,7,9],lo:65,hi:81,gap:[16,32],ritmo:[1.2,1.6,2.2],len:[3,5],lvl:.1,att:.35}},
+    {id:"sueno",name:"Sueño",tag:"graves profundos y campanas lejanas · muy lento · mi menor",voice:"deep",root:40,
+      chords:[{b:0,t:[0,3,7,10,2]},{b:8,t:[8,0,3,7]},{b:5,t:[5,8,0,3,7]},{b:3,t:[3,7,10,2]}],dur:[38,58],
+      notes:[40,47,52,54,59],loops:[29.3,35.7,41.1,47.9,55.3],att:2.8,dec:12,lvl:.15,
+      lp:1300,wet:.75,dl:{t:1.4,fb:.32,mix:.08},pad:.05,padC:55,padCut:700,bajo:40,bajoLvl:.11,
+      mel:{voz:"bell",p:.35,esc:[0,3,5,7,10],lo:64,hi:76,gap:[30,60],ritmo:[1.6,2.4],len:[2,4],lvl:.06,dec:8}}
   ];
-  var MAXGAIN=.9,AHEAD=6;
-  var ctx=null,out=null,lp=null,dry=null,wet=null,bus=null,layer=null,droneG=null,drones=[];
-  var cur=PRESETS[0],vol=.5,on=false,bg=false,stopT=null,bgT=null,timer=null,voices=[],pending=[];
-
+  var MAXGAIN=.9,AHEAD=6,GRAVE=52;   /* por debajo de GRAVE (mi 3) solo suenan la fundamental y la quinta */
   function pick(id){for(var i=0;i<PRESETS.length;i++)if(PRESETS[i].id===id)return PRESETS[i];return PRESETS[0]}
-  function now(){return ctx.currentTime}
-  function level(){return vol*MAXGAIN}
 
-  /* reverberación larga y oscura: ruido estéreo filtrado que se apaga poco a poco */
-  function impulse(c,sec,curve){
+  /* reverberación de sala grande: ruido estéreo que se apaga poco a poco y se oscurece al apagarse,
+     con unos pocos rebotes tempranos al principio */
+  function impulse(c,sec){
     var sr=c.sampleRate,len=Math.round(sr*sec),buf=c.createBuffer(2,len,sr);
     for(var ch=0;ch<2;ch++){
       var d=buf.getChannelData(ch),f=0;
-      for(var i=0;i<len;i++){f+=(Math.random()*2-1-f)*.3;d[i]=f*Math.pow(1-i/len,curve)}
+      for(var i=0;i<len;i++){
+        var x=i/len,a=.6-.5*x;
+        f+=(Math.random()*2-1-f)*a;
+        d[i]=f*Math.pow(1-x,2.6)*Math.min(1,i/(sr*.012));
+      }
+      for(var k=0;k<7;k++){var q=Math.floor(sr*rnd(.008,.09));d[q]+=(Math.random()<.5?-1:1)*rnd(.3,.7)*(1-q/(sr*.1))}
     }
     return buf;
   }
-  function graph(){
-    out=ctx.createGain();out.gain.value=0;
-    var comp=ctx.createDynamicsCompressor();
-    comp.threshold.value=-14;comp.knee.value=12;comp.ratio.value=3;comp.attack.value=.05;comp.release.value=.8;
-    lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=cur.lp;lp.Q.value=.3;
-    bus=ctx.createGain();dry=ctx.createGain();wet=ctx.createGain();
-    var rev=ctx.createConvolver();rev.buffer=impulse(ctx,6.5,3);
-    bus.connect(dry);bus.connect(rev);rev.connect(wet);
-    dry.connect(lp);wet.connect(lp);lp.connect(comp);comp.connect(out);out.connect(ctx.destination);
-    /* zumbido de fondo: senos casi iguales que laten muy despacio */
-    droneG=ctx.createGain();droneG.gain.value=0;droneG.connect(bus);
-    [1,1.0035,2.001].forEach(function(r,i){
-      var o=ctx.createOscillator(),g=ctx.createGain();
-      o.type="sine";o.frequency.value=hz(cur.droneNote)*r;g.gain.value=i===2?.25:.5;
-      o.connect(g);g.connect(droneG);o.start();drones.push({o:o,r:r});
-    });
-    shape(false);
-  }
-  /* filtro, reverb y zumbido del modo actual; al cambiar, el zumbido se apaga, cambia de nota y vuelve */
-  function shape(fade){
-    var t=now(),k=fade?.8:.01;
-    lp.frequency.setTargetAtTime(cur.lp,t,k);
-    dry.gain.setTargetAtTime(1-cur.wet*.45,t,k);
-    wet.gain.setTargetAtTime(cur.wet,t,k);
-    droneG.gain.cancelScheduledValues(t);droneG.gain.setValueAtTime(droneG.gain.value,t);
-    if(fade){
-      droneG.gain.setTargetAtTime(0,t,.3);
-      drones.forEach(function(d){d.o.frequency.setValueAtTime(hz(cur.droneNote)*d.r,t+1.5)});
-      droneG.gain.setTargetAtTime(cur.drone,t+1.6,1.2);
-    }else{
-      drones.forEach(function(d){d.o.frequency.setValueAtTime(hz(cur.droneNote)*d.r,t)});
-      droneG.gain.setTargetAtTime(cur.drone,t,.5);
+
+  /* El motor: todo lo que suena. Va sobre un contexto de audio: el de verdad, o uno sin altavoces
+     para grabar unos segundos (lo usan las comprobaciones automáticas). */
+  function Motor(ctx,p0){
+    var p=p0,out,lp,bus,dry,wet,dsend,dL,dR,fbL,fbR,coroIn,ruido,onda,layer=null,
+      voices=[],pending=[],H=[],melNext=0,motivo=null,recientes=[],vivas={},ciclo=200,fase=0,log=null;
+    function now(){return ctx.currentTime}
+    function pc(m){return((m-p.root)%12+12)%12}
+    /* la nota más cercana a m que está en la lista de notas (relativas, 0–11) */
+    function cerca(m,tonos){
+      for(var d=0;d<12;d++){
+        var a=tonos.indexOf(pc(m-d))>=0,b=d>0&&tonos.indexOf(pc(m+d))>=0;
+        if(a&&b)return Math.random()<.5?m-d:m+d;
+        if(a)return m-d;
+        if(b)return m+d;
+      }
+      return m;
     }
-  }
-  /* capa nueva para las notas; la anterior se funde en un par de segundos */
-  function newLayer(){
-    var t=now();
-    if(layer){
-      var old=layer;
-      old.gain.cancelScheduledValues(t);old.gain.setValueAtTime(old.gain.value,t);old.gain.setTargetAtTime(0,t,.5);
-      setTimeout(function(){try{old.disconnect()}catch(e){}},6000);
+    /* «respiración»: entre 0 (más vacío y oscuro) y 1 (más lleno), en un ciclo de unos 3–4 minutos */
+    function energia(t){return .5+.5*Math.sin(2*Math.PI*t/ciclo+fase)}
+    /* ¿chocaría la nota m en el momento t con alguna de las que ya suenan? */
+    function choca(m,t){
+      for(var i=0;i<recientes.length;i++){
+        var r=recientes[i],dt=Math.abs(r.t-t),d=Math.abs(r.m-m);
+        if(dt>=r.dur)continue;
+        if(d===1)return true;                                   /* semitono: siempre choca */
+        if(d===2&&Math.min(r.m,m)<60)return true;               /* tono en los graves: suena turbio */
+        if(d===0&&dt<1.5)return true;                           /* la misma nota dos veces casi a la vez */
+      }
+      return false;
     }
-    layer=ctx.createGain();layer.gain.value=1;layer.connect(bus);
-  }
-  /* una nota con el instrumento del modo */
-  function note(v,t){
-    var p=cur,f=hz(v.m),peak=p.lvl*(.7+Math.random()*.45),g=ctx.createGain(),nodes=[],end;
-    function osc(type,fr){var o=ctx.createOscillator();o.type=type;o.frequency.value=fr;nodes.push(o);return o}
-    function part(type,ratio,amp,fall,dest){
-      var o=osc(type,f*ratio),k=ctx.createGain();
-      k.gain.setValueAtTime(amp,t);if(fall)k.gain.setTargetAtTime(0,t,fall);
-      o.connect(k);k.connect(dest);
+    function apunta(m,t,dur){recientes.push({m:m,t:t,dur:dur})}
+    /* de las notas posibles, la más cercana a m que no choca (o ninguna: entonces esa voz calla esta vez) */
+    function sinChoque(m,t,tonos){
+      for(var d=0;d<=7;d++){
+        var c=d?(Math.random()<.5?[m-d,m+d]:[m+d,m-d]):[m];
+        for(var j=0;j<c.length;j++)if(tonos.indexOf(pc(c[j]))>=0&&!choca(c[j],t))return c[j];
+      }
+      return null;
     }
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+p.att);
-    if(p.voice==="bell"){
-      /* campana de cristal: parciales que se apagan antes cuanto más agudos */
-      part("sine",1,1,0,g);part("sine",2,.25,p.dec/10,g);part("sine",3.01,.09,p.dec/18,g);part("sine",4.2,.035,p.dec/30,g);
-      g.gain.setTargetAtTime(0,t+p.att,p.dec/4.5);end=t+p.att+p.dec*1.2;
-    }else if(p.voice==="epiano"){
-      /* piano eléctrico: FM con un golpe metálico al principio que se suaviza */
-      var c=osc("sine",f),m=osc("sine",f),mg=ctx.createGain();
-      mg.gain.setValueAtTime(f*1.8,t);mg.gain.setTargetAtTime(f*.12,t,.3);
-      m.connect(mg);mg.connect(c.frequency);c.connect(g);
-      part("sine",7,.04,.06,g);
-      g.gain.setTargetAtTime(0,t+p.att,p.dec/4.5);end=t+p.att+p.dec*1.2;
-    }else if(p.voice==="pad"){
-      /* cuerdas: dos dientes de sierra desafinados con un filtro que se abre y se cierra */
-      var fl=ctx.createBiquadFilter();fl.type="lowpass";fl.Q.value=.8;
-      fl.frequency.setValueAtTime(280,t);fl.frequency.linearRampToValueAtTime(1900,t+p.att);fl.frequency.setTargetAtTime(600,t+p.att,p.dec*.4);
-      part("sawtooth",1,.32,0,fl);part("sawtooth",1.006,.32,0,fl);part("triangle",.5,.4,0,fl);
-      fl.connect(g);
-      g.gain.setTargetAtTime(peak*.75,t+p.att,p.dec*.25);g.gain.setTargetAtTime(0,t+p.att+p.dec*.45,p.dec*.16);end=t+p.att+p.dec*1.3;
-    }else{
-      /* graves: seno con su octava inferior, entra y sale muy despacio */
-      part("sine",1,.8,0,g);part("sine",.5,.55,0,g);part("sine",2.003,.1,0,g);
-      g.gain.setTargetAtTime(peak*.8,t+p.att,p.dec*.3);g.gain.setTargetAtTime(0,t+p.att+p.dec*.4,p.dec*.18);end=t+p.att+p.dec*1.3;
+
+    (function graph(){
+      out=ctx.createGain();out.gain.value=0;
+      var comp=ctx.createDynamicsCompressor();
+      comp.threshold.value=-14;comp.knee.value=12;comp.ratio.value=3;comp.attack.value=.05;comp.release.value=.8;
+      /* saturación muy suave, como una cinta: redondea los picos y da calidez */
+      var sat=ctx.createWaveShaper(),cv=new Float32Array(1024),k=1.6;
+      for(var i=0;i<cv.length;i++){var x=i/(cv.length-1)*2-1;cv[i]=Math.tanh(k*x)/k}   /* sin subir el volumen: con poca señal sale igual que entra */
+      sat.curve=cv;
+      lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=p.lp;lp.Q.value=.3;
+      var hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=38;hp.Q.value=.5;
+      bus=ctx.createGain();dry=ctx.createGain();wet=ctx.createGain();
+      /* a la reverb y al eco no les llegan los graves: así el fondo queda limpio */
+      var pre=ctx.createDelay(.2);pre.delayTime.value=.03;
+      var hpR=ctx.createBiquadFilter();hpR.type="highpass";hpR.frequency.value=220;hpR.Q.value=.5;
+      var rev=ctx.createConvolver();rev.buffer=impulse(ctx,7);
+      bus.connect(dry);bus.connect(pre);pre.connect(hpR);hpR.connect(rev);rev.connect(wet);
+      /* eco estéreo que va de un lado a otro; cada repetición es más oscura que la anterior */
+      dsend=ctx.createGain();dsend.gain.value=0;
+      var hpD=ctx.createBiquadFilter();hpD.type="highpass";hpD.frequency.value=300;hpD.Q.value=.5;
+      dL=ctx.createDelay(3);dR=ctx.createDelay(3);
+      var fL=ctx.createBiquadFilter(),fR=ctx.createBiquadFilter(),mez=ctx.createChannelMerger(2);
+      fbL=ctx.createGain();fbR=ctx.createGain();
+      fL.type="lowpass";fR.type="lowpass";fL.frequency.value=2400;fR.frequency.value=2400;
+      bus.connect(dsend);dsend.connect(hpD);hpD.connect(dL);
+      dL.connect(fL);fL.connect(fbL);fbL.connect(dR);dR.connect(fR);fR.connect(fbR);fbR.connect(dL);
+      dL.connect(mez,0,0);dR.connect(mez,0,1);
+      mez.connect(dry);mez.connect(pre);
+      dry.connect(hp);wet.connect(hp);hp.connect(lp);lp.connect(sat);sat.connect(comp);comp.connect(out);out.connect(ctx.destination);
+      /* chorus para el colchón: dos copias con un retraso que oscila despacio, una a cada lado */
+      coroIn=ctx.createGain();coroIn.connect(bus);
+      var mc=ctx.createChannelMerger(2);
+      [[.012,.21,0],[.017,.27,1]].forEach(function(c){
+        var d=ctx.createDelay(.05),l=ctx.createOscillator(),lg=ctx.createGain(),g=ctx.createGain();
+        d.delayTime.value=c[0];l.frequency.value=c[1];lg.gain.value=.0025;g.gain.value=.7;
+        l.connect(lg);lg.connect(d.delayTime);l.start();
+        coroIn.connect(d);d.connect(g);g.connect(mc,0,c[2]);
+      });
+      mc.connect(bus);
+      /* ruido blanco para el golpe de las campanas y el aire de la flauta y las voces */
+      ruido=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+      var r=ruido.getChannelData(0);for(var j=0;j<r.length;j++)r[j]=Math.random()*2-1;
+      /* onda de cuerda: como un diente de sierra, pero con los armónicos altos más suaves */
+      var n=32,re=new Float32Array(n),im=new Float32Array(n);
+      for(var h=1;h<n;h++)im[h]=Math.pow(h,-1.45)*(h%2?1:.8);
+      onda=ctx.createPeriodicWave(re,im);
+    })();
+
+    /* filtro, reverb y eco del modo; al cambiar de modo el eco se apaga, cambia de tiempo y vuelve */
+    function forma(np,fade){
+      p=np;
+      var t=now(),k=fade?.8:.01,tc=fade?t+1.5:t;
+      lp.frequency.setTargetAtTime(p.lp,t,k);
+      dry.gain.setTargetAtTime(1-p.wet*.45,t,k);
+      wet.gain.setTargetAtTime(p.wet,t,k);
+      dsend.gain.cancelScheduledValues(t);dsend.gain.setValueAtTime(dsend.gain.value,t);
+      if(fade)dsend.gain.setTargetAtTime(0,t,.3);
+      dL.delayTime.setValueAtTime(p.dl.t,tc);dR.delayTime.setValueAtTime(p.dl.t,tc);
+      fbL.gain.setValueAtTime(p.dl.fb,tc);fbR.gain.setValueAtTime(p.dl.fb,tc);
+      dsend.gain.setTargetAtTime(p.dl.mix,tc+.1,fade?1.2:.3);
     }
-    var dest=g;
-    if(ctx.createStereoPanner){var pn=ctx.createStereoPanner();pn.pan.value=v.pan;g.connect(pn);dest=pn}
-    dest.connect(layer);
-    nodes.forEach(function(o){o.start(t);o.stop(end)});
-    pending.push({t:t,end:end,o:nodes});
-  }
-  /* voces nuevas: la primera suena ya y las demás entran escalonadas, en orden aleatorio */
-  function makeVoices(t0){
-    var n=cur.notes.length,order=[],i;
-    for(i=0;i<n;i++)order.push(i);
-    for(i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=order[i];order[i]=order[j];order[j]=x}
-    voices=cur.notes.map(function(m,k){
-      return{m:m,per:cur.loops[k],next:t0+order[k]*2.4+(order[k]?Math.random()*1.2:0),pan:(k%2?1:-1)*(.15+.45*k/n)};
-    });
-  }
-  function sched(){
-    if(!ctx||!on)return;
-    var t=now(),ahead=t+AHEAD;
-    voices.forEach(function(v){
-      while(v.next<ahead){if(v.next>=t-.05)note(v,Math.max(v.next,t+.02));v.next+=v.per}
-    });
-    pending=pending.filter(function(x){return x.end>t});
-  }
-  /* quita las notas programadas que aún no han empezado */
-  function cancelFuture(){
-    var t=now();
-    pending=pending.filter(function(x){
-      if(x.t>t+.05){x.o.forEach(function(o){try{o.stop(t)}catch(e){}});return false}
+    forma(p0,false);
+
+    /* capa nueva para las notas; la anterior se funde en un par de segundos */
+    function nuevaCapa(){
+      var t=now();
+      if(layer){
+        var old=layer;
+        [old.g,old.pg].forEach(function(g){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.setTargetAtTime(0,t,.5)});
+        old.lfo.stop(t+8);
+        setTimeout(function(){try{old.g.disconnect();old.pg.disconnect();old.padF.disconnect()}catch(e){}},9000);
+      }
+      var g=ctx.createGain();g.gain.value=1;g.connect(bus);
+      /* el colchón pasa por un filtro que se abre y se cierra muy despacio, como si respirara, y por el chorus */
+      var pg=ctx.createGain();pg.gain.value=1;pg.connect(coroIn);
+      var padF=ctx.createBiquadFilter();padF.type="lowpass";padF.Q.value=.5;padF.frequency.value=p.padCut;padF.connect(pg);
+      var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.06;lg.gain.value=p.padCut*.35;
+      lfo.connect(lg);lg.connect(padF.frequency);lfo.start(t);
+      layer={g:g,pg:pg,padF:padF,lfo:lfo};
+    }
+
+    /* una nota. o: voz (instrumento), vel (fuerza, 0–1), lvl, att, dec, pan, dur (para las que se sostienen), dest.
+       Devuelve lo necesario para alargarla después (el colchón lo usa con las notas que se repiten) */
+    function toca(m,t,o){
+      var f=hz(m)*cents(rnd(-3,3)),vel=o.vel,peak=o.lvl*vel,att=o.att,dec=o.dec,g=ctx.createGain(),nodes=[],end;
+      if(log)log.push({t:t,m:m,v:o.voz});
+      function osc(type,fr){var x=ctx.createOscillator();if(type==="cuerda")x.setPeriodicWave(onda);else x.type=type;x.frequency.value=fr;nodes.push(x);return x}
+      function parte(type,ratio,amp,fall,dest){
+        var x=osc(type,f*ratio),k=ctx.createGain();
+        k.gain.setValueAtTime(amp,t);if(fall)k.gain.setTargetAtTime(0,t,fall);
+        x.connect(k);k.connect(dest);return x;
+      }
+      /* golpe o soplo: ruido filtrado alrededor de una frecuencia */
+      function soplo(fr,q,amp,fall,dest){
+        var s=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),k=ctx.createGain();
+        s.buffer=ruido;s.loop=true;s.loopStart=0;bp.type="bandpass";bp.frequency.value=Math.min(fr,9000);bp.Q.value=q;
+        k.gain.setValueAtTime(amp,t);if(fall)k.gain.setTargetAtTime(0,t,fall);
+        s.connect(bp);bp.connect(k);k.connect(dest);nodes.push(s);
+      }
+      /* vibrato suave que entra poco a poco */
+      function vibrato(lista,prof,desde){
+        var l=osc("sine",rnd(4.6,5.4)),lg=ctx.createGain();
+        lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*prof,t+desde);
+        l.connect(lg);lista.forEach(function(x){lg.connect(x.frequency)});
+      }
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);
+      if(o.voz==="bell"){
+        /* campana de cristal: parciales inarmónicos que se apagan antes cuanto más agudos, y una pareja
+           casi igual a la fundamental que late despacio (el brillo del cristal) */
+        var br=.6+.6*vel;
+        parte("sine",1,1,0,g);parte("sine",1.0017,.45,0,g);
+        parte("sine",2,.2*br,dec/8,g);parte("sine",2.76,.15*br,dec/12,g);
+        parte("sine",5.4,.05*br,dec/22,g);parte("sine",8.93,.02*br,dec/40,g);
+        soplo(f*4,6,.12*vel,.015,g);
+        g.gain.setTargetAtTime(0,t+att,dec/4.5);end=t+att+dec*1.3;
+      }else if(o.voz==="epiano"){
+        /* piano eléctrico: FM con un golpe metálico al principio que se suaviza, dos cuerpos un poco
+           desafinados entre sí (suena más ancho) y un «tin» agudo muy corto */
+        var c1=osc("sine",f),c2=osc("sine",f*cents(6)),md=osc("sine",f),mg=ctx.createGain(),g2=ctx.createGain();
+        mg.gain.setValueAtTime(f*(1+1.6*vel),t);mg.gain.setTargetAtTime(f*.1,t,.35);
+        md.connect(mg);mg.connect(c1.frequency);mg.connect(c2.frequency);
+        g2.gain.value=.5;c1.connect(g);c2.connect(g2);g2.connect(g);
+        parte("sine",2,.1*vel,dec/8,g);parte("sine",7.02,.05*vel,.05,g);
+        soplo(f*6,4,.05*vel,.012,g);
+        g.gain.setTargetAtTime(peak*.55,t+att,.5);g.gain.setTargetAtTime(0,t+att+.8,dec/4.5);end=t+att+dec*1.3;
+      }else if(o.voz==="pad"){
+        /* cuerdas: dos cuerdas un poco desafinadas y una octava más grave, con vibrato y un filtro que se abre y se cierra */
+        var fl=ctx.createBiquadFilter();fl.type="lowpass";fl.Q.value=.7;
+        fl.frequency.setValueAtTime(260,t);fl.frequency.linearRampToValueAtTime(1300+900*vel,t+att);fl.frequency.setTargetAtTime(650,t+att,dec*.4);
+        var s1=parte("cuerda",cents(-7),.3,0,fl),s2=parte("cuerda",cents(7),.3,0,fl);
+        parte("triangle",.5,.35,0,fl);
+        vibrato([s1,s2],.0025,att+1);
+        fl.connect(g);
+        g.gain.setTargetAtTime(peak*.75,t+att,dec*.25);g.gain.setTargetAtTime(0,t+att+dec*.45,dec*.16);end=t+att+dec*1.3;
+      }else if(o.voz==="coro"){
+        /* voces cantando «aaah» que se cierra poco a poco en «ooh»: dos voces un poco desafinadas que pasan por
+           tres filtros (los formantes de la vocal), con vibrato y algo de aire */
+        var fa=ctx.createGain(),v1=parte("cuerda",cents(-5),.5,0,fa),v2=parte("cuerda",cents(5),.5,0,fa);
+        soplo(f*3,2,.05,0,fa);
+        vibrato([v1,v2],.004,att);
+        [[730,1,90],[1090,.5,110],[2440,.2,160]].forEach(function(F,i){
+          var bp=ctx.createBiquadFilter(),k=ctx.createGain();bp.type="bandpass";bp.frequency.setValueAtTime(F[0],t);bp.Q.value=F[0]/F[2];
+          bp.frequency.setTargetAtTime([480,820,2400][i],t+att,dec*.5);
+          k.gain.value=F[1]*3.2;fa.connect(bp);bp.connect(k);k.connect(g);
+        });
+        g.gain.setTargetAtTime(peak*.75,t+att,dec*.25);g.gain.setTargetAtTime(0,t+att+dec*.45,dec*.16);end=t+att+dec*1.3;
+      }else if(o.voz==="flauta"){
+        /* flauta lejana: casi un seno, con algo de aire y vibrato */
+        var fu=parte("sine",1,1,0,g),f2=parte("sine",2,.16,0,g);parte("sine",3,.05,0,g);
+        soplo(f*2,1.5,.12,0,g);
+        vibrato([fu,f2],.003,.7);
+        g.gain.setTargetAtTime(peak*.8,t+att,.4);g.gain.setTargetAtTime(0,t+o.dur,.35);end=t+o.dur+2.5;
+      }else if(o.voz==="colchon"){
+        /* fondo de cuerdas: entra y sale muy despacio */
+        parte("cuerda",cents(-6),.45,0,g);parte("cuerda",cents(6),.45,0,g);
+        g.gain.setTargetAtTime(0,t+o.dur,2.2);end=t+o.dur+14;
+      }else if(o.voz==="bajo"){
+        parte("sine",1,1,0,g);parte("sine",2,.18,0,g);parte("triangle",1,.12,0,g);
+        g.gain.setTargetAtTime(0,t+o.dur,2.2);end=t+o.dur+14;
+      }else{
+        /* graves: seno con su octava inferior, entra y sale muy despacio */
+        parte("sine",1,.8,0,g);parte("sine",.5,.55,0,g);parte("triangle",1,.1,0,g);parte("sine",2.003,.08,0,g);
+        g.gain.setTargetAtTime(peak*.8,t+att,dec*.3);g.gain.setTargetAtTime(0,t+att+dec*.4,dec*.18);end=t+att+dec*1.3;
+      }
+      var dest=g;
+      if(ctx.createStereoPanner){var pn=ctx.createStereoPanner();pn.pan.value=o.pan||0;g.connect(pn);dest=pn}
+      dest.connect(o.dest||layer.g);
+      nodes.forEach(function(x){x.start(t);x.stop(end)});
+      var ent={t:t,end:end,o:nodes};pending.push(ent);
+      return{g:g,ent:ent};
+    }
+    /* alarga una nota del colchón o del bajo que sigue en el acorde siguiente, en vez de volver a tocarla.
+       Si el navegador no deja cambiar cuándo para (no todos lo permiten), devuelve false y se vuelve a tocar */
+    function alarga(h,t,dur){
+      var fin=t+dur+14;
+      try{h.ent.o.forEach(function(x){x.stop(fin)})}catch(e){return false}
+      h.g.gain.cancelScheduledValues(t);h.g.gain.setTargetAtTime(0,t+dur,2.2);
+      h.ent.end=fin;
       return true;
-    });
+    }
+
+    /* armonía: lista de acordes con el momento en que empieza cada uno; el colchón y el bajo entran con cada acorde */
+    function acordeEn(t){
+      for(var k=H.length-1;k>0;k--)if(H[k].t<=t)return p.chords[H[k].i];
+      return p.chords[H[0].i];
+    }
+    /* dónde va cada nota del colchón: cerca de su centro, sin dos notas a un semitono (la de abajo sube una
+       octava: de semitono a séptima mayor) y sin la fundamental si el acorde es grande (ya la toca el bajo) */
+    function disposicion(ch){
+      var base=p.padC-5,tonos=ch.t.length>4?ch.t.filter(function(x){return x!==ch.b}):ch.t.slice();
+      var ms=tonos.map(function(x){return base+((x+p.root-base)%12+12)%12}).sort(function(a,b){return a-b});
+      for(var vuelta=0;vuelta<4;vuelta++){
+        var cambio=false;
+        for(var i=0;i+1<ms.length;i++)if(ms[i+1]-ms[i]===1){ms[i]+=12;cambio=true}
+        ms.sort(function(a,b){return a-b});
+        if(!cambio)break;
+      }
+      return ms;
+    }
+    function suenaAcorde(c,prim){
+      var ch=p.chords[c.i],ms=disposicion(ch),lvl=p.pad/Math.sqrt(ms.length/3),nuevas={},dur=c.d+1.2;
+      ms.forEach(function(m,k){
+        var h=vivas["c"+m];
+        if(!(h&&!prim&&alarga(h,c.t+1.2,dur-1.2)))h=toca(m,c.t+k*.15,{voz:"colchon",vel:1,lvl:lvl,att:prim?4:Math.min(8,c.d*.3),dur:dur,pan:(k%2?1:-1)*.3,dest:layer.padF});
+        nuevas["c"+m]=h;
+      });
+      var mb=cerca(p.bajo,[ch.b]),hb=vivas["b"+mb];
+      if(!(hb&&!prim&&alarga(hb,c.t+.6,c.d)))hb=toca(mb,c.t+.1,{voz:"bajo",vel:1,lvl:p.bajoLvl,att:prim?3:2.5,dur:c.d+.6,dest:layer.padF});
+      nuevas["b"+mb]=hb;
+      vivas=nuevas;
+    }
+    function avanzaArmonia(h){
+      var u=H[H.length-1],n=p.chords.length,t=now();
+      if(u.t+u.d<t){u={t:t,i:u.i,d:entre(p.dur)};H=[u];vivas={};suenaAcorde(u,true)}   /* por si el reloj ha dado un salto */
+      while(u.t+u.d<h){
+        var i=Math.random()<.8?(u.i+1)%n:Math.floor(Math.random()*n);
+        if(i===u.i)i=(i+1)%n;
+        u={t:u.t+u.d,i:i,d:entre(p.dur)};H.push(u);suenaAcorde(u,false);
+      }
+      while(H.length>1&&H[1].t<t-1)H.shift();
+    }
+
+    /* empieza de cero: capa nueva, primer acorde, y voces que entran escalonadas en orden aleatorio */
+    function empieza(t0){
+      nuevaCapa();
+      var n=p.notes.length,order=[],i;
+      for(i=0;i<n;i++)order.push(i);
+      for(i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=order[i];order[i]=order[j];order[j]=x}
+      voices=p.notes.map(function(m,k){
+        return{m:m,per:p.loops[k],voz:Array.isArray(p.voice)?p.voice[k%p.voice.length]:p.voice,
+          next:t0+.6+order[k]*2.4+(order[k]?Math.random()*1.2:0),pan:(k%2?1:-1)*(.15+.45*k/n)};
+      });
+      recientes=[];vivas={};motivo=null;
+      ciclo=rnd(170,260);fase=-Math.PI/2+rnd(0,1);   /* empieza en la parte tranquila del ciclo */
+      H=[{t:t0,i:0,d:entre(p.dur)}];suenaAcorde(H[0],true);
+      melNext=t0+rnd(10,18);
+    }
+    /* notas que puede usar la melodía con el acorde de ese momento: las de su escala y las del acorde,
+       menos las que quedan a un semitono de una nota del acorde */
+    function escalaEn(t){
+      var ch=acordeEn(t).t,md=p.mel,ok=[],m;
+      for(m=md.lo;m<=md.hi;m++){
+        var x=pc(m),del=ch.indexOf(x)>=0;
+        if(!del&&md.esc.indexOf(x)<0)continue;
+        if(!del&&(ch.indexOf((x+1)%12)>=0||ch.indexOf((x+11)%12)>=0))continue;
+        ok.push(m);
+      }
+      return ok;
+    }
+    /* una frase: repite el motivo anterior (a veces con el final cambiado) o inventa uno nuevo que sube y
+       baja; empieza y acaba en notas del acorde, y la última se alarga */
+    function frase(t0){
+      var md=p.mel;
+      if(!motivo||Math.random()<.4){
+        var n=Math.round(entre(md.len)),pasos=[],ritmo=[];
+        for(var j=0;j<n;j++){
+          ritmo.push(elige(md.ritmo));
+          if(j<n-1)pasos.push((j<n/2?1:-1)*elige([1,1,2])*(Math.random()<.2?-1:1));
+        }
+        motivo={pasos:pasos,ritmo:ritmo};
+      }else if(Math.random()<.5){
+        motivo={pasos:motivo.pasos.slice(0,-1).concat([-motivo.pasos[motivo.pasos.length-1]||-1]),ritmo:motivo.ritmo};
+      }
+      var esc=escalaEn(t0),t=t0,ch=acordeEn(t0).t;
+      var ini=cerca(Math.round((md.lo+md.hi)/2+rnd(-4,4)),ch),k=esc.indexOf(ini);
+      if(k<0)k=Math.floor(esc.length/2);
+      var tot=motivo.ritmo.length;
+      for(var i=0;i<tot;i++){
+        esc=escalaEn(t);
+        k=Math.max(0,Math.min(esc.length-1,k));
+        var nota=esc[k],ult=i===tot-1,paso=motivo.ritmo[i]*(ult?2.2:1);
+        if(ult||i===0)nota=cerca(nota,acordeEn(t).t);
+        if(choca(nota,t)){var alt=sinChoque(nota,t,esc.map(pc));nota=alt}
+        if(nota!==null){
+          /* las notas crecen un poco hasta la mitad de la frase y luego se apagan */
+          var arco=1-Math.abs(i-(tot-1)/2)/tot;
+          toca(nota,t+rnd(0,.03),{voz:md.voz,vel:rnd(.55,.7)+.25*arco,lvl:md.lvl,att:md.att||.006,dec:md.dec||5,dur:paso*.95,pan:rnd(-.3,.3)});
+          apunta(nota,t,paso+1);
+        }
+        t+=paso;
+        if(i<tot-1)k+=motivo.pasos[i];
+      }
+      return t;
+    }
+    /* programa todo lo que tiene que sonar hasta el momento h */
+    function sched(h){
+      var t=now();
+      avanzaArmonia(h);
+      voices.forEach(function(v){
+        var suena=p.att+p.dec*.45;
+        while(v.next<h){
+          var w=Math.max(v.next,t+.02)+rnd(0,.04),e=energia(w);
+          /* de vez en cuando una voz se calla una vuelta (más cuando la música está en su parte tranquila) */
+          if(v.next>=t-.05&&Math.random()>.06+.26*(1-e)){
+            var ch=acordeEn(w),tonos=v.m<GRAVE?[ch.b,(ch.b+7)%12]:ch.t,m=sinChoque(v.m,w,tonos);
+            if(m!==null){
+              toca(m,w,{voz:v.voz,vel:rnd(.6,.85)+.15*e,lvl:p.lvl,att:p.att,dec:p.dec,pan:v.pan});
+              apunta(m,w,suena);
+            }
+          }
+          v.next+=v.per;
+        }
+      });
+      if(p.mel){
+        if(melNext<t)melNext=t+rnd(4,10);
+        while(melNext<h)melNext=(Math.random()<p.mel.p*(.55+.7*energia(melNext))?frase(melNext):melNext)+entre(p.mel.gap);
+      }
+      pending=pending.filter(function(x){return x.end>t});
+      recientes=recientes.filter(function(r){return r.t+r.dur>t-1});
+    }
+    /* quita las notas programadas que aún no han empezado */
+    function cancela(){
+      var t=now();
+      pending=pending.filter(function(x){
+        if(x.t>t+.05){x.o.forEach(function(o){try{o.stop(t)}catch(e){}});return false}
+        return true;
+      });
+      vivas={};
+    }
+    return{out:out,forma:forma,empieza:empieza,sched:sched,cancela:cancela,registra:function(){log=[];return log},
+      debug:function(){return{pending:pending.length,voices:voices.map(function(v){return v.m}),acorde:H.length?H[H.length-1].i:null}}};
   }
+
+  var ctx=null,mo=null,cur=PRESETS[0],vol=.5,on=false,bg=false,stopT=null,bgT=null,timer=null;
+  function level(){return vol*MAXGAIN}
+  function tic(){if(mo&&on&&!bg)mo.sched(ctx.currentTime+AHEAD)}
   function ensure(){
     if(ctx)return true;
     var AC=window.AudioContext||window.webkitAudioContext;
@@ -1415,11 +1705,11 @@ var Binaural=(function(){
     return true;
   }
   function begin(){
-    if(!out)graph();
-    var t=now();
-    out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);
-    out.gain.setTargetAtTime(level(),t,.8);
-    if(!on){on=true;newLayer();makeVoices(t+.15);if(!bg){clearInterval(timer);timer=setInterval(sched,400);sched()}}
+    if(!mo)mo=Motor(ctx,cur);
+    var t=ctx.currentTime,g=mo.out.gain;
+    g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);
+    g.setTargetAtTime(level(),t,.8);
+    if(!on){on=true;mo.empieza(t+.15);if(!bg){clearInterval(timer);timer=setInterval(tic,400);tic()}}
     return true;
   }
   /* debe llamarse desde un gesto del usuario (toque) */
@@ -1435,23 +1725,23 @@ var Binaural=(function(){
   }
   function stop(){
     on=false;clearInterval(timer);timer=null;
-    if(!ctx||!out)return;
-    cancelFuture();
-    var t=now();out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);
-    out.gain.setTargetAtTime(0,t,.6);
+    if(!ctx||!mo)return;
+    mo.cancela();
+    var t=ctx.currentTime,g=mo.out.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);
+    g.setTargetAtTime(0,t,.6);
     clearTimeout(stopT);
     stopT=setTimeout(function(){if(!on&&ctx&&ctx.suspend)try{ctx.suspend()}catch(e){}},4000);
   }
   function setPreset(id){
     var p=pick(id);if(p===cur)return;
     cur=p;
-    if(!ctx||!out)return;
-    shape(true);
-    if(on){cancelFuture();newLayer();makeVoices(now()+.1);sched()}
+    if(!mo)return;
+    mo.forma(p,true);
+    if(on){mo.cancela();mo.empieza(ctx.currentTime+.1);tic()}
   }
   function setVolume(v){
     vol=Math.max(0,Math.min(1,+v||0));
-    if(out&&ctx&&on)out.gain.setTargetAtTime(level(),now(),.15);
+    if(mo&&on)mo.out.gain.setTargetAtTime(level(),ctx.currentTime,.15);
   }
   /* campanita al terminar una sesión de foco */
   function chime(){
@@ -1478,28 +1768,39 @@ var Binaural=(function(){
     bg=hidden;
     if(!ctx)return;
     clearTimeout(bgT);
-    var t=ctx.currentTime;
+    var t=ctx.currentTime,g=mo&&mo.out.gain;
     if(bg){
       clearInterval(timer);timer=null;clearTimeout(stopT);
       /* primero se baja el volumen a cero (en unos 60 ms) y luego se duerme el audio. Cortarlo en seco, o que
          el sistema congele la app con el sonido aún saliendo, hace un chasquido o repite un trocito («se peta»).
          El fundido lo hace el propio audio, así que se completa aunque la página ya esté congelada */
-      if(out){out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.setTargetAtTime(0,t,.015)}
+      if(g){g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(0,t,.015)}
       bgT=setTimeout(function(){if(bg&&ctx&&ctx.suspend)try{var r=ctx.suspend();if(r&&r.catch)r.catch(function(){})}catch(e){}},150);
     }else if(on){
       wake();
       /* al volver, el sonido entra suave desde cero, sin golpe */
-      if(out){out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(0,t);out.gain.setTargetAtTime(level(),t,.25)}
-      clearInterval(timer);timer=setInterval(sched,400);sched();
+      if(g){g.cancelScheduledValues(t);g.setValueAtTime(0,t);g.setTargetAtTime(level(),t,.25)}
+      clearInterval(timer);timer=setInterval(tic,400);tic();
     }
   }
+  /* graba unos segundos de un modo sin sacarlos por los altavoces (para las comprobaciones automáticas).
+     La grabación lleva también la lista de notas que han sonado (notas: [{t, m, v}]) */
+  function grabar(id,seg){
+    var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    if(!OC)return Promise.resolve(null);
+    var c=new OC(2,Math.round(44100*seg),44100),m=Motor(c,pick(id)),log=m.registra();
+    m.out.gain.value=.5*MAXGAIN;
+    m.empieza(.05);
+    /* se programa en tramos, como en directo, para que la melodía y las voces se vean entre sí */
+    for(var h=AHEAD;h<seg+AHEAD;h+=AHEAD)m.sched(Math.min(h,seg));
+    return c.startRendering().then(function(b){b.notas=log;return b});
+  }
   return {PRESETS:PRESETS,pick:pick,start:start,stop:stop,setPreset:setPreset,setVolume:setVolume,chime:chime,unlock:unlock,
-    background:background,enSegundoPlano:function(){return bg},
+    background:background,enSegundoPlano:function(){return bg},grabar:grabar,
     state:function(){return ctx?ctx.state:"none"},
     isOn:function(){return on},preset:function(){return cur},volume:function(){return vol},supported:function(){return !!(window.AudioContext||window.webkitAudioContext)},
-    debug:function(){return{pending:pending.length,voices:voices.map(function(v){return v.m}),ctx:ctx&&ctx.state,t:ctx&&ctx.currentTime}}};
+    debug:function(){var d=mo?mo.debug():{};d.ctx=ctx&&ctx.state;d.t=ctx&&ctx.currentTime;return d}};
 })();
-
 </script>
 <script>
 (function(){
@@ -2185,7 +2486,7 @@ function soundHTML(){
       '<button type="button" class="switch" id="sw-on" role="switch" aria-checked="'+on+'" aria-label="Activar música ambient"></button></div>'+
     '<div class="pr-list" role="radiogroup" aria-label="Modo">'+list+'</div>'+
     '<div class="vol"><label class="lbl lab ink" for="vol">Volumen · <span id="vol-v">'+Math.round(Binaural.volume()*100)+'%</span></label><input type="range" id="vol" min="0" max="100" step="1" value="'+Math.round(Binaural.volume()*100)+'"></div>'+
-    '<p class="note" id="snd-note">Cada nota se repite en su propio bucle, y ningún bucle dura lo mismo que otro. Por eso las notas se combinan cada vez de una forma distinta.</p>'+
+    '<p class="note" id="snd-note">Los acordes cambian despacio, cada nota se repite en su propio bucle y de vez en cuando aparece una melodía. Por eso nunca suena igual dos veces.</p>'+
     '</div></div>';
 }
 function openSound(trigger){
