@@ -4859,25 +4859,31 @@ setInterval(syncToday,60000);
   setTimeout(()=>{syncToday();arm()},Math.max(1000,nx-n));
 })();
 setInterval(()=>{if(document.body.dataset.stage==="intro")drawClock()},1000);
-/* ===== segundo plano: al minimizar la app o pasar a otra, la música se para; al volver, sigue si estaba encendida =====
-   El navegador lo avisa con visibilitychange; la app de Android, además, llama a window.__appEnSegundoPlano
-   desde onPause y onResume. Mientras cualquiera de los dos diga «en segundo plano», no suena. */
-const BG={doc:!!document.hidden,android:false};
-function segundoPlano(){Binaural.background(BG.doc||BG.android)}
+/* ===== segundo plano: al minimizar la app o pasar a otra, la música sigue sonando =====
+   Solo se para (con fundido, sin chasquido) cuando la página se cierra (pagehide), en el APK de Android
+   (MainActivity llama a window.__appEnSegundoPlano desde onPause y onResume, y además pausa el WebView)
+   y en el iPhone o iPad, donde Safari congela la página oculta y el audio cortado en seco «se peta».
+   Mientras cualquiera de esos avisos diga «en segundo plano», no suena; al volver, sigue si estaba encendida. */
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+/* «cerrada»: desde pagehide hasta que la página se vuelva a mostrar. Va aparte porque, al cerrar, el navegador avisa
+   primero con pagehide y justo después con visibilitychange, que si no volvería a encender la música */
+const BG={doc:false,android:false,cerrada:false};
+const ocultaPara=()=>IOS&&!!document.hidden;
+function segundoPlano(){Binaural.background(BG.doc||BG.android||BG.cerrada)}
 window.__appEnSegundoPlano=function(si){BG.android=!!si;segundoPlano()};
-segundoPlano();
+BG.doc=ocultaPara();segundoPlano();
 document.addEventListener("visibilitychange",()=>{
-  BG.doc=!!document.hidden;segundoPlano();
+  BG.doc=ocultaPara();segundoPlano();
   if(document.hidden){if(DI)guardarDia();if(pendiente||DIARIO.sucio)flush();if(SY.t){clearTimeout(SY.t);sincronizar()}return}
   syncToday();if(F)tick();programarSync(0);
 });
-window.addEventListener("pageshow",()=>{BG.doc=!!document.hidden;segundoPlano()});
+window.addEventListener("pageshow",()=>{BG.cerrada=false;BG.doc=ocultaPara();segundoPlano()});
 let rzT=null;
 window.addEventListener("resize",()=>{
   clearTimeout(rzT);
   rzT=setTimeout(()=>{if(S.ready&&V.view==="year"&&!SH)renderList()},160);
 });
-window.addEventListener("pagehide",()=>{BG.doc=true;segundoPlano();if(DI)guardarDia();if(pendiente||DIARIO.sucio)flush()});
+window.addEventListener("pagehide",()=>{BG.cerrada=true;segundoPlano();if(DI)guardarDia();if(pendiente||DIARIO.sucio)flush()});
 
 /* ===== arranque ===== */
 (function boot(){
